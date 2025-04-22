@@ -467,7 +467,7 @@ class AppsApiTest {
                 this.restriction = Constants.Restriction.UNKNOWN
             }
 
-            Mockito.`when`(playStoreRepository.getAppDetails(fusedApp.package_name))
+            Mockito.`when`(playStoreRepository.getAppDetailsWeb(fusedApp.package_name))
                 .thenReturn(Application(fusedApp.package_name))
 
             Mockito.`when`(

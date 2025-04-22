@@ -24,21 +24,23 @@ import foundation.e.apps.data.application.data.Home
 import foundation.e.apps.data.enums.FilterLevel
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.enums.Status
-import foundation.e.apps.install.pkg.PwaManager
+import foundation.e.apps.data.playstore.PlayStoreRepository
 import foundation.e.apps.install.pkg.AppLoungePackageManager
+import foundation.e.apps.install.pkg.PwaManager
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class ApplicationDataManager @Inject constructor(
     private val appLoungePackageManager: AppLoungePackageManager,
-    private val pwaManager: PwaManager
+    private val pwaManager: PwaManager,
+    private val playStoreRepository: PlayStoreRepository
 ) {
-    fun updateFilterLevel(application: Application) {
+    suspend fun updateFilterLevel(application: Application) {
         application.filterLevel = getAppFilterLevel(application)
     }
 
-    fun prepareApps(
+    suspend fun prepareApps(
         appList: List<Application>,
         list: MutableList<Home>,
         value: String
@@ -53,13 +55,14 @@ class ApplicationDataManager @Inject constructor(
         }
     }
 
-    fun getAppFilterLevel(application: Application): FilterLevel {
+    suspend fun getAppFilterLevel(application: Application): FilterLevel {
         return when {
             application.package_name.isBlank() -> FilterLevel.UNKNOWN
             !application.isFree && application.price.isBlank() -> FilterLevel.UI
             application.source == Source.PWA || application.source == Source.OPEN_SOURCE -> FilterLevel.NONE
             application.source == Source.SYSTEM_APP -> FilterLevel.NONE
             !isRestricted(application) -> FilterLevel.NONE
+            !isApplicationVisible(application) -> FilterLevel.DATA
             application.originalSize == 0L -> FilterLevel.UI
             else -> FilterLevel.NONE
         }
@@ -67,6 +70,14 @@ class ApplicationDataManager @Inject constructor(
 
     private fun isRestricted(application: Application): Boolean {
         return application.restriction != Constants.Restriction.NOT_RESTRICTED
+    }
+
+    /*
+    * Some apps are not visible because of geo-restriction, banning, etc.
+    */
+    private suspend fun isApplicationVisible(application: Application): Boolean {
+        val appDetails = playStoreRepository.getAppDetailsWeb(application.package_name)
+        return appDetails != null
     }
 
     fun updateStatus(application: Application) {
