@@ -24,16 +24,16 @@ import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.aurora.gplayapi.Constants
 import foundation.e.apps.FakeAppLoungePreference
 import foundation.e.apps.data.Stores
-import foundation.e.apps.data.enums.FilterLevel
-import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.apps.AppsApiImpl
 import foundation.e.apps.data.application.data.Application
+import foundation.e.apps.data.enums.FilterLevel
 import foundation.e.apps.data.enums.Source
+import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.playstore.PlayStoreRepository
-import foundation.e.apps.install.pkg.PwaManager
 import foundation.e.apps.install.pkg.AppLoungePackageManager
+import foundation.e.apps.install.pkg.PwaManager
 import foundation.e.apps.util.MainCoroutineRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -73,7 +73,7 @@ class AppsApiTest {
     private lateinit var context: Context
 
     @Mock
-    private lateinit var gPlayAPIRepository: PlayStoreRepository
+    private lateinit var playStoreRepository: PlayStoreRepository
 
     @Mock
     private lateinit var stores: Stores
@@ -92,7 +92,7 @@ class AppsApiTest {
         formatterMocked = Mockito.mockStatic(Formatter::class.java)
         preferenceManagerModule = FakeAppLoungePreference(context)
         applicationDataManager =
-            ApplicationDataManager(appLoungePackageManager, pwaManager)
+            ApplicationDataManager(appLoungePackageManager, pwaManager, playStoreRepository)
         appsApi = AppsApiImpl(
             stores,
             applicationDataManager
@@ -467,11 +467,11 @@ class AppsApiTest {
                 this.restriction = Constants.Restriction.UNKNOWN
             }
 
-            Mockito.`when`(gPlayAPIRepository.getAppDetails(fusedApp.package_name))
+            Mockito.`when`(playStoreRepository.getAppDetails(fusedApp.package_name))
                 .thenReturn(Application(fusedApp.package_name))
 
             Mockito.`when`(
-                gPlayAPIRepository.getDownloadInfo(
+                playStoreRepository.getDownloadInfo(
                     fusedApp.package_name,
                     fusedApp.latest_version_code,
                     fusedApp.offer_type,
