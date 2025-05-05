@@ -1,2 +1,126 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="about">Sobre</string>
+    <string name="menu_home" weblate_ctx="home">Início</string>
+    <string name="menu_categories" weblate_ctx="home">Categorias</string>
+    <string name="menu_search" weblate_ctx="home">Pesquisa</string>
+    <string name="menu_updates" weblate_ctx="home">Atualizações</string>
+    <string name="menu_settings" weblate_ctx="home">Configurações</string>
+    <string name="search_hint" weblate_ctx="search">Pesquise um aplicativo</string>
+    <string name="no_apps_found">Nenhum aplicativo encontrado…</string>
+    <string name="apps" weblate_ctx="categories_applications">Aplicativos</string>
+    <string name="games" weblate_ctx="categories_games">Jogos</string>
+    <string name="category_icon" weblate_ctx="categories_applications">Ícone de Categorias</string>
+    <string name="open_source" weblate_ctx="categories_applications">Código Aberto</string>
+    <string name="pwa" weblate_ctx="categories_applications">PWA</string>
+    <string name="sign_in_title" weblate_ctx="welcome">Bem-vindo</string>
+    <string name="sign_in_google" weblate_ctx="welcome">Entrar com o Google</string>
+    <string name="sign_in_anonymous" weblate_ctx="welcome">Modo Anônimo</string>
+    <string name="pwa_and_open_source_apps" weblate_ctx="welcome">Aplicativos PWA e de Código Aberto</string>
+    <string name="tos_agree" weblate_ctx="tos">Aceitar</string>
+    <string name="tos_disagree" weblate_ctx="tos">Recusar</string>
+    <string name="tos_agree_date">Aceitados</string>
+    <string name="tos_warning" weblate_ctx="tos">Antes de prosseguirmos, você deve ler e concordar com os Termos de Serviço.</string>
+    <string name="preference_updates_title" weblate_ctx="settings">Atualizações</string>
+    <string name="preference_update_interval_default">24</string>
+    <string name="preference_update_interval_title" weblate_ctx="settings">Intervalo de verificação de atualização</string>
+    <string name="preference_update_wifi_only_description" weblate_ctx="settings">Atualizar os aplicativos automaticamente apenas em redes sem medição, como Wi-Fi</string>
+    <string name="preference_update_apps_from_other_stores_title">Atualizar aplicativos instalados por outras lojas</string>
+    <string name="preference_update_install_automatically_title" weblate_ctx="settings">Instalar atualizações automaticamente</string>
+    <string name="preference_update_install_automatically_description" weblate_ctx="settings">Baixar e instalar atualizações de aplicativos em segundo plano</string>
+    <string name="preference_update_notify_available_title" weblate_ctx="settings">Mostrar atualizações disponíveis</string>
+    <string name="preference_update_notify_available_description">Mostrar uma notificação quando houver atualizações de aplicativos disponíveis</string>
+    <string name="Show_applications" weblate_ctx="settings">Mostrar aplicativos:</string>
+    <string name="Show_common_apps">Mostrar aplicativos comuns</string>
+    <string name="show_only_open_source_apps">Mostrar aplicativos de código aberto</string>
+    <string name="show_only_pwa_apps">Mostrar PWAs</string>
+    <string name="select_one_source_of_applications">Por favor, selecione pelo menos uma fonte de aplicativos.</string>
+    <string name="rating_description">Pontuação de 5. Calculada usando as avaliações dos usuários do aplicativo.</string>
+    <string name="os_version">Versão do /e/ OS</string>
+    <string name="account" weblate_ctx="settings">Conta</string>
+    <string name="terms_services" weblate_ctx="settings">Termos de Serviços</string>
+    <string name="user_anonymous" weblate_ctx="settings">Anônimo</string>
+    <string name="logout" weblate_ctx="settings">Sair</string>
+    <string name="login_to_see_gplay_apps">Você precisa fazer login para ver os aplicativos comuns.</string>
+    <string name="login">Login</string>
+    <string name="logged_out">Desconectado</string>
+    <string name="description">Descrição</string>
+    <string name="ok">OK</string>
+    <string name="install">Instalar</string>
+    <string name="installing">Instalando</string>
+    <string name="cancel">Cancelar</string>
+    <string name="app_icon">Ícone do aplicativo</string>
+    <string name="close">Fechar</string>
+    <string name="more">Mais</string>
+    <string name="ratings">Avaliações</string>
+    <string name="rating">Avaliação</string>
+    <string name="privacy">Privacidade</string>
+    <string name="privacy_score">Pontuação de Privacidade</string>
+    <string name="privacy_analyses">Análises de privacidade</string>
+    <string name="permissions">Permissões</string>
+    <string name="information">Informação</string>
+    <string name="install_blocked_google">Os aplicativos pagos ainda não são compatíveis com o App Lounge. Basta um pouco mais de paciência para que isso aconteça em breve.</string>
+    <string name="message_app_available_later">Este aplicativo estará disponível mais tarde!</string>
+    <string name="unknown_error">Erro Desconhecido!</string>
+    <string name="not_enough_storage">Não há espaço suficiente disponível para baixar este aplicativo!</string>
+    <string name="app_not_found">Seu aplicativo não foi encontrado.</string>
+    <string name="show_more">Mostrar mais</string>
+    <string name="why_open_source_version">Por que estou vendo a versão de código aberto?</string>
+    <string name="open_source_apps">Aplicativos de Código Aberto</string>
+    <string name="downloading">Baixando…</string>
+    <string name="additional_file_for">Arquivo adicional para %s</string>
+    <string name="having_troubles">Está com problemas?</string>
+    <string name="restricted_app">[%1$s] Aplicativo Restrito</string>
+    <string name="message_inappropriate_content">Este aplicativo pode conter conteúdo inadequado.</string>
+    <string name="update_all">Atualizar Todos</string>
+    <string name="checking_updates">Verificando Atualizações...</string>
+    <string name="all_apps_updated" weblate_ctx="updates">Todos os aplicativos estão atualizados</string>
+    <string name="update_error">Erro na Atualização!</string>
+    <string name="message_retry">Atualizar todos falhou. As novas tentativas automáticas estão em andamento.</string>
+    <string name="own_update_warning_title">Aviso de atualização!</string>
+    <string name="discover">Descobrir</string>
+    <string name="popular_apps">Aplicativos Populares PWA</string>
+    <string name="popular_games">Jogos Populares PWA</string>
+    <string name="updates">Atualizações</string>
+    <string name="automatically_install_updates_notification_text">As atualizações de aplicativos serão instaladas automaticamente</string>
+    <string name="manually_install_updates_notification_text">As atualizações de aplicativos não serão instaladas automaticamente</string>
+    <string name="updates_notification_unmetered_network_warning">Aguardando a rede sem medição</string>
+    <string name="more_info"><u>Mais informações</u></string>
+    <string name="account_unavailable">Conta indisponível</string>
+    <string name="anonymous_login_failed">Falha no login anônimo!</string>
+    <string name="purchase_complete">Compra concluída!</string>
+    <string name="purchase_error">Erro de compra!</string>
+    <string name="unsupported_app_title">Aplicativo não suportado!</string>
+    <string name="install_anyway">Instalar mesmo assim</string>
+    <string name="this_app_may_not_work_properly">Este aplicativo pode não funcionar corretamente!</string>
+    <string name="monthly">Mensal</string>
+    <string name="preference_update_wifi_only_title" weblate_ctx="settings">Somente em redes sem medição</string>
+    <string name="preference_update_apps_from_other_stores_description">Atualizar aplicativos instalados de outras lojas de aplicativos.
+\nEsses aplicativos tentarão ser atualizados a partir de aplicativos comuns e da categoria de código aberto.</string>
+    <string name="notification_content_full_db">Libere espaço em seu telefone para que o App Lounge possa funcionar corretamente.</string>
+    <string name="sign_in">Entrar</string>
+    <string name="ignore">Ignorar</string>
+    <string name="nsfw_dialog_title">Aviso de Conteúdo</string>
+    <string name="common_apps_unavailable">Aplicativos comuns indisponíveis</string>
+    <string name="open_source_apps_unavailable">Aplicativos de Código Aberto e PWA indisponíveis</string>
+    <string name="common_apps_data_load_error_description">Ocorreu um erro ao carregar aplicativos Comuns. Somente aplicativos de Código Aberto e PWA estão disponíveis no momento.</string>
+    <string name="open_source_apps_data_load_error_description">Ocorreu um erro ao carregar aplicativos PWA e de Código Aberto. Por enquanto, somente os aplicativos Comuns estão disponíveis.</string>
+    <string name="sign_in_desc" weblate_ctx="welcome">Faça login no App Lounge usando sua conta do Google ou selecione o modo Anônimo para fazer login de forma privada.</string>
+    <string name="install_blocked_anonymous">Os aplicativos pagos não podem ser instalados no modo anônimo. Faça login na sua conta do Google para instalar aplicativos pagos.</string>
+    <string name="something_went_wrong">Algo deu errado!</string>
+    <string name="unsupported_app_unreleased">O aplicativo %s não tem suporte no momento. Isso pode ocorrer porque o aplicativo ainda não foi amplamente lançado ou porque há algum outro erro.</string>
+    <string name="app_version_label">Versão do App Lounge</string>
+    <string name="gplay_data_for_oss">Não é possível mostrar o aplicativo Google Play quando somente aplicativos de código aberto são permitidos.</string>
+    <plurals name="updates_notification_title">
+        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> atualização de aplicativo está disponível</item>
+        <item quantity="many"><xliff:g id="version_code">%1$d</xliff:g> atualizações de aplicativos estão disponíveis</item>
+        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> atualizações de aplicativos estão disponíveis</item>
+    </plurals>
+    <string name="download_automatically_message">Seu aplicativo será baixado automaticamente nesse dispositivo</string>
+    <string name="age_rate_limit_message">Você é muito jovem para poder instalar %1$s. Por favor, verifique com seus pais se sua faixa etária está correta ou desative o controle dos pais para poder instalá-lo.</string>
+    <string name="no_internet_message">Não é possível conectar! Verifique sua conexão com a Internet e tente novamente</string>
+    <string name="message_last_update_triggered">Atualização de %1$s aplicativos concluída em %2$s.</string>
+    <string name="dialog_confirm">CONFIRMAR</string>
+    <string name="weekly">Semanal</string>
+    <string name="free_space_for_update">Libere %1$s em seu telefone para obter as atualizações mais recentes.</string>
+</resources>
