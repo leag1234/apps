@@ -25,19 +25,19 @@ import com.aurora.gplayapi.data.models.SearchBundle
 import foundation.e.apps.FakeAppLoungePreference
 import foundation.e.apps.data.AppSourcesContainer
 import foundation.e.apps.data.Stores
-import foundation.e.apps.data.cleanapk.data.search.Search
-import foundation.e.apps.data.enums.Status
-import foundation.e.apps.data.application.search.SearchApiImpl
 import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.apps.AppsApiImpl
 import foundation.e.apps.data.application.data.Application
+import foundation.e.apps.data.application.search.SearchApiImpl
+import foundation.e.apps.data.cleanapk.data.search.Search
 import foundation.e.apps.data.cleanapk.repositories.CleanApkAppsRepository
 import foundation.e.apps.data.cleanapk.repositories.CleanApkPwaRepository
 import foundation.e.apps.data.enums.Source
+import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.playstore.PlayStoreRepository
-import foundation.e.apps.install.pkg.PwaManager
 import foundation.e.apps.install.pkg.AppLoungePackageManager
+import foundation.e.apps.install.pkg.PwaManager
 import foundation.e.apps.util.MainCoroutineRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -86,7 +86,7 @@ class SearchApiImplTest {
     private lateinit var cleanApkPWARepository: CleanApkPwaRepository
 
     @Mock
-    private lateinit var gPlayAPIRepository: PlayStoreRepository
+    private lateinit var playStoreRepository: PlayStoreRepository
 
     @Mock
     private lateinit var stores: Stores
@@ -105,9 +105,9 @@ class SearchApiImplTest {
         formatterMocked = Mockito.mockStatic(Formatter::class.java)
         preferenceManagerModule = FakeAppLoungePreference(context)
         applicationDataManager =
-            ApplicationDataManager(appLoungePackageManager, pwaManager)
+            ApplicationDataManager(appLoungePackageManager, pwaManager, playStoreRepository)
         val appSourcesContainer =
-            AppSourcesContainer(gPlayAPIRepository, cleanApkAppsRepository, cleanApkPWARepository)
+            AppSourcesContainer(playStoreRepository, cleanApkAppsRepository, cleanApkPWARepository)
         appsApi = AppsApiImpl(
             stores,
             applicationDataManager,
@@ -204,10 +204,10 @@ class SearchApiImplTest {
         formatterMocked.`when`<String> { Formatter.formatFileSize(any(), any()) }.thenReturn("15MB")
 
         if (willThrowException) {
-            Mockito.`when`(gPlayAPIRepository.getAppDetails("com.search.package"))
+            Mockito.`when`(playStoreRepository.getAppDetails("com.search.package"))
                 .thenThrow(RuntimeException())
         } else {
-            Mockito.`when`(gPlayAPIRepository.getAppDetails(eq("com.search.package")))
+            Mockito.`when`(playStoreRepository.getAppDetails(eq("com.search.package")))
                 .thenReturn(gplayPackageResult)
         }
 
@@ -224,7 +224,7 @@ class SearchApiImplTest {
         Mockito.`when`(cleanApkAppsRepository.getAppDetails(any()))
             .thenReturn(Application())
 
-        Mockito.`when`(gPlayAPIRepository.getSearchResults(eq("com.search.package")))
+        Mockito.`when`(playStoreRepository.getSearchResults(eq("com.search.package")))
             .thenReturn(apps)
     }
 

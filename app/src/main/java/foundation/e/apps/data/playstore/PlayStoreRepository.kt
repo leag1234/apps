@@ -19,9 +19,7 @@
 package foundation.e.apps.data.playstore
 
 import android.content.Context
-import android.os.Build
 import com.aurora.gplayapi.SearchSuggestEntry
-import com.aurora.gplayapi.data.models.App as GplayApp
 import com.aurora.gplayapi.data.models.Category
 import com.aurora.gplayapi.data.models.ContentRating
 import com.aurora.gplayapi.data.models.File
@@ -31,10 +29,12 @@ import com.aurora.gplayapi.helpers.ContentRatingHelper
 import com.aurora.gplayapi.helpers.PurchaseHelper
 import com.aurora.gplayapi.helpers.contracts.TopChartsContract.Chart
 import com.aurora.gplayapi.helpers.contracts.TopChartsContract.Type
+import com.aurora.gplayapi.helpers.web.WebAppDetailsHelper
 import com.aurora.gplayapi.helpers.web.WebCategoryHelper
 import com.aurora.gplayapi.helpers.web.WebCategoryStreamHelper
 import com.aurora.gplayapi.helpers.web.WebSearchHelper
 import com.aurora.gplayapi.helpers.web.WebTopChartsHelper
+import dagger.Lazy
 import dagger.hilt.android.qualifiers.ApplicationContext
 import foundation.e.apps.R
 import foundation.e.apps.data.StoreRepository
@@ -44,6 +44,7 @@ import foundation.e.apps.data.application.data.Home
 import foundation.e.apps.data.application.utils.CategoryType
 import foundation.e.apps.data.application.utils.toApplication
 import foundation.e.apps.data.enums.Source
+import foundation.e.apps.data.handleNetworkResult
 import foundation.e.apps.data.login.AuthenticatorRepository
 import foundation.e.apps.data.playstore.utils.GPlayHttpClient
 import foundation.e.apps.utils.SystemInfoProvider
@@ -51,13 +52,16 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
+import com.aurora.gplayapi.data.models.App as GplayApp
 
+@Suppress("TooManyFunctions")
 class PlayStoreRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val gPlayHttpClient: GPlayHttpClient,
     private val authenticatorRepository: AuthenticatorRepository,
-    private val applicationDataManager: ApplicationDataManager
+    private val applicationDataManager: Lazy<ApplicationDataManager> // Used Lazy to break circular dependency
 ) : StoreRepository {
+
     override suspend fun getHomeScreenData(list: MutableList<Home>): List<Home> {
         val homeScreenData = mutableMapOf<String, List<Application>>()
         val homeElements = createTopChartElements()
@@ -74,8 +78,8 @@ class PlayStoreRepository @Inject constructor(
         homeScreenData.map {
             val fusedApps = it.value.map { app ->
                 app.apply {
-                    applicationDataManager.updateStatus(this)
-                    applicationDataManager.updateFilterLevel(this)
+                    applicationDataManager.get().updateStatus(this)
+                    applicationDataManager.get().updateFilterLevel(this)
                     source = Source.PLAY_STORE
                 }
             }
@@ -155,6 +159,18 @@ class PlayStoreRepository @Inject constructor(
         }
 
         return appDetails?.toApplication(context) ?: Application()
+    }
+
+    suspend fun getAppDetailsWeb(packageName: String): Application? {
+        val webAppDetailsHelper = WebAppDetailsHelper().using(gPlayHttpClient)
+
+        return withContext(Dispatchers.IO) {
+            val result =
+                handleNetworkResult { webAppDetailsHelper.getAppByPackageName(packageName) }
+            val app = result.data ?: return@withContext null
+
+            app.toApplication(context)
+        }
     }
 
     private fun isEmulator(): Boolean {

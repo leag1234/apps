@@ -80,7 +80,7 @@ class CategoryApiTest {
     private lateinit var cleanApkPWARepository: CleanApkPwaRepository
 
     @Mock
-    private lateinit var gPlayAPIRepository: PlayStoreRepository
+    private lateinit var playStoreRepository: PlayStoreRepository
 
     @Mock
     private lateinit var appLoungePreference: AppLoungePreference
@@ -93,12 +93,12 @@ class CategoryApiTest {
     fun setup() {
         MockitoAnnotations.openMocks(this)
         val applicationDataManager =
-            ApplicationDataManager(appLoungePackageManager, pwaManager)
+            ApplicationDataManager(appLoungePackageManager, pwaManager, playStoreRepository)
 
-        fakeStores = Stores(gPlayAPIRepository, cleanApkAppsRepository, cleanApkPWARepository, appLoungePreference)
+        fakeStores = Stores(playStoreRepository, cleanApkAppsRepository, cleanApkPWARepository, appLoungePreference)
 
         val appSourcesContainer =
-            AppSourcesContainer(gPlayAPIRepository, cleanApkAppsRepository, cleanApkPWARepository)
+            AppSourcesContainer(playStoreRepository, cleanApkAppsRepository, cleanApkPWARepository)
         categoryApi = CategoryApiImpl(
             context,
             appSourcesContainer,
@@ -158,7 +158,7 @@ class CategoryApiTest {
         val categories = listOf(Category(), Category(), Category(), Category())
 
         Mockito.`when`(
-            gPlayAPIRepository.getCategories(CategoryType.APPLICATION)
+            playStoreRepository.getCategories(CategoryType.APPLICATION)
         ).thenReturn(categories)
 
         Mockito.`when`(appLoungePreference.isPlayStoreSelected()).thenReturn(true)
@@ -175,7 +175,7 @@ class CategoryApiTest {
     @Test
     fun `getCategory when gplay source is selected return error`() = runTest {
         Mockito.`when`(
-            gPlayAPIRepository.getCategories(CategoryType.APPLICATION)
+            playStoreRepository.getCategories(CategoryType.APPLICATION)
         ).thenThrow(RuntimeException())
 
         Mockito.`when`(appLoungePreference.isPlayStoreSelected()).thenReturn(true)
@@ -210,7 +210,7 @@ class CategoryApiTest {
         ).thenReturn(pwaResponse)
 
         Mockito.`when`(
-            gPlayAPIRepository.getCategories(CategoryType.APPLICATION)
+            playStoreRepository.getCategories(CategoryType.APPLICATION)
         ).thenReturn(gplayCategories)
 
         Mockito.`when`(context.getString(eq(R.string.open_source))).thenReturn("Open source")

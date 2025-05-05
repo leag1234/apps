@@ -23,12 +23,12 @@ import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.enums.FilterLevel
 import foundation.e.apps.data.enums.ResultStatus
+import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.enums.isUnFiltered
 import foundation.e.apps.data.handleNetworkResult
 import foundation.e.apps.ui.applicationlist.ApplicationDiffUtil
 import javax.inject.Inject
-import foundation.e.apps.data.enums.Source
 
 class AppsApiImpl @Inject constructor(
     private val stores: Stores,
@@ -50,7 +50,7 @@ class AppsApiImpl @Inject constructor(
     /*
      * Handy method to run on an instance of FusedApp to update its filter level.
      */
-    private fun Application.updateFilterLevel() {
+    private suspend fun Application.updateFilterLevel() {
         this.filterLevel = applicationDataManager.getAppFilterLevel(this)
     }
 
@@ -116,7 +116,7 @@ class AppsApiImpl @Inject constructor(
      *
      * Issue: https://gitlab.e.foundation/e/backlog/-/issues/5174
      */
-    private fun handleFilteredApps(
+    private suspend fun handleFilteredApps(
         app: Application,
         applicationList: MutableList<Application>
     ) {
