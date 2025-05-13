@@ -22,6 +22,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
+import foundation.e.apps.data.application.utils.convertBinaryToDecimal
 import foundation.e.apps.data.cleanapk.data.app.CleanApkApplication
 
 class ApplicationDeserializer : JsonDeserializer<CleanApkApplication> {
@@ -38,6 +39,11 @@ class ApplicationDeserializer : JsonDeserializer<CleanApkApplication> {
             ?.asJsonObject?.get("update_on")?.asString ?: ""
         cleanApkApplication.app.updatedOn = lastUpdatedOn
         cleanApkApplication.app.latest_version_code = lastUpdateJson?.get("version_code")?.asInt ?: -1
+        val appSizeInBinary =
+            (json?.asJsonObject?.get("app")?.asJsonObject?.get(lastUpdate)?.asJsonObject?.get("apk_file_size")?.asString
+                ?: "")
+        cleanApkApplication.app.appSize = convertBinaryToDecimal(appSizeInBinary) // KiB to KB, MiB to MB, etc.
+
         return cleanApkApplication
     }
 }
