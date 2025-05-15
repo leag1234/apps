@@ -19,10 +19,10 @@
 package foundation.e.apps.data.parentalcontrol
 
 import android.content.Context
-import android.net.Uri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import androidx.core.net.toUri
 
 @Singleton
 class ParentalControlRepository @Inject constructor(
@@ -32,20 +32,37 @@ class ParentalControlRepository @Inject constructor(
     companion object {
         private const val URI_PARENTAL_CONTROL_PROVIDER =
             "content://foundation.e.parentalcontrol.provider/age"
+        private const val URI_PARENTAL_CONTROL_INSTALL_TYPE_APP_MANAGEMENT =
+            "content://foundation.e.parentalcontrol.provider/protectionmode"
+        const val KEY_PARENTAL_GUIDANCE = "parental guidance"
     }
 
     fun getSelectedAgeGroup(): Age {
-        val uri = Uri.parse(URI_PARENTAL_CONTROL_PROVIDER)
+        val uri = URI_PARENTAL_CONTROL_PROVIDER.toUri()
         val cursor = context.contentResolver.query(uri, null, null, null, null)
 
         cursor?.use {
             if (it.moveToFirst()) {
                 val ageOrdinal = it.getInt(it.getColumnIndexOrThrow("age"))
-                return Age.values()[ageOrdinal]
+                return Age.entries[ageOrdinal]
             }
         }
 
         return Age.PARENTAL_CONTROL_DISABLED
+    }
+
+    fun getSelectedProtectionMode(): ProtectionMode {
+        val uri = URI_PARENTAL_CONTROL_INSTALL_TYPE_APP_MANAGEMENT.toUri()
+        val cursor = context.contentResolver.query(uri, null, null, null, null)
+
+        cursor?.use {
+            if (it.moveToFirst()) {
+                val protectionMode = it.getInt(it.getColumnIndexOrThrow("protectionmode"))
+                return ProtectionMode.entries[protectionMode]
+            }
+        }
+
+        return ProtectionMode.DISABLED_MODE
     }
 }
 
@@ -56,4 +73,10 @@ enum class Age {
     FIFTEEN,
     SEVENTEEN,
     PARENTAL_CONTROL_DISABLED
+}
+
+enum class ProtectionMode {
+    REGULAR_MODE,
+    REQUEST_PIN_MODE,
+    DISABLED_MODE
 }

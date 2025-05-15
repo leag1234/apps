@@ -28,6 +28,8 @@ import foundation.e.apps.data.install.models.AppInstall
 import foundation.e.apps.data.parentalcontrol.Age
 import foundation.e.apps.data.parentalcontrol.ContentRatingDao
 import foundation.e.apps.data.parentalcontrol.ParentalControlRepository
+import foundation.e.apps.data.parentalcontrol.ParentalControlRepository.Companion.KEY_PARENTAL_GUIDANCE
+import foundation.e.apps.data.parentalcontrol.ProtectionMode
 import foundation.e.apps.data.parentalcontrol.fdroid.FDroidAntiFeatureRepository
 import foundation.e.apps.data.parentalcontrol.googleplay.GPlayContentRatingGroup
 import foundation.e.apps.data.parentalcontrol.googleplay.GPlayContentRatingRepository
@@ -50,6 +52,9 @@ class ValidateAppAgeLimitUseCase @Inject constructor(
 
     private val ageGroup: Age
         get() = parentalControlRepository.getSelectedAgeGroup()
+
+    private val protectionMode: ProtectionMode
+        get() = parentalControlRepository.getSelectedProtectionMode()
 
     suspend operator fun invoke(app: AppInstall): ResultSupreme<ContentRatingValidity> {
 
@@ -75,6 +80,11 @@ class ValidateAppAgeLimitUseCase @Inject constructor(
             )
 
             hasNoContentRatingOnGPlay(app) -> ResultSupreme.Error()
+
+            isParentalGuidance(app) -> ResultSupreme.Success(
+                data = ContentRatingValidity(false, requestPin = true)
+            )
+
             else -> validateAgeLimit(ageGroup, app)
         }
     }
@@ -113,22 +123,21 @@ class ValidateAppAgeLimitUseCase @Inject constructor(
         ageGroup: Age,
         app: AppInstall
     ): ResultSupreme<ContentRatingValidity> {
-        val allowedContentRating =
-            gPlayContentRatingRepository.contentRatingGroups.find { it.id == ageGroup.toString() }
+        if (protectionMode == ProtectionMode.REGULAR_MODE) {
+            val allowedContentRating =
+                gPlayContentRatingRepository.contentRatingGroups.find { it.id == ageGroup.toString() }
 
-        Timber.d(
-            "${app.packageName} - Content rating: ${app.contentRating.id} \n" +
-                    "Selected age group: $ageGroup \n" +
-                    "Allowed content rating: $allowedContentRating"
-        )
+            Timber.d(
+                "${app.packageName} - Content rating: ${app.contentRating.id} \n" +
+                        "Selected age group: $ageGroup \nAllowed content rating: $allowedContentRating")
 
-        return ResultSupreme.Success(
-            ContentRatingValidity(
-                isValidAppAgeRating(
-                    app,
-                    allowedContentRating
-                ), app.contentRating
+            val isValid = isValidAppAgeRating(app, allowedContentRating)
+            return ResultSupreme.Success(
+                ContentRatingValidity(isValid, app.contentRating, requestPin = false)
             )
+        }
+        return ResultSupreme.Success(
+            data = ContentRatingValidity(false, requestPin = true)
         )
     }
 
@@ -169,5 +178,14 @@ class ValidateAppAgeLimitUseCase @Inject constructor(
 
         return app.contentRating.title.isNotEmpty() &&
                 app.contentRating.id.isNotEmpty()
+    }
+
+    private suspend fun isParentalGuidance(app: AppInstall): Boolean {
+        if (protectionMode == ProtectionMode.REGULAR_MODE) {
+            val fetchedContentRating =
+                gPlayContentRatingRepository.getEnglishContentRating(app.packageName)
+            return fetchedContentRating?.id == KEY_PARENTAL_GUIDANCE
+        }
+        return false
     }
 }

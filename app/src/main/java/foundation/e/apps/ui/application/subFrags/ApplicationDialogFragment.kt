@@ -73,6 +73,10 @@ class ApplicationDialogFragment() : DialogFragment() {
         isCancelable = cancelable
     }
 
+    fun setOnDialogClosedListener(listener: () -> Unit) {
+        onDismissListener = listener
+    }
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val positiveButtonText =
             positiveButtonText?.ifEmpty { getString(R.string.ok) }

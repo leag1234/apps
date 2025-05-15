@@ -24,6 +24,7 @@ import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.enums.ResultStatus
 import foundation.e.apps.data.enums.User
 import foundation.e.apps.data.install.models.AppInstall
+import kotlinx.coroutines.CompletableDeferred
 
 sealed class AppEvent(val data: Any) {
     class SignatureMissMatchError(packageName: String) : AppEvent(packageName)
@@ -35,6 +36,9 @@ sealed class AppEvent(val data: Any) {
     class AppPurchaseEvent(appInstall: AppInstall) : AppEvent(appInstall)
     class NoInternetEvent(isInternetAvailable: Boolean) : AppEvent(isInternetAvailable)
     class TooManyRequests : AppEvent(Unit)
-    class AgeLimitRestrictionEvent(type: String) : AppEvent(type)
+    class AgeLimitRestrictionEvent(
+        type: String,
+        val onClose: CompletableDeferred<Unit>? = null
+    ) : AppEvent(type)
     class SuccessfulLogin(user: User): AppEvent(user)
 }

@@ -36,15 +36,18 @@ import foundation.e.apps.data.login.AuthObject
 import foundation.e.apps.data.playstore.utils.GplayHttpRequestException
 import foundation.e.apps.data.preference.AppLoungeDataStore
 import foundation.e.apps.domain.ValidateAppAgeLimitUseCase
+import foundation.e.apps.domain.model.ContentRatingValidity
 import foundation.e.apps.install.AppInstallComponents
 import foundation.e.apps.install.download.DownloadManagerUtils
 import foundation.e.apps.install.notification.StorageNotificationManager
 import foundation.e.apps.install.updates.UpdatesNotifier
+import foundation.e.apps.utils.ParentalControlAuthenticator
 import foundation.e.apps.utils.StorageComputer
 import foundation.e.apps.utils.eventBus.AppEvent
 import foundation.e.apps.utils.eventBus.EventBus
 import foundation.e.apps.utils.getFormattedString
 import foundation.e.apps.utils.isNetworkAvailable
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.flow.transformWhile
 import timber.log.Timber
@@ -139,14 +142,21 @@ class AppInstallProcessor @Inject constructor(
             val ageLimitValidationResult = validateAppAgeLimitUseCase.invoke(appInstall)
             if (ageLimitValidationResult.data?.isValid != true) {
                 if (ageLimitValidationResult.isSuccess()) {
-                    Timber.i("Content rating is not allowed for: ${appInstall.name}")
-                    EventBus.invokeEvent(AppEvent.AgeLimitRestrictionEvent(appInstall.name))
+                    awaitInvokeAgeLimitEvent(appInstall.name)
+                    if (ageLimitValidationResult.data?.requestPin == true){
+                        val isAuthenticated = ParentalControlAuthenticator.awaitAuthentication()
+                        if (isAuthenticated) {
+                            ageLimitValidationResult.setData(ContentRatingValidity(true))
+                        }
+                    }
                 } else {
                     EventBus.invokeEvent(AppEvent.ErrorMessageDialogEvent(R.string.data_load_error_desc))
                 }
 
-                appInstallComponents.appManagerWrapper.cancelDownload(appInstall)
-                return
+                if (ageLimitValidationResult.data?.isValid != true) {
+                    appInstallComponents.appManagerWrapper.cancelDownload(appInstall)
+                    return
+                }
             }
 
             if (!context.isNetworkAvailable()) {
@@ -167,11 +177,17 @@ class AppInstallProcessor @Inject constructor(
             InstallWorkManager.enqueueWork(appInstall, isAnUpdate)
         } catch (e: Exception) {
             Timber.e(
-                "Enqueuing App install work is failed for ${appInstall.packageName} exception: ${e.localizedMessage}",
-                e
+                e,
+                "Enqueuing App install work is failed for ${appInstall.packageName} exception: ${e.localizedMessage}"
             )
             appInstallComponents.appManagerWrapper.installationIssue(appInstall)
         }
+    }
+
+    suspend fun awaitInvokeAgeLimitEvent(type: String) {
+        val deferred = CompletableDeferred<Unit>()
+        EventBus.invokeEvent(AppEvent.AgeLimitRestrictionEvent(type, deferred))
+        deferred.await() // await closing dialog box
     }
 
     // returns TRUE if updating urls is successful, otherwise false.
