@@ -21,4 +21,5 @@ package foundation.e.apps.domain.model
 
 import com.aurora.gplayapi.data.models.ContentRating
 
-data class ContentRatingValidity(val isValid: Boolean, val contentRating: ContentRating? = null)
+data class ContentRatingValidity(val isValid: Boolean, val contentRating: ContentRating? = null,
+                                 val requestPin: Boolean = false)

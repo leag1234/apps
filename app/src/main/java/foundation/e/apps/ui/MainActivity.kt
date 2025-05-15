@@ -26,6 +26,7 @@ import android.view.View
 import android.widget.Toast
 import android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
@@ -58,6 +59,7 @@ import foundation.e.apps.ui.application.subFrags.ApplicationDialogFragment
 import foundation.e.apps.ui.purchase.AppPurchaseFragmentDirections
 import foundation.e.apps.ui.settings.SettingsFragment
 import foundation.e.apps.ui.setup.signin.SignInViewModel
+import foundation.e.apps.utils.ParentalControlAuthenticator
 import foundation.e.apps.utils.SystemInfoProvider
 import foundation.e.apps.utils.eventBus.AppEvent
 import foundation.e.apps.utils.eventBus.EventBus
@@ -65,8 +67,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import timber.log.Timber
+import kotlin.coroutines.cancellation.CancellationException
+import kotlin.coroutines.resume
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -80,8 +86,21 @@ class MainActivity : AppCompatActivity() {
         private const val SESSION_DIALOG_TAG = "session_dialog"
     }
 
+    private val parentalControlAuthenticatorLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val authenticationResult = result.data?.getBooleanExtra(
+                    ParentalControlAuthenticator.KEY_PARENTAL_CONTROL_RESULT, false) == true
+            ParentalControlAuthenticator.setResult(authenticationResult)
+        } else {
+            ParentalControlAuthenticator.setResult(false)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        ParentalControlAuthenticator.initLauncher(parentalControlAuthenticatorLauncher)
 
         // Add an OnBackPressedCallback to handle the back press
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -244,15 +263,28 @@ class MainActivity : AppCompatActivity() {
     }
 
     private suspend fun observeAgeLimitRestrictionEvent() {
-        EventBus.events.filter {
-            it is AppEvent.AgeLimitRestrictionEvent
-        }.collectLatest {
-            ApplicationDialogFragment(
-                getString(R.string.restricted_app, it.data as String),
-                getString(R.string.age_rate_limit_message, it.data as String),
-                positiveButtonText = getString(R.string.ok),
-            ).show(supportFragmentManager, TAG)
-        }
+        EventBus.events.filterIsInstance<AppEvent.AgeLimitRestrictionEvent>()
+            .collectLatest { event ->
+                suspendCancellableCoroutine<Unit> { continuation ->
+                    val dialog = ApplicationDialogFragment(
+                        getString(R.string.restricted_app, event.data as String),
+                        getString(R.string.age_rate_limit_message, event.data),
+                        positiveButtonText = getString(R.string.ok),
+                    )
+
+                    dialog.setOnDialogClosedListener {
+                        event.onClose?.complete(Unit)
+                        continuation.resume(Unit)
+                    }
+
+                    dialog.show(supportFragmentManager, TAG)
+
+                    continuation.invokeOnCancellation {
+                        dialog.dismissAllowingStateLoss()
+                        event.onClose?.completeExceptionally(CancellationException("Popup dismissed"))
+                    }
+                }
+            }
     }
 
     private fun observePurchaseDeclined() {
