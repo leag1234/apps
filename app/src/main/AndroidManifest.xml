@@ -72,6 +72,7 @@
         android:theme="@style/Theme.Apps"
         android:enableOnBackInvokedCallback="false"
         android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         tools:targetApi="tiramisu">
 
         <activity
