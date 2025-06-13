@@ -30,7 +30,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import okhttp3.Cache
 import okhttp3.Headers.Companion.toHeaders
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -49,7 +48,6 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 class GPlayHttpClient @Inject constructor(
-    private val cache: Cache,
     loggingInterceptor: HttpLoggingInterceptor
 ) : IHttpClient {
 
@@ -77,7 +75,6 @@ class GPlayHttpClient @Inject constructor(
         .callTimeout(HTTP_TIMEOUT_IN_SECOND, TimeUnit.SECONDS)
         .followRedirects(true)
         .followSslRedirects(true)
-        .cache(cache)
         .addInterceptor(loggingInterceptor)
         .build()
 
@@ -212,7 +209,6 @@ class GPlayHttpClient @Inject constructor(
                 }
 
                 STATUS_CODE_TOO_MANY_REQUESTS -> MainScope().launch {
-                    cache.evictAll()
                     if (url.toString().contains(SEARCH_SUGGEST)) {
                         return@launch
                     }

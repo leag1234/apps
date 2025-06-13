@@ -32,7 +32,6 @@ import io.mockk.mockkObject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
-import okhttp3.Cache
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.logging.HttpLoggingInterceptor
@@ -48,10 +47,7 @@ import org.mockito.kotlin.any
 import kotlin.test.assertFailsWith
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class GplyHttpClientTest {
-
-    @Mock
-    private lateinit var cache: Cache
+class GPlayHttpClientTest {
 
     @Mock
     private lateinit var loggingInterceptor: HttpLoggingInterceptor
@@ -70,7 +66,7 @@ class GplyHttpClientTest {
     @Before
     fun setup() {
         MockitoAnnotations.openMocks(this)
-        gPlayHttpClient = GPlayHttpClient(cache, loggingInterceptor)
+        gPlayHttpClient = GPlayHttpClient(loggingInterceptor)
         gPlayHttpClient.okHttpClient = this.okHttpClient
         call = FakeCall()
     }
