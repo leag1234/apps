@@ -46,6 +46,7 @@ import foundation.e.apps.data.application.utils.toApplication
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.handleNetworkResult
 import foundation.e.apps.data.login.AuthenticatorRepository
+import foundation.e.apps.data.login.PlayStoreAuthenticator
 import foundation.e.apps.data.playstore.utils.GPlayHttpClient
 import foundation.e.apps.utils.SystemInfoProvider
 import kotlinx.coroutines.Dispatchers
@@ -144,21 +145,39 @@ class PlayStoreRepository @Inject constructor(
         return categoryList
     }
 
-    override suspend fun getAppDetails(packageName: String): Application {
-        var appDetails: GplayApp?
-
-        val appDetailsHelper =
-            AppDetailsHelper(authenticatorRepository.getGPlayAuthOrThrow()).using(gPlayHttpClient)
-
+    override suspend fun getAppDetails(packageName: String): Application =
         withContext(Dispatchers.IO) {
-            appDetails = appDetailsHelper.getAppByPackageName(packageName)
+            var appDetails: GplayApp
+            appDetails = getAppDetailsHelper().getAppByPackageName(packageName)
+
+            if (!isEmulator() && appDetails.versionCode == 0) {
+                // Google Play returns limited result ( i.e. version code being 0) with a stale token,
+                // so we need to refresh authentication to get a new token.
+                Timber.i("Version code is 0 for ${appDetails.packageName}.")
+
+                refreshPlayStoreAuthentication()
+
+                appDetails = getAppDetailsHelper().getAppByPackageName(packageName)
+
+                if (appDetails.versionCode == 0) {
+                    Timber.w("After refreshing auth, version code is still 0. Giving up installation.")
+                    throw IllegalStateException("App version code cannot be 0")
+                }
+            }
+
+            appDetails.toApplication(context)
         }
 
-        if (!isEmulator() && appDetails?.versionCode == 0) {
-            throw IllegalStateException("App version code cannot be 0")
-        }
+    private fun getAppDetailsHelper(): AppDetailsHelper {
+        val authData = authenticatorRepository.getGPlayAuthOrThrow()
+        val appDetailsHelper = AppDetailsHelper(authData).using(gPlayHttpClient)
 
-        return appDetails?.toApplication(context) ?: Application()
+        return appDetailsHelper
+    }
+
+    private suspend fun refreshPlayStoreAuthentication() {
+        Timber.i("Refreshing authentication.")
+        authenticatorRepository.getAuthObjects(listOf(PlayStoreAuthenticator::class.java.simpleName))
     }
 
     suspend fun getAppDetailsWeb(packageName: String): Application? {
@@ -206,10 +225,7 @@ class PlayStoreRepository @Inject constructor(
         idOrPackageName: String,
         versionCode: Int,
         offerType: Int
-    ): List<File> {
-        val downloadData = mutableListOf<File>()
-        val authData = authenticatorRepository.getGPlayAuthOrThrow()
-
+    ): List<File> = withContext(Dispatchers.IO) {
         var version = versionCode
         var offer = offerType
 
@@ -223,11 +239,12 @@ class PlayStoreRepository @Inject constructor(
             throw IllegalStateException("Could not get download details for $idOrPackageName")
         }
 
-        withContext(Dispatchers.IO) {
-            val purchaseHelper = PurchaseHelper(authData).using(gPlayHttpClient)
-            downloadData.addAll(purchaseHelper.purchase(idOrPackageName, version, offer))
-        }
-        return downloadData
+        // Don't store auth data in a variable. Always get GPlay auth from repository,
+        // because auth might get refreshed while fetching app details.
+        val purchaseHelper = PurchaseHelper(authenticatorRepository.getGPlayAuthOrThrow())
+            .using(gPlayHttpClient)
+
+        buildList { addAll(purchaseHelper.purchase(idOrPackageName, version, offer)) }
     }
 
     suspend fun getOnDemandModule(

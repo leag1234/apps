@@ -206,7 +206,7 @@ class AppInstallProcessor @Inject constructor(
             )
             return false
         } catch (e: IllegalStateException) {
-            EventBus.invokeEvent(AppEvent.InvalidAuthEvent(AuthObject.GPlayAuth::class.java.simpleName))
+            Timber.e(e)
         } catch (e: Exception) {
             handleUpdateDownloadError(
                 appInstall,
