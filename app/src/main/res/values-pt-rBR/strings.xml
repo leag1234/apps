@@ -125,7 +125,7 @@
     <string name="free_space_for_update">Libere %1$s em seu telefone para obter as atualizações mais recentes.</string>
     <string name="copied">Copiado</string>
     <string name="open">Abrir</string>
-    <string name="retry">Repetir</string>
+    <string name="retry">Tente novamente</string>
     <string name="trackers_title">Rastreadores</string>
     <string name="version">Versão: <xliff:g id="version_code">%1$s</xliff:g></string>
     <string name="updated_on">Atualizado em: <xliff:g id="version_code">%1$s</xliff:g></string>
