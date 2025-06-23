@@ -174,4 +174,10 @@
     <string name="update">Atualização</string>
     <string name="downloads">Downloads</string>
     <string name="dialog_paidapp_message">Ao clicar em confirmar, você será direcionado para a página do Google Play do aplicativo para concluir a compra usando seu navegador. Clique em confirmar para comprar o %1$s por %2$s.</string>
+    <string name="google_login_alert_message">Recomendamos o uso de uma conta da Google dedicada para:
+\n
+\n\t• mitigar a microtargeting
+\n\t• limitar o impacto caso esta conta seja restrita pela Google</string>
+    <string name="split_install_warning_title">Aviso sobre %s</string>
+    <string name="message_fetching_content_rating">Buscando a classificação de conteúdo de todos os aplicativos que você instalou.</string>
 </resources>
