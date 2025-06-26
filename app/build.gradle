@@ -12,7 +12,7 @@ plugins {
 
 def appVersionMajor = 2
 def appVersionMinor = 13
-def appVersionPatch = 8
+def appVersionPatch = 9
 
 def getGitHash = { ->
     def stdOut = new ByteArrayOutputStream()
