@@ -180,4 +180,8 @@
 \n\t• limitar o impacto caso esta conta seja restrita pela Google</string>
     <string name="split_install_warning_title">Aviso sobre %s</string>
     <string name="message_fetching_content_rating">Buscando a classificação de conteúdo de todos os aplicativos que você instalou.</string>
+    <string name="or" weblate_ctx="welcome">Ou mostrar apenas</string>
+    <string name="notification_channel_desc">Canal de Instalação Dividida</string>
+    <string name="may_not_work_warning_message">Forçar a instalação permitirá que você faça o download e instale-o, mas não garantirá que ele funcionará.<br/><br/>A tentativa de instalar aplicativos não compatíveis pode causar falhas ou tornar o sistema mais lento.<br/><br/>Estamos trabalhando para melhorar a compatibilidade com este aplicativo em um futuro próximo.</string>
+    <string name="request_exodus_report_confirm_dialog">Clicar em \"%1$s\" abrirá uma aba em seu navegador com o nome do pacote do aplicativo preenchido previamente.&lt;br /&gt;&lt;br /&gt;Clique em \"Executar análise\" para iniciar a análise pelo Exodus.&lt;br /&gt;&lt;br /&gt;Quando o botão \"Ver o relatório\" for exibido (pode demorar um pouco, dependendo do aplicativo), você poderá fechar a aba e voltar à descrição do aplicativo em %2$s, onde deverá ver a Pontuação de Privacidade. Às vezes, o Exodus pode não conseguir analisar o aplicativo.&lt;br /&gt;&lt;br /&gt;N.B.: pode levar até 10 minutos para que a pontuação seja exibida na descrição do aplicativo.</string>
 </resources>
