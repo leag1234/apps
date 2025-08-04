@@ -50,7 +50,7 @@ data class Application(
     var status: Status = Status.UNAVAILABLE,
     val shareUrl: String = String(),
     val originalSize: Long = 0,
-    val appSize: String = String(),
+    var appSize: String = String(),
     var source: Source = Source.PLAY_STORE,
     val price: String = String(),
     val isFree: Boolean = true,
