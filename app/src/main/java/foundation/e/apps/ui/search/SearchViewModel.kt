@@ -32,6 +32,7 @@ import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.exodus.repositories.IAppPrivacyInfoRepository
 import foundation.e.apps.data.exodus.repositories.PrivacyScoreRepository
 import foundation.e.apps.data.login.AuthObject
+import foundation.e.apps.data.login.AuthenticatorRepository
 import foundation.e.apps.ui.parentFragment.LoadingViewModel
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.Dispatchers.Main
@@ -49,7 +50,8 @@ import javax.inject.Inject
 class SearchViewModel @Inject constructor(
     private val applicationRepository: ApplicationRepository,
     private val privacyScoreRepository: PrivacyScoreRepository,
-    private val appPrivacyInfoRepository: IAppPrivacyInfoRepository
+    private val appPrivacyInfoRepository: IAppPrivacyInfoRepository,
+    private val authenticatorRepository: AuthenticatorRepository
 ) : LoadingViewModel() {
 
     val searchSuggest: MutableLiveData<List<SearchSuggestEntry>?> = MutableLiveData()
@@ -98,32 +100,35 @@ class SearchViewModel @Inject constructor(
 
     fun loadData(
         query: String,
-        authObjects: List<AuthObject>,
         retryBlock: (failedObjects: List<AuthObject>) -> Boolean
     ) {
-        if (query.isBlank()) return
+        viewModelScope.launch {
+            if (query.isBlank()) return@launch
 
-        this.lastAuthObjects = authObjects
-        super.onLoadData(authObjects, { successObjects, failedObjects ->
-            viewModelScope.launch {
-                mutex.withLock {
-                    accumulatedList.clear()
+            val authObjects = authenticatorRepository.getAuthObjects()
+
+            lastAuthObjects = authObjects
+
+            super.onLoadData(authObjects, { successObjects, failedObjects ->
+                viewModelScope.launch {
+                    mutex.withLock {
+                        accumulatedList.clear()
+                    }
                 }
-            }
 
-            successObjects.find { it is AuthObject.CleanApk }?.run {
-                fetchCleanApkData(query)
-            }
+                successObjects.find { it is AuthObject.CleanApk }?.run {
+                    fetchCleanApkData(query)
+                }
 
-            successObjects.find { it is AuthObject.GPlayAuth }?.run {
-                fetchGplayData(query)
-            }
+                successObjects.find { it is AuthObject.GPlayAuth }?.run {
+                    fetchGplayData(query)
+                }
 
-            failedObjects.find { it is AuthObject.GPlayAuth }?.run {
-                fetchGplayData(query)
-            }
-
-        }, retryBlock)
+                failedObjects.find { it is AuthObject.GPlayAuth }?.run {
+                    fetchGplayData(query)
+                }
+            }, retryBlock)
+        }
     }
 
     /*
