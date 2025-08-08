@@ -313,9 +313,7 @@ class SearchFragment :
 
     private fun initiateSearch() {
         showLoadingUI()
-        searchViewModel.loadData(searchText) {
-            true
-        }
+        searchViewModel.loadData(searchText)
     }
 
     private fun showLoadingUI() {
