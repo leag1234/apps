@@ -176,10 +176,6 @@
 \n\t• limitare l\'impatto nel caso in cui l\'account venga bloccato da Google</string>
     <string name="free_space_for_update">Per poter scaricare l\'aggiornamento, devi liberare %1$s di spazio sullo smartphone.</string>
     <string name="notification_content_full_db">Se non liberi un pò di spazio sullo smartphone, App Lounge non può funzionare correttamente.</string>
-    <string name="split_install_warning_title">Avviso riguardante %s</string>
-    <string name="split_install_warning_text">%s vuole installare moduli aggiuntivi. Per poterlo fare, devi accedere nuovamente ad AppLounge.</string>
-    <string name="notification_channel_desc">Canale d\'installazione frazionata</string>
-    <string name="sign_in">Accedi</string>
     <string name="ignore">Ignora</string>
     <string name="checking_updates">Verifico Aggiornamenti...</string>
     <string name="request_exodus_report">Richiedi report ad Exodus</string>

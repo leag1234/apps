@@ -178,10 +178,6 @@ dependencies {
     implementation(project(":auth-data-lib"))
     implementation(project(":parental-control-data"))
 
-    // Library dependencies
-    // TODO: Add splitinstall-lib to a repo https://gitlab.e.foundation/e/os/backlog/-/issues/628
-    api(files("libs/splitinstall-lib.jar"))
-
     // eFoundation libraries
     implementation(libs.telemetry)
     implementation(libs.gplayapi)

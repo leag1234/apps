@@ -51,8 +51,6 @@ class DownloadManager @Inject constructor(
     private val downloadsMaps = HashMap<Long, Boolean>()
 
     companion object {
-        private val SDCARD_PATH = Environment.getExternalStorageDirectory().absolutePath
-        val EXTERNAL_STORAGE_TEMP_CACHE_DIR = "$SDCARD_PATH/Download/AppLounge/SplitInstallApks"
         private const val UNKNOWN_ERROR_OR_REASON = -1
     }
 
@@ -68,30 +66,6 @@ class DownloadManager @Inject constructor(
         }
 
         val downloadFile = File("$cacheDir/$fileName")
-
-        return downloadFile(url, downloadFile, downloadCompleted)
-    }
-
-    fun downloadFileInExternalStorage(
-        url: String,
-        subDirectoryPath: String,
-        fileName: String,
-        downloadCompleted: ((Boolean, String) -> Unit)?
-    ): Long {
-
-        val directoryFile = File("$EXTERNAL_STORAGE_TEMP_CACHE_DIR/$subDirectoryPath")
-        if (!directoryFile.exists()) {
-            directoryFile.mkdirs()
-        }
-
-        val downloadFile = File("$directoryFile/$fileName")
-        if (downloadFile.exists()) {
-            try {
-                downloadFile.delete()
-            } catch (exception: Exception) {
-                Timber.e("Could not delete already existing split apk: $downloadFile", exception)
-            }
-        }
 
         return downloadFile(url, downloadFile, downloadCompleted)
     }

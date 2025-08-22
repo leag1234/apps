@@ -98,7 +98,6 @@
     <string name="preference_update_apps_from_other_stores_description">Atualizar aplicativos instalados de outras lojas de aplicativos.
 \nEsses aplicativos tentarão ser atualizados a partir de aplicativos comuns e da categoria de código aberto.</string>
     <string name="notification_content_full_db">Libere espaço em seu telefone para que o App Lounge possa funcionar corretamente.</string>
-    <string name="sign_in">Entrar</string>
     <string name="ignore">Ignorar</string>
     <string name="nsfw_dialog_title">Aviso de Conteúdo</string>
     <string name="common_apps_unavailable">Aplicativos comuns indisponíveis</string>
@@ -169,7 +168,6 @@
 \n
 \nPressione Repetir para tentar novamente.</string>
     <string name="request_exodus_report">Solicitar relatório do Exodus</string>
-    <string name="split_install_warning_text">%s deseja instalar módulos extras. Você deve fazer login novamente no App Lounge para poder instalá-los.</string>
     <string name="privacy_description">A Pontuação de Privacidade é calculada automaticamente a partir de permissões e rastreadores detectados nos aplicativos. Ela dá uma ideia do quanto um aplicativo pode estar usar microtargeting para seus usuários.&lt;br /&gt;&lt;br /&gt;O código-fonte de seu algoritmo de computação pode ser &lt;a href=<xliff:g id="source_code">%1$s</xliff:g>&gt;encontrado aqui&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;A detecção de rastreadores é realizada usando as &lt;a href=<xliff:g id="exodus">%2$s</xliff:g>&gt;ferramentas do Exodus Privacy&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;Pontuação de 10.&lt;br /&gt;&lt;br /&gt;Saiba mais sobre como a Pontuação de Privacidade é calculada, suas limitações e como você pode se proteger do microtargeting &lt;a href=<xliff:g id="e_doc">%3$s</xliff:g>&gt;nesta página&lt;/a&gt;.</string>
     <string name="update">Atualização</string>
     <string name="downloads">Downloads</string>
@@ -178,10 +176,8 @@
 \n
 \n\t• mitigar a microtargeting
 \n\t• limitar o impacto caso esta conta seja restrita pela Google</string>
-    <string name="split_install_warning_title">Aviso sobre %s</string>
     <string name="message_fetching_content_rating">Buscando a classificação de conteúdo de todos os aplicativos que você instalou.</string>
     <string name="or" weblate_ctx="welcome">Ou mostrar apenas</string>
-    <string name="notification_channel_desc">Canal de Instalação Dividida</string>
     <string name="may_not_work_warning_message">Forçar a instalação permitirá que você faça o download e instale-o, mas não garantirá que ele funcionará.<br/><br/>A tentativa de instalar aplicativos não compatíveis pode causar falhas ou tornar o sistema mais lento.<br/><br/>Estamos trabalhando para melhorar a compatibilidade com este aplicativo em um futuro próximo.</string>
     <string name="request_exodus_report_confirm_dialog">Clicar em \"%1$s\" abrirá uma aba em seu navegador com o nome do pacote do aplicativo preenchido previamente.&lt;br /&gt;&lt;br /&gt;Clique em \"Executar análise\" para iniciar a análise pelo Exodus.&lt;br /&gt;&lt;br /&gt;Quando o botão \"Ver o relatório\" for exibido (pode demorar um pouco, dependendo do aplicativo), você poderá fechar a aba e voltar à descrição do aplicativo em %2$s, onde deverá ver a Pontuação de Privacidade. Às vezes, o Exodus pode não conseguir analisar o aplicativo.&lt;br /&gt;&lt;br /&gt;N.B.: pode levar até 10 minutos para que a pontuação seja exibida na descrição do aplicativo.</string>
 </resources>

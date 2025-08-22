@@ -164,7 +164,6 @@
     <string name="anonymous_login_failed_desc">Це може бути тому, що токен не міг бути згенерований / підтверджений, або за інших причин.
 \n
 \nНатисніть «Повторити спробу» щоб спробувати знову.</string>
-    <string name="sign_in">Зареєструватися</string>
     <string name="account_unavailable">Обліковий запис недоступний</string>
     <string name="share">Поділитися</string>
 </resources>
