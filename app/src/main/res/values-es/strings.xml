@@ -198,7 +198,7 @@
     <string name="common_apps_unavailable">Aplicaciones comunes no disponibles</string>
     <string name="open_source_apps_unavailable">Aplicaciones de código abierto y PWA no disponibles</string>
     <string name="common_apps_data_load_error_description">Se produjo un error al cargar las aplicaciones comunes. Solo aplicaciones de código abierto y PWA están disponibles por ahora.</string>
-    <string name="open_source_apps_data_load_error_description">Se produjo un error al cargar las aplicaciones PWA y de código abierto. Solo las aplicaciones comunes están disponibles por ahora.</string>
+    <string name="open_source_apps_data_load_error_description">Hubo un error al cargar las aplicaciones PWA y de código abierto. Solo aplicaciones comunes están disponibles por ahora.</string>
     <string name="own_update_warning_description">App Lounge se cerrará durante la instalación de la actualización. Por favor, abstente de hacer nada en hasta que la actualización (descarga + instalación) haya terminado. Podrás usarla en un par de minutos como máximo.</string>
     <string name="own_update_warning_title">¡Advertencia de actualización!</string>
 </resources>
