@@ -30,8 +30,8 @@ import foundation.e.apps.data.application.downloadInfo.DownloadInfoApi
 import foundation.e.apps.data.application.downloadInfo.DownloadInfoApiImpl
 import foundation.e.apps.data.application.home.HomeApi
 import foundation.e.apps.data.application.home.HomeApiImpl
-import foundation.e.apps.data.application.search.SearchApi
-import foundation.e.apps.data.application.search.SearchApiImpl
+import foundation.e.apps.data.application.search.SearchRepository
+import foundation.e.apps.data.application.search.SearchRepositoryImpl
 import javax.inject.Singleton
 
 @Module
@@ -52,7 +52,7 @@ interface DataModule {
 
     @Singleton
     @Binds
-    fun getSearchApi(searchApi: SearchApiImpl): SearchApi
+    fun getSearchRepository(searchRepository: SearchRepositoryImpl): SearchRepository
 
     @Singleton
     @Binds

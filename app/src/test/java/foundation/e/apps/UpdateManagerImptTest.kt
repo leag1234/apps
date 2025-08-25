@@ -27,7 +27,7 @@ import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.faultyApps.FaultyAppRepository
 import foundation.e.apps.data.fdroid.FDroidRepository
 import foundation.e.apps.data.application.ApplicationRepository
-import foundation.e.apps.data.application.search.SearchApi
+import foundation.e.apps.data.application.search.SearchRepository
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.gitlab.SystemAppsUpdatesRepository
@@ -365,9 +365,9 @@ class UpdateManagerImptTest {
         gplayUpdates: Pair<MutableList<Application>, ResultStatus>,
         systemAppUpdates: MutableList<Application> = mutableListOf(),
         selectedApplicationSources: List<String> = mutableListOf(
-            SearchApi.APP_TYPE_ANY,
-            SearchApi.APP_TYPE_OPEN,
-            SearchApi.APP_TYPE_PWA
+            SearchRepository.APP_TYPE_ANY,
+            SearchRepository.APP_TYPE_OPEN,
+            SearchRepository.APP_TYPE_PWA
         )
     ) {
         Mockito.`when`(

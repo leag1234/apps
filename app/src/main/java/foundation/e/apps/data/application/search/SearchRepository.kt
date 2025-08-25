@@ -19,7 +19,6 @@
 package foundation.e.apps.data.application.search
 
 import com.aurora.gplayapi.SearchSuggestEntry
-import com.aurora.gplayapi.data.models.AuthData
 import com.aurora.gplayapi.data.models.SearchBundle
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.application.data.Application
@@ -28,7 +27,7 @@ typealias GplaySearchResult = ResultSupreme<Pair<List<Application>, Set<SearchBu
 
 typealias SearchResult = ResultSupreme<Pair<List<Application>, Boolean>>
 
-interface SearchApi {
+interface SearchRepository {
     companion object {
         const val APP_TYPE_ANY = "any"
         const val APP_TYPE_OPEN = "open"

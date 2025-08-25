@@ -28,9 +28,9 @@ import foundation.e.apps.data.Stores
 import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.data.Application
-import foundation.e.apps.data.application.search.SearchApi.Companion.APP_TYPE_ANY
-import foundation.e.apps.data.application.search.SearchApi.Companion.APP_TYPE_OPEN
-import foundation.e.apps.data.application.search.SearchApi.Companion.APP_TYPE_PWA
+import foundation.e.apps.data.application.search.SearchRepository.Companion.APP_TYPE_ANY
+import foundation.e.apps.data.application.search.SearchRepository.Companion.APP_TYPE_OPEN
+import foundation.e.apps.data.application.search.SearchRepository.Companion.APP_TYPE_PWA
 import foundation.e.apps.data.enums.ResultStatus
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.handleNetworkResult
@@ -41,12 +41,12 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class SearchApiImpl @Inject constructor(
+class SearchRepositoryImpl @Inject constructor(
     private val appsApi: AppsApi,
     private val appSources: AppSourcesContainer,
     private val stores: Stores,
     private val applicationDataManager: ApplicationDataManager
-) : SearchApi {
+) : SearchRepository {
 
     @Inject
     @ApplicationContext

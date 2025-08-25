@@ -22,7 +22,7 @@ import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
-import foundation.e.apps.data.application.search.SearchApi
+import foundation.e.apps.data.application.search.SearchRepository
 import foundation.e.apps.data.cleanapk.CleanApkRetrofit
 import foundation.e.apps.data.cleanapk.data.categories.Categories
 import foundation.e.apps.data.cleanapk.data.search.Search
@@ -52,7 +52,7 @@ class CleanApkPwaRepository @Inject constructor(
 
         listHome.forEach { (title, apps) ->
             apps.forEach { app -> app.source = Source.PWA }
-            list.add(Home(title, apps, SearchApi.APP_TYPE_PWA))
+            list.add(Home(title, apps, SearchRepository.APP_TYPE_PWA))
         }
 
         return list

@@ -32,7 +32,7 @@ import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import foundation.e.apps.OpenForTesting
-import foundation.e.apps.data.application.search.SearchApi
+import foundation.e.apps.data.application.search.SearchRepository
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.enums.Type
@@ -93,8 +93,6 @@ class AppLoungePackageManager @Inject constructor(
     /**
      * This method should be only used for native apps!
      * If you are using for any FusedApp, please consider that it can be a PWA!
-     *
-     * Recommended to use: [SearchApi.getFusedAppInstallationStatus].
      */
     fun getPackageStatus(
         packageName: String,

@@ -21,7 +21,6 @@ package foundation.e.apps.data.application
 import androidx.lifecycle.LiveData
 import com.aurora.gplayapi.SearchSuggestEntry
 import com.aurora.gplayapi.data.models.AuthData
-import com.aurora.gplayapi.data.models.SearchBundle
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.category.CategoryApi
@@ -34,8 +33,7 @@ import foundation.e.apps.data.application.data.Category
 import foundation.e.apps.data.application.data.Home
 import foundation.e.apps.data.application.downloadInfo.DownloadInfoApi
 import foundation.e.apps.data.application.home.HomeApi
-import foundation.e.apps.data.application.search.GplaySearchResult
-import foundation.e.apps.data.application.search.SearchApi
+import foundation.e.apps.data.application.search.SearchRepository
 import foundation.e.apps.data.application.utils.CategoryType
 import foundation.e.apps.data.install.models.AppInstall
 import foundation.e.apps.data.application.search.SearchResult
@@ -44,7 +42,7 @@ import javax.inject.Singleton
 
 @Singleton
 class ApplicationRepository @Inject constructor(
-    private val searchAPIImpl: SearchApi,
+    private val searchRepository: SearchRepository,
     private val homeApi: HomeApi,
     private val categoryApi: CategoryApi,
     private val appsApi: AppsApi,
@@ -56,7 +54,7 @@ class ApplicationRepository @Inject constructor(
     }
 
     fun getSelectedAppTypes(): List<String> {
-        return searchAPIImpl.getSelectedAppTypes()
+        return searchRepository.getSelectedAppTypes()
     }
 
     suspend fun getApplicationDetails(
@@ -107,19 +105,19 @@ class ApplicationRepository @Inject constructor(
     }
 
     suspend fun getSearchSuggestions(query: String): List<SearchSuggestEntry> {
-        return searchAPIImpl.getSearchSuggestions(query)
+        return searchRepository.getSearchSuggestions(query)
     }
 
     suspend fun getCleanApkSearchResults(
         query: String
     ): SearchResult {
-        return searchAPIImpl.getCleanApkSearchResults(query)
+        return searchRepository.getCleanApkSearchResults(query)
     }
 
     suspend fun getGplaySearchResults(
         query: String
     ): SearchResult {
-        return searchAPIImpl.getGplaySearchResult(query)
+        return searchRepository.getGplaySearchResult(query)
     }
 
     suspend fun getAppsListBasedOnCategory(

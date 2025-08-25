@@ -22,7 +22,7 @@ import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.category.CategoryApi
 import foundation.e.apps.data.application.downloadInfo.DownloadInfoApi
 import foundation.e.apps.data.application.home.HomeApi
-import foundation.e.apps.data.application.search.SearchApi
+import foundation.e.apps.data.application.search.SearchRepository
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -31,11 +31,11 @@ import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.mockito.kotlin.any
 
-class SearchApiRepositoryTest {
+class SearchRepositoryTest {
     private lateinit var applicationRepository: ApplicationRepository
 
     @Mock
-    private lateinit var fusedAPIImpl: SearchApi
+    private lateinit var searchRepository: SearchRepository
 
     @Mock
     private lateinit var homeApi: HomeApi
@@ -53,7 +53,7 @@ class SearchApiRepositoryTest {
     fun setup() {
         MockitoAnnotations.openMocks(this)
         applicationRepository =
-            ApplicationRepository(fusedAPIImpl, homeApi, categoryApi, appsApi, downloadInfoApi)
+            ApplicationRepository(searchRepository, homeApi, categoryApi, appsApi, downloadInfoApi)
     }
 
     @Test
