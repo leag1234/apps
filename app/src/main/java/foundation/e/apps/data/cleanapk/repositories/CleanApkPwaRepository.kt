@@ -25,6 +25,7 @@ import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
 import foundation.e.apps.data.application.search.SearchRepository
 import foundation.e.apps.data.cleanapk.CleanApkRetrofit
+import foundation.e.apps.data.cleanapk.CleanApkSearchHelper
 import foundation.e.apps.data.cleanapk.data.categories.Categories
 import foundation.e.apps.data.cleanapk.data.search.Search
 import foundation.e.apps.data.enums.Source
@@ -34,7 +35,8 @@ import javax.inject.Inject
 class CleanApkPwaRepository @Inject constructor(
     private val cleanApkRetrofit: CleanApkRetrofit,
     private val homeConverter: HomeConverter,
-    @ApplicationContext val context: Context
+    @ApplicationContext val context: Context,
+    private val cleanApkSearchHelper: CleanApkSearchHelper
 ) : CleanApkRepository {
 
     override suspend fun getHomeScreenData(list: MutableList<Home>): List<Home> {
@@ -88,23 +90,10 @@ class CleanApkPwaRepository @Inject constructor(
     }
 
     override suspend fun getSearchResults(pattern: String): List<Application> {
-        val searchResult = cleanApkRetrofit.searchApps(
-            pattern,
-            CleanApkRetrofit.APP_SOURCE_ANY,
-            CleanApkRetrofit.APP_TYPE_PWA,
-            NUMBER_OF_ITEMS,
-            NUMBER_OF_PAGES
+        return cleanApkSearchHelper.getSearchResults(
+            keyword = pattern,
+            appSource = CleanApkRetrofit.APP_SOURCE_ANY,
+            appType = CleanApkRetrofit.APP_TYPE_PWA,
         )
-
-        val apps = searchResult.body()?.apps
-        apps?.forEach { app ->
-            app.source = if (app.is_pwa) {
-                Source.PWA
-            } else {
-                Source.OPEN_SOURCE
-            }
-        }
-
-        return apps ?: emptyList()
     }
 }

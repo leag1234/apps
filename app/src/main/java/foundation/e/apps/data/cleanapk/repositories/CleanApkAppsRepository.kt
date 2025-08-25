@@ -23,6 +23,7 @@ import foundation.e.apps.data.application.data.Home
 import foundation.e.apps.data.application.search.SearchRepository
 import foundation.e.apps.data.cleanapk.CleanApkDownloadInfoFetcher
 import foundation.e.apps.data.cleanapk.CleanApkRetrofit
+import foundation.e.apps.data.cleanapk.CleanApkSearchHelper
 import foundation.e.apps.data.cleanapk.data.categories.Categories
 import foundation.e.apps.data.cleanapk.data.download.Download
 import foundation.e.apps.data.cleanapk.data.search.Search
@@ -32,7 +33,8 @@ import javax.inject.Inject
 
 class CleanApkAppsRepository @Inject constructor(
     private val cleanApkRetrofit: CleanApkRetrofit,
-    private val homeConverter: HomeConverter
+    private val homeConverter: HomeConverter,
+    private val cleanApkSearchHelper: CleanApkSearchHelper
 ) : CleanApkRepository, CleanApkDownloadInfoFetcher {
 
     override suspend fun getHomeScreenData(list: MutableList<Home>): List<Home> {
@@ -89,24 +91,11 @@ class CleanApkAppsRepository @Inject constructor(
     }
 
     override suspend fun getSearchResults(pattern: String): List<Application> {
-        val searchResult = cleanApkRetrofit.searchApps(
-            pattern,
-            CleanApkRetrofit.APP_SOURCE_FOSS,
-            CleanApkRetrofit.APP_TYPE_NATIVE,
-            NUMBER_OF_ITEMS,
-            NUMBER_OF_PAGES
+        return cleanApkSearchHelper.getSearchResults(
+            keyword = pattern,
+            appSource = CleanApkRetrofit.APP_SOURCE_FOSS,
+            appType = CleanApkRetrofit.APP_TYPE_NATIVE
         )
-
-        val apps = searchResult.body()?.apps
-        apps?.forEach { app ->
-            app.source = if (app.is_pwa) {
-                Source.PWA
-            } else {
-                Source.OPEN_SOURCE
-            }
-        }
-
-        return apps ?: emptyList()
     }
 
     override suspend fun getDownloadInfo(idOrPackageName: String, versionCode: Any?): Response<Download> {
