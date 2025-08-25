@@ -1,6 +1,6 @@
 /*
+ * Copyright (C) 2025 e Foundation
  * Copyright MURENA SAS 2023
- * Apps  Quickly and easily install Android apps onto your device!
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,16 +14,13 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
  */
 
 package foundation.e.apps.data.application.search
 
-import com.aurora.gplayapi.SearchSuggestEntry
-import com.aurora.gplayapi.data.models.SearchBundle
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.application.data.Application
-
-typealias GplaySearchResult = ResultSupreme<Pair<List<Application>, Set<SearchBundle.SubBundle>>>
 
 typealias SearchResult = ResultSupreme<Pair<List<Application>, Boolean>>
 
@@ -50,5 +47,5 @@ interface SearchRepository {
         query: String,
     ): SearchResult
 
-    suspend fun getSearchSuggestions(query: String): List<SearchSuggestEntry>
+    suspend fun getSearchSuggestions(query: String): List<SearchSuggestion>
 }

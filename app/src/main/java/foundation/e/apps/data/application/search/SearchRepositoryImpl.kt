@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2024-2025 e Foundation
  * Copyright (C) 2024 MURENA SAS
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +20,6 @@
 package foundation.e.apps.data.application.search
 
 import android.content.Context
-import com.aurora.gplayapi.SearchSuggestEntry
 import com.aurora.gplayapi.data.models.SearchBundle
 import dagger.hilt.android.qualifiers.ApplicationContext
 import foundation.e.apps.data.AppSourcesContainer
@@ -280,13 +280,13 @@ class SearchRepositoryImpl @Inject constructor(
         return ResultSupreme.create(result.getResultStatus(), application)
     }
 
-    override suspend fun getSearchSuggestions(query: String): List<SearchSuggestEntry> {
-        var searchSuggesions = listOf<SearchSuggestEntry>()
+    override suspend fun getSearchSuggestions(query: String): List<SearchSuggestion> {
+        var searchSuggestions = listOf<SearchSuggestion>()
         handleNetworkResult {
-            searchSuggesions = appSources.gplayRepo.getSearchSuggestions(query)
+            searchSuggestions = appSources.gplayRepo.getSearchSuggestions(query)
         }
 
-        return searchSuggesions
+        return searchSuggestions
     }
 
     private suspend fun getCleanAPKSearchResults(

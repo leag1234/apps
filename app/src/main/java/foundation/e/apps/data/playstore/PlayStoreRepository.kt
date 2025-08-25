@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024 MURENA SAS
+ * Copyright (C) 2024-2025 e Foundation
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -39,6 +39,7 @@ import foundation.e.apps.data.StoreRepository
 import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
+import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.application.utils.CategoryType
 import foundation.e.apps.data.application.utils.toApplication
 import foundation.e.apps.data.enums.Source
@@ -103,13 +104,14 @@ class PlayStoreRepository @Inject constructor(
         }
     }
 
-    suspend fun getSearchSuggestions(query: String): List<SearchSuggestEntry> {
+    suspend fun getSearchSuggestions(query: String): List<SearchSuggestion> {
         val searchData = mutableListOf<SearchSuggestEntry>()
         withContext(Dispatchers.IO) {
             val searchHelper = WebSearchHelper().using(gPlayHttpClient)
             searchData.addAll(searchHelper.searchSuggestions(query))
         }
         return searchData.filter { it.title.isNotBlank() }
+            .map { SearchSuggestion(it.title, source = Source.PLAY_STORE) }
     }
 
     fun getAppsByCategory(category: String, pageUrl: String?): StreamCluster {

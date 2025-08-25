@@ -39,13 +39,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.aurora.gplayapi.SearchSuggestEntry
 import com.facebook.shimmer.ShimmerFrameLayout
 import com.google.android.material.chip.Chip
 import dagger.hilt.android.AndroidEntryPoint
 import foundation.e.apps.R
 import foundation.e.apps.data.application.ApplicationInstaller
 import foundation.e.apps.data.application.data.Application
+import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.install.models.AppInstall
 import foundation.e.apps.databinding.FragmentSearchBinding
@@ -247,7 +247,7 @@ class SearchFragment :
             CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER
         )
 
-        searchViewModel.searchSuggest.observe(viewLifecycleOwner) {
+        searchViewModel.searchSuggestions.observe(viewLifecycleOwner) {
             it?.let { populateSuggestionsAdapter(it) }
         }
     }
@@ -417,9 +417,9 @@ class SearchFragment :
     }
 
     override fun onSuggestionClick(position: Int): Boolean {
-        searchViewModel.searchSuggest.value?.let {
+        searchViewModel.searchSuggestions.value?.let {
             if (it.isNotEmpty()) {
-                searchView?.setQuery(it[position].title, true)
+                searchView?.setQuery(it[position].suggestion, true)
             }
         }
         return true
@@ -464,11 +464,11 @@ class SearchFragment :
         }
     }
 
-    private fun populateSuggestionsAdapter(suggestions: List<SearchSuggestEntry>?) {
+    private fun populateSuggestionsAdapter(suggestions: List<SearchSuggestion>?) {
         val cursor = MatrixCursor(arrayOf(BaseColumns._ID, SUGGESTION_KEY))
         suggestions?.let {
             for (i in it.indices) {
-                cursor.addRow(arrayOf(i, it[i].title))
+                cursor.addRow(arrayOf(i, it[i].suggestion))
             }
         }
         searchView?.suggestionsAdapter?.changeCursor(cursor)

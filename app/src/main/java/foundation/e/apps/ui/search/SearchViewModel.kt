@@ -1,6 +1,5 @@
 /*
- * Apps  Quickly and easily install Android apps onto your device!
- * Copyright (C) 2021  E FOUNDATION
+ * Copyright (C) 2021-2025 e Foundation
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,6 +13,7 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
  */
 
 package foundation.e.apps.ui.search
@@ -23,12 +23,12 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.gplayapi.SearchSuggestEntry
 import dagger.hilt.android.lifecycle.HiltViewModel
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.search.SearchResult
+import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.exodus.repositories.IAppPrivacyInfoRepository
 import foundation.e.apps.data.exodus.repositories.PrivacyScoreRepository
@@ -49,7 +49,7 @@ class SearchViewModel @Inject constructor(
     private val appPrivacyInfoRepository: IAppPrivacyInfoRepository
 ) : ViewModel() {
 
-    val searchSuggest: MutableLiveData<List<SearchSuggestEntry>?> = MutableLiveData()
+    val searchSuggestions: MutableLiveData<List<SearchSuggestion>> = MutableLiveData()
 
     private val _searchResult: MutableLiveData<SearchResult> =
         MutableLiveData()
@@ -81,7 +81,7 @@ class SearchViewModel @Inject constructor(
 
     fun getSearchSuggestions(query: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            searchSuggest.postValue(
+            searchSuggestions.postValue(
                 applicationRepository.getSearchSuggestions(query)
             )
         }

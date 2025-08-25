@@ -1,6 +1,5 @@
 /*
- * Apps  Quickly and easily install Android apps onto your device!
- * Copyright (C) 2021  E FOUNDATION
+ * Copyright (C) 2021-2025 e Foundation
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,29 +13,30 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
  */
 
 package foundation.e.apps.data.application
 
 import androidx.lifecycle.LiveData
-import com.aurora.gplayapi.SearchSuggestEntry
 import com.aurora.gplayapi.data.models.AuthData
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.category.CategoryApi
-import foundation.e.apps.data.enums.FilterLevel
-import foundation.e.apps.data.enums.ResultStatus
-import foundation.e.apps.data.enums.Source
-import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Category
 import foundation.e.apps.data.application.data.Home
 import foundation.e.apps.data.application.downloadInfo.DownloadInfoApi
 import foundation.e.apps.data.application.home.HomeApi
 import foundation.e.apps.data.application.search.SearchRepository
-import foundation.e.apps.data.application.utils.CategoryType
-import foundation.e.apps.data.install.models.AppInstall
 import foundation.e.apps.data.application.search.SearchResult
+import foundation.e.apps.data.application.search.SearchSuggestion
+import foundation.e.apps.data.application.utils.CategoryType
+import foundation.e.apps.data.enums.FilterLevel
+import foundation.e.apps.data.enums.ResultStatus
+import foundation.e.apps.data.enums.Source
+import foundation.e.apps.data.enums.Status
+import foundation.e.apps.data.install.models.AppInstall
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -104,7 +104,7 @@ class ApplicationRepository @Inject constructor(
         return categoryApi.getCategoriesList(type)
     }
 
-    suspend fun getSearchSuggestions(query: String): List<SearchSuggestEntry> {
+    suspend fun getSearchSuggestions(query: String): List<SearchSuggestion> {
         return searchRepository.getSearchSuggestions(query)
     }
 
