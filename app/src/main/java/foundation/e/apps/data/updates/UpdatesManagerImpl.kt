@@ -29,7 +29,6 @@ import foundation.e.apps.data.enums.isUnFiltered
 import foundation.e.apps.data.faultyApps.FaultyAppRepository
 import foundation.e.apps.data.fdroid.FDroidRepository
 import foundation.e.apps.data.application.ApplicationRepository
-import foundation.e.apps.data.application.search.SearchRepository.Companion.APP_TYPE_ANY
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.gitlab.SystemAppsUpdatesRepository
@@ -105,7 +104,7 @@ class UpdatesManagerImpl @Inject constructor(
         }
 
         // Get GPlay app updates
-        if (getApplicationCategoryPreference().contains(APP_TYPE_ANY) &&
+        if (getApplicationCategoryPreference().contains(ApplicationRepository.APP_TYPE_ANY) &&
             gPlayInstalledApps.isNotEmpty()
         ) {
 

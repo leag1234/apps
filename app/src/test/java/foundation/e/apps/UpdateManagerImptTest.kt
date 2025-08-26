@@ -365,9 +365,9 @@ class UpdateManagerImptTest {
         gplayUpdates: Pair<MutableList<Application>, ResultStatus>,
         systemAppUpdates: MutableList<Application> = mutableListOf(),
         selectedApplicationSources: List<String> = mutableListOf(
-            SearchRepository.APP_TYPE_ANY,
-            SearchRepository.APP_TYPE_OPEN,
-            SearchRepository.APP_TYPE_PWA
+            ApplicationRepository.APP_TYPE_ANY,
+            ApplicationRepository.APP_TYPE_OPEN,
+            ApplicationRepository.APP_TYPE_PWA
         )
     ) {
         Mockito.`when`(

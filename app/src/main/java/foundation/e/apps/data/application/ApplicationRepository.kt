@@ -21,6 +21,7 @@ package foundation.e.apps.data.application
 import androidx.lifecycle.LiveData
 import com.aurora.gplayapi.data.models.AuthData
 import foundation.e.apps.data.ResultSupreme
+import foundation.e.apps.data.Stores
 import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.category.CategoryApi
 import foundation.e.apps.data.application.data.Application
@@ -28,9 +29,6 @@ import foundation.e.apps.data.application.data.Category
 import foundation.e.apps.data.application.data.Home
 import foundation.e.apps.data.application.downloadInfo.DownloadInfoApi
 import foundation.e.apps.data.application.home.HomeApi
-import foundation.e.apps.data.application.search.SearchRepository
-import foundation.e.apps.data.application.search.SearchResult
-import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.application.utils.CategoryType
 import foundation.e.apps.data.enums.FilterLevel
 import foundation.e.apps.data.enums.ResultStatus
@@ -42,19 +40,30 @@ import javax.inject.Singleton
 
 @Singleton
 class ApplicationRepository @Inject constructor(
-    private val searchRepository: SearchRepository,
     private val homeApi: HomeApi,
     private val categoryApi: CategoryApi,
     private val appsApi: AppsApi,
-    private val downloadInfoApi: DownloadInfoApi
+    private val downloadInfoApi: DownloadInfoApi,
+    private val stores: Stores
 ) {
+    companion object {
+        const val APP_TYPE_ANY = "any"
+        const val APP_TYPE_OPEN = "open"
+        const val APP_TYPE_PWA = "pwa"
+    }
+
 
     suspend fun getHomeScreenData(): LiveData<ResultSupreme<List<Home>>> {
         return homeApi.fetchHomeScreenData()
     }
 
     fun getSelectedAppTypes(): List<String> {
-        return searchRepository.getSelectedAppTypes()
+        val selectedAppTypes = mutableListOf<String>()
+        if (stores.isStoreEnabled(Source.PLAY_STORE)) selectedAppTypes.add(APP_TYPE_ANY)
+        if (stores.isStoreEnabled(Source.OPEN_SOURCE)) selectedAppTypes.add(APP_TYPE_OPEN)
+        if (stores.isStoreEnabled(Source.PWA)) selectedAppTypes.add(APP_TYPE_PWA)
+
+        return selectedAppTypes
     }
 
     suspend fun getApplicationDetails(
@@ -102,22 +111,6 @@ class ApplicationRepository @Inject constructor(
         type: CategoryType,
     ): Pair<List<Category>, ResultStatus> {
         return categoryApi.getCategoriesList(type)
-    }
-
-    suspend fun getSearchSuggestions(query: String): List<SearchSuggestion> {
-        return searchRepository.getSearchSuggestions(query)
-    }
-
-    suspend fun getCleanApkSearchResults(
-        query: String
-    ): SearchResult {
-        return searchRepository.getCleanApkSearchResults(query)
-    }
-
-    suspend fun getGplaySearchResults(
-        query: String
-    ): SearchResult {
-        return searchRepository.getGplaySearchResult(query)
     }
 
     suspend fun getAppsListBasedOnCategory(

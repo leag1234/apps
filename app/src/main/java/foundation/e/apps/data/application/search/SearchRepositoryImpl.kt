@@ -28,9 +28,6 @@ import foundation.e.apps.data.Stores
 import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.data.Application
-import foundation.e.apps.data.application.search.SearchRepository.Companion.APP_TYPE_ANY
-import foundation.e.apps.data.application.search.SearchRepository.Companion.APP_TYPE_OPEN
-import foundation.e.apps.data.application.search.SearchRepository.Companion.APP_TYPE_PWA
 import foundation.e.apps.data.enums.ResultStatus
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.handleNetworkResult
@@ -51,15 +48,6 @@ class SearchRepositoryImpl @Inject constructor(
     @Inject
     @ApplicationContext
     lateinit var context: Context
-
-    override fun getSelectedAppTypes(): List<String> {
-        val selectedAppTypes = mutableListOf<String>()
-        if (stores.isStoreEnabled(Source.PLAY_STORE)) selectedAppTypes.add(APP_TYPE_ANY)
-        if (stores.isStoreEnabled(Source.OPEN_SOURCE)) selectedAppTypes.add(APP_TYPE_OPEN)
-        if (stores.isStoreEnabled(Source.PWA)) selectedAppTypes.add(APP_TYPE_PWA)
-
-        return selectedAppTypes
-    }
 
     /**
      * Fetches search results from cleanAPK and returns them

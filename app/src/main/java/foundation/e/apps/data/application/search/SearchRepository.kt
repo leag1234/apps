@@ -25,13 +25,6 @@ import foundation.e.apps.data.application.data.Application
 typealias SearchResult = ResultSupreme<Pair<List<Application>, Boolean>>
 
 interface SearchRepository {
-    companion object {
-        const val APP_TYPE_ANY = "any"
-        const val APP_TYPE_OPEN = "open"
-        const val APP_TYPE_PWA = "pwa"
-    }
-
-    fun getSelectedAppTypes(): List<String>
 
     /**
      * Fetches search results from cleanAPK and GPlay servers and returns them

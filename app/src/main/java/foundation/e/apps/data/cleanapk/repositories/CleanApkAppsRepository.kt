@@ -18,6 +18,7 @@
 
 package foundation.e.apps.data.cleanapk.repositories
 
+import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
 import foundation.e.apps.data.application.search.SearchRepository
@@ -53,7 +54,7 @@ class CleanApkAppsRepository @Inject constructor(
 
         listHome.forEach { (title, apps) ->
             apps.forEach { app -> app.source = Source.OPEN_SOURCE }
-            list.add(Home(title, apps, SearchRepository.APP_TYPE_OPEN))
+            list.add(Home(title, apps, ApplicationRepository.APP_TYPE_OPEN))
         }
 
         return list

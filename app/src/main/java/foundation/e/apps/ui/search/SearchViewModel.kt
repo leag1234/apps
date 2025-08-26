@@ -27,6 +27,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Application
+import foundation.e.apps.data.application.search.SearchRepository
 import foundation.e.apps.data.application.search.SearchResult
 import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.enums.Source
@@ -45,6 +46,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SearchViewModel @Inject constructor(
     private val applicationRepository: ApplicationRepository,
+    private val searchRepository: SearchRepository,
     private val privacyScoreRepository: PrivacyScoreRepository,
     private val appPrivacyInfoRepository: IAppPrivacyInfoRepository
 ) : ViewModel() {
@@ -82,7 +84,7 @@ class SearchViewModel @Inject constructor(
     fun getSearchSuggestions(query: String) {
         viewModelScope.launch(Dispatchers.IO) {
             searchSuggestions.postValue(
-                applicationRepository.getSearchSuggestions(query)
+                searchRepository.getSearchSuggestions(query)
             )
         }
     }
@@ -116,7 +118,7 @@ class SearchViewModel @Inject constructor(
         query: String
     ) {
         viewModelScope.launch(Dispatchers.IO) {
-            val searchResultSupreme = applicationRepository.getCleanApkSearchResults(query)
+            val searchResultSupreme = searchRepository.getCleanApkSearchResults(query)
             emitFilteredResults(searchResultSupreme)
         }
     }
@@ -140,7 +142,7 @@ class SearchViewModel @Inject constructor(
             isLoading = true
 
             val gplaySearchResult =
-                applicationRepository.getGplaySearchResults(query)
+                searchRepository.getGplaySearchResult(query)
 
             val currentAppList = updateCurrentAppList(gplaySearchResult)
 
