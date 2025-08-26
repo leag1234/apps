@@ -22,6 +22,7 @@ import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
 import foundation.e.apps.data.application.search.SearchRepository
+import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.cleanapk.CleanApkDownloadInfoFetcher
 import foundation.e.apps.data.cleanapk.CleanApkRetrofit
 import foundation.e.apps.data.cleanapk.CleanApkSearchHelper
@@ -97,6 +98,10 @@ class CleanApkAppsRepository @Inject constructor(
             appSource = CleanApkRetrofit.APP_SOURCE_FOSS,
             appType = CleanApkRetrofit.APP_TYPE_NATIVE
         )
+    }
+
+    override suspend fun getSearchSuggestions(pattern: String): List<SearchSuggestion> {
+        return emptyList() // Not supported yet
     }
 
     override suspend fun getDownloadInfo(idOrPackageName: String, versionCode: Any?): Response<Download> {

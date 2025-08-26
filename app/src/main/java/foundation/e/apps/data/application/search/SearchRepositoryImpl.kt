@@ -22,11 +22,11 @@ package foundation.e.apps.data.application.search
 import android.content.Context
 import com.aurora.gplayapi.data.models.SearchBundle
 import dagger.hilt.android.qualifiers.ApplicationContext
-import foundation.e.apps.data.AppSourcesContainer
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.Stores
 import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.data.Application
+import foundation.e.apps.data.cleanapk.repositories.CleanApkRepository
 import foundation.e.apps.data.enums.ResultStatus
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.handleNetworkResult
@@ -39,7 +39,6 @@ import javax.inject.Singleton
 
 @Singleton
 class SearchRepositoryImpl @Inject constructor(
-    private val appSources: AppSourcesContainer,
     private val stores: Stores,
     private val applicationDataManager: ApplicationDataManager
 ) : SearchRepository {
@@ -273,7 +272,11 @@ class SearchRepositoryImpl @Inject constructor(
     override suspend fun getSearchSuggestions(query: String): List<SearchSuggestion> {
         var searchSuggestions = listOf<SearchSuggestion>()
         handleNetworkResult {
-            searchSuggestions = appSources.gplayRepo.getSearchSuggestions(query)
+            searchSuggestions = stores.getStores()
+                .map { it.value }
+                .flatMap { storeRepository ->
+                    storeRepository.getSearchSuggestions(query)
+                }
         }
 
         return searchSuggestions
@@ -335,7 +338,13 @@ class SearchRepositoryImpl @Inject constructor(
             if (gPlayApps.isEmpty()) return emptyList()
 
             val packageNames = gPlayApps.map { it.package_name }
-            val response = appSources.cleanApkAppsRepo.checkAvailablePackages(packageNames)
+            val storeRepository = stores.getStore(Source.OPEN_SOURCE)
+
+            if (storeRepository !is CleanApkRepository) {
+                return gPlayApps
+            }
+
+            val response = storeRepository.checkAvailablePackages(packageNames)
 
             val availableApps = response.body()?.apps ?: emptyList()
 

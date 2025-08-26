@@ -24,6 +24,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
+import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.cleanapk.CleanApkRetrofit
 import foundation.e.apps.data.cleanapk.CleanApkSearchHelper
 import foundation.e.apps.data.cleanapk.data.categories.Categories
@@ -95,5 +96,9 @@ class CleanApkPwaRepository @Inject constructor(
             appSource = CleanApkRetrofit.APP_SOURCE_ANY,
             appType = CleanApkRetrofit.APP_TYPE_PWA,
         )
+    }
+
+    override suspend fun getSearchSuggestions(pattern: String): List<SearchSuggestion> {
+        return emptyList() // Not supported yet
     }
 }

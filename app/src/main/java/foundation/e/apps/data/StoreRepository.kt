@@ -20,9 +20,11 @@ package foundation.e.apps.data
 
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
+import foundation.e.apps.data.application.search.SearchSuggestion
 
 interface StoreRepository {
     suspend fun getHomeScreenData(list: MutableList<Home>): List<Home>
     suspend fun getAppDetails(packageName: String): Application
     suspend fun getSearchResults(pattern: String): List<Application>
+    suspend fun getSearchSuggestions(pattern: String): List<SearchSuggestion>
 }

@@ -118,7 +118,6 @@ class SearchRepositoryImplTest {
         )
 
         searchRepository = SearchRepositoryImpl(
-            appSourcesContainer,
             stores,
             applicationDataManager
         )
