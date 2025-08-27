@@ -186,7 +186,7 @@ class SearchRepositoryImplTest {
         setupMockingSearchApp(playStoreApps, gplayPackageResult)
 
         val searchResultLiveData =
-            searchRepository.getCleanApkSearchResults("com.search.package")
+            searchRepository.getOpenSourceSearchResults("com.search.package")
 
         val size = searchResultLiveData.data?.first?.size ?: -2
         assertEquals("getSearchResult", 8, size)
@@ -274,7 +274,7 @@ class SearchRepositoryImplTest {
         preferenceManagerModule.isGplaySelectedFake = true
 
         val searchResultLiveData =
-            searchRepository.getCleanApkSearchResults("com.search.package")
+            searchRepository.getOpenSourceSearchResults("com.search.package")
 
         val size = searchResultLiveData.data?.first?.size ?: -2
         assertEquals("getSearchResult", 4, size)

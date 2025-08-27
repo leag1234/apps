@@ -27,18 +27,14 @@ typealias SearchResult = ResultSupreme<Pair<List<Application>, Boolean>>
 interface SearchRepository {
 
     /**
-     * Fetches search results from cleanAPK and GPlay servers and returns them
-     * @param query Query
-     * @return ResultSupreme which contains a Pair<List<FusedApp>, Boolean> where List<FusedApp>
-     *     is the app list and [Boolean] indicates more data to load or not.
+     * Fetches search results from CleanAPK.
+     *
+     * @return ResultSupreme containing a Pair<List<Application>, Boolean>,
+     * where List<Application> contains search results and [Boolean] indicates more data to load or not.
      */
-    suspend fun getCleanApkSearchResults(
-        query: String
-    ): SearchResult
+    suspend fun getOpenSourceSearchResults(query: String): SearchResult
 
-    suspend fun getGplaySearchResult(
-        query: String,
-    ): SearchResult
+    suspend fun getPlayStoreSearchResults(query: String): SearchResult
 
     suspend fun getSearchSuggestions(query: String): List<SearchSuggestion>
 }

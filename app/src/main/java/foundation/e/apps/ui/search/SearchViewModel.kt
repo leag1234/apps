@@ -114,12 +114,10 @@ class SearchViewModel @Inject constructor(
      * without having to wait for all of the apps.
      * Issue: https://gitlab.e.foundation/e/backlog/-/issues/5171
      */
-    private fun fetchCleanApkData(
-        query: String
-    ) {
+    private fun fetchCleanApkData(query: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            val searchResultSupreme = searchRepository.getCleanApkSearchResults(query)
-            emitFilteredResults(searchResultSupreme)
+            val searchResults = searchRepository.getOpenSourceSearchResults(query)
+            emitFilteredResults(searchResults)
         }
     }
 
@@ -141,10 +139,9 @@ class SearchViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             isLoading = true
 
-            val gplaySearchResult =
-                searchRepository.getGplaySearchResult(query)
+            val playStoreSearchResults = searchRepository.getPlayStoreSearchResults(query)
 
-            val currentAppList = updateCurrentAppList(gplaySearchResult)
+            val currentAppList = updateCurrentAppList(playStoreSearchResults)
 
             val finalResult = ResultSupreme.Success(
                 Pair(currentAppList.toList(), false)

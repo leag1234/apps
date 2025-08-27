@@ -30,7 +30,6 @@ import foundation.e.apps.data.cleanapk.repositories.CleanApkRepository
 import foundation.e.apps.data.enums.ResultStatus
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.handleNetworkResult
-import foundation.e.apps.data.login.exceptions.CleanApkIOException
 import foundation.e.apps.data.login.exceptions.GPlayIOException
 import foundation.e.apps.data.playstore.PlayStoreRepository
 import timber.log.Timber
@@ -47,53 +46,43 @@ class SearchRepositoryImpl @Inject constructor(
     @ApplicationContext
     lateinit var context: Context
 
-    /**
-     * Fetches search results from cleanAPK and returns them
-     * @param query Query
-     * @return A ResultSupreme with Pair of list of non-nullable [Application] and
-     * a Boolean signifying if more search results are being loaded.
-     */
-    override suspend fun getCleanApkSearchResults(
-        query: String,
-    ): SearchResult {
-        var finalSearchResult: SearchResult = ResultSupreme.Error(
-            message = "",
-            exception = CleanApkIOException("Unable to reach CleanAPK API")
-        )
-
-        val packageSpecificResults = if (isPackageName(query)) {
-            fetchPackageSpecificResult(query).data?.first ?: emptyList()
+    override suspend fun getOpenSourceSearchResults(query: String): SearchResult {
+        val searchResultsByPackageName = if (isPackageName(query)) {
+            fetchPackageSpecificResult(query).data?.first.orEmpty()
         } else {
             emptyList()
         }
 
-        val searchResult = mutableListOf<Application>()
-        if (stores.isStoreEnabled(Source.OPEN_SOURCE)) {
-            finalSearchResult = fetchOpenSourceSearchResult(
-                query,
-                searchResult,
-                packageSpecificResults
-            )
+        val searchResultsByKeyword = buildList {
+            if (stores.isStoreEnabled(Source.OPEN_SOURCE)) {
+                addAll(fetchOpenSourceSearchResult(query, searchResultsByPackageName))
+            }
+            if (stores.isStoreEnabled(Source.PWA)) {
+                addAll(fetchPwaSearchResult(query, searchResultsByPackageName))
+            }
         }
 
-        if (stores.isStoreEnabled(Source.PWA)) {
-            finalSearchResult = fetchPWASearchResult(
-                query,
-                searchResult,
-                packageSpecificResults
-            )
-        }
+        return buildFinalSearchResult(searchResultsByKeyword, searchResultsByPackageName)
+    }
 
-        if (!stores.isStoreEnabled(Source.OPEN_SOURCE) && !stores.isStoreEnabled(Source.PWA)) {
-            finalSearchResult = ResultSupreme.Success(
-                Pair(
+    /**
+     * Builds the final search result, combining keyword and package-specific results.
+     */
+    private fun buildFinalSearchResult(
+        keywordSpecificResults: List<Application>,
+        packageSpecificResults: List<Application>,
+    ): SearchResult {
+        return ResultSupreme.Success(
+            Pair(
+                filterWithKeywordSearch(
+                    keywordSpecificResults,
                     packageSpecificResults,
-                    stores.isStoreEnabled(Source.PLAY_STORE)
-                )
+                    "" // Query string no longer needed
+                ),
+                // Add loading indication for Play Store if enabled
+                stores.isStoreEnabled(Source.PLAY_STORE)
             )
-        }
-
-        return finalSearchResult
+        )
     }
 
     private fun isPackageName(keyword: String): Boolean {
@@ -101,70 +90,49 @@ class SearchRepositoryImpl @Inject constructor(
         return packageNameRegex.matches(keyword)
     }
 
-    private suspend fun fetchPWASearchResult(
+    private suspend fun fetchPwaSearchResult(
         query: String,
-        searchResult: MutableList<Application>,
-        packageSpecificResults: List<Application>
-    ): SearchResult {
-        val pwaApps: MutableList<Application> = mutableListOf()
+        packageSpecificResults: List<Application>,
+    ): List<Application> {
         val result = handleNetworkResult {
-            val apps =
-                stores.getStore(Source.PWA)?.getSearchResults(query) ?: emptyList()
-
-            apps.forEach {
-                applicationDataManager.updateStatus(it)
-                it.source = Source.PWA
-                it.updateType()
-                pwaApps.add(it)
-            }
+            stores.getStore(Source.PWA)?.getSearchResults(query).orEmpty()
         }
 
-        if (pwaApps.isNotEmpty() || result.getResultStatus() != ResultStatus.OK) {
-            searchResult.addAll(pwaApps)
+        return if (result.isSuccess()) {
+            result.data.orEmpty().map { updatePwa(it) }
+                .apply { filterWithKeywordSearch(this, packageSpecificResults, query) }
+        } else {
+            emptyList()
         }
+    }
 
-        return ResultSupreme.create(
-            result.getResultStatus(),
-            Pair(
-                filterWithKeywordSearch(
-                    searchResult,
-                    packageSpecificResults,
-                    query
-                ),
-                stores.isStoreEnabled(Source.PLAY_STORE)
-            ),
-            exception = result.exception
-        )
+    private fun updatePwa(app: Application): Application {
+        applicationDataManager.updateStatus(app)
+        return app.apply {
+            this.source = Source.PWA
+            this.updateType()
+        }
     }
 
     private suspend fun fetchOpenSourceSearchResult(
         query: String,
-        searchResult: MutableList<Application>,
-        packageSpecificResults: List<Application>
-    ): SearchResult {
-        val cleanApkResults = mutableListOf<Application>()
-
+        packageSpecificResults: List<Application>,
+    ): List<Application> {
         val result = handleNetworkResult {
-            cleanApkResults.addAll(getCleanAPKSearchResults(query))
-            cleanApkResults
+            stores.getStore(Source.OPEN_SOURCE)?.getSearchResults(query).orEmpty().map {
+                applicationDataManager.updateStatus(it)
+                it.updateType()
+                it
+            }
         }
 
-        if (cleanApkResults.isNotEmpty()) {
-            searchResult.addAll(cleanApkResults)
+        return if (result.isSuccess()) {
+            result.data.orEmpty().apply {
+                filterWithKeywordSearch(this, packageSpecificResults, query)
+            }
+        } else {
+            emptyList()
         }
-
-        return ResultSupreme.create(
-            result.getResultStatus(),
-            Pair(
-                filterWithKeywordSearch(
-                    searchResult,
-                    packageSpecificResults,
-                    query
-                ),
-                stores.isStoreEnabled(Source.PLAY_STORE) || stores.isStoreEnabled(Source.PWA)
-            ),
-            exception = result.exception
-        )
     }
 
     private suspend fun fetchPackageSpecificResult(
@@ -230,9 +198,7 @@ class SearchRepositoryImpl @Inject constructor(
         return finalList
     }
 
-    private suspend fun getCleanApkPackageResult(
-        query: String,
-    ): Application? {
+    private suspend fun getCleanApkPackageResult(query: String): Application? {
         getCleanApkSearchResult(query).let {
             if (it.isSuccess() && it.data!!.package_name.isNotBlank()) {
                 return it.data!!
@@ -242,9 +208,7 @@ class SearchRepositoryImpl @Inject constructor(
         return null
     }
 
-    private suspend fun getGplayPackageResult(
-        query: String,
-    ): Application? {
+    private suspend fun getGplayPackageResult(query: String): Application? {
         val storeRepository = stores.getStore(Source.PLAY_STORE) as? PlayStoreRepository
         return storeRepository?.getAppDetailsWeb(query)
     }
@@ -259,7 +223,8 @@ class SearchRepositoryImpl @Inject constructor(
     private suspend fun getCleanApkSearchResult(packageName: String): ResultSupreme<Application> {
         var application = Application()
         val result = handleNetworkResult {
-            val results = stores.getStore(Source.OPEN_SOURCE)?.getSearchResults(packageName) ?: emptyList()
+            val results =
+                stores.getStore(Source.OPEN_SOURCE)?.getSearchResults(packageName).orEmpty()
 
             if (results.isNotEmpty() && results.size == 1) {
                 application = results[0]
@@ -282,35 +247,18 @@ class SearchRepositoryImpl @Inject constructor(
         return searchSuggestions
     }
 
-    private suspend fun getCleanAPKSearchResults(
-        keyword: String
-    ): List<Application> {
-        val list = mutableListOf<Application>()
-        val response =
-            stores.getStore(Source.OPEN_SOURCE)?.getSearchResults(keyword) ?: emptyList()
+    override suspend fun getPlayStoreSearchResults(query: String): SearchResult {
+        val source = Source.PLAY_STORE
 
-        response.forEach {
-            applicationDataManager.updateStatus(it)
-            it.updateType()
-            list.add(it)
-        }
-
-        return list
-    }
-
-    override suspend fun getGplaySearchResult(
-        query: String,
-    ): SearchResult {
         val result = handleNetworkResult {
-            if (!stores.isStoreEnabled(Source.PLAY_STORE)) {
+            if (!stores.isStoreEnabled(source)) {
                 return@handleNetworkResult Pair(
                     listOf<Application>(),
                     setOf<SearchBundle.SubBundle>()
                 )
             }
 
-            val searchResults =
-                stores.getStore(Source.PLAY_STORE)?.getSearchResults(query)
+            val searchResults = stores.getStore(source)?.getSearchResults(query)
                     ?: throw IllegalStateException("Could not get store")
 
             val apps = replaceWithFDroid(searchResults).toMutableList()
