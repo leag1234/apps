@@ -39,8 +39,8 @@
     <string name="open_source">Código abierto</string>
     <string name="pwa">PWA</string>
     <string name="sign_in_title">Bienvenido</string>
-    <string name="sign_in_google">Iniciar sesión de Google</string>
-    <string name="sign_in_anonymous">Modo anónimo</string>
+    <string name="sign_in_google">Iniciar sesión con cuenta de Google</string>
+    <string name="sign_in_anonymous">Permanecer anónimo</string>
     <string name="tos_agree">Aceptar</string>
     <string name="tos_disagree">Rechazar</string>
     <string name="tos_agree_date">Aceptado</string>
@@ -90,7 +90,7 @@
     <string name="updates_notification_unmetered_network_warning">Esperando una red sin contador</string>
     <string name="menu_home">Inicio</string>
     <string name="apps">Aplicaciones</string>
-    <string name="sign_in_desc">Inicia sesión con tu cuenta de Google o en modo anónimo para acceder de forma privada.</string>
+    <string name="sign_in_desc">Recomendamos crear una cuenta de Google dedicada para App Lounge y luego iniciar sesión con ella. Esto ofrece el mejor equilibrio entre privacidad y comodidad. Alternativamente, puedes usar el modo anónimo.</string>
     <string name="preference_update_notify_available_description">Mostrar una notificación cuando hayan actualizaciones disponibles</string>
     <string name="preference_update_wifi_only_description">Actualizar las aplicaciones automáticamente solo en redes sin datos móviles como el WI-FI</string>
     <string name="update">Actualizar</string>

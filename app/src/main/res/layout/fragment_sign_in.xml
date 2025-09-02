@@ -77,7 +77,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:paddingHorizontal="70dp"
+            android:paddingHorizontal="50dp"
             android:text="@string/sign_in_desc"
             android:textAlignment="center"
             android:textSize="15sp"

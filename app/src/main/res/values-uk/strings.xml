@@ -44,9 +44,9 @@
     <string name="tos_disagree">Відхилити</string>
     <string name="tos_agree">Прийняти</string>
     <string name="or">або тільки показати</string>
-    <string name="sign_in_anonymous">Анонімний режим</string>
-    <string name="sign_in_google">Увійти за допомогою Google</string>
-    <string name="sign_in_desc">Увійдіть у Магазин, використовуючи Ваш акаунт Google, або оберіть Анонімний режим.</string>
+    <string name="sign_in_anonymous">Залишайтеся анонімними</string>
+    <string name="sign_in_google">Увійдіть за допомогою облікового запису Google</string>
+    <string name="sign_in_desc">Рекомендуємо створити окремий акаунт Google для App Lounge і увійти з його допомогою. Це забезпечує найкращий баланс між приватністю та зручністю. Альтернативно, ви можете скористатися Анонімним режимом.</string>
     <string name="sign_in_title">Ласкаво просимо</string>
     <string name="pwa">Прогресивний вебзастосунок</string>
     <string name="open_source">Відкрите програмне забезпечення</string>

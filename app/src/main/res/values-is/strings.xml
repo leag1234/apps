@@ -31,8 +31,8 @@
     <string name="category_icon">Táknmynd flokks</string>
     <string name="open_source">Opinn hugbúnaður</string>
     <string name="sign_in_title">Velkomin</string>
-    <string name="sign_in_google">Skrá inn með Google</string>
-    <string name="sign_in_anonymous">Nafnlaus hamur</string>
+    <string name="sign_in_google">Skráðu þig inn með Google-reikningi</string>
+    <string name="sign_in_anonymous">Vertu nafnlaus</string>
     <string name="or">Eða sýna eingöngu</string>
     <string name="tos_agree">Samþykkja</string>
     <string name="tos_disagree">Hafna</string>
@@ -112,7 +112,7 @@
         <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> uppfærsla forrits er tiltæk</item>
         <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> uppfærslur forrita eru tiltækar</item>
     </plurals>
-    <string name="sign_in_desc">Skráðu þig inn með Google-aðgangnum þínum, eða veldu nafnleysisham til að skrá þig inn í kyrrþey.</string>
+    <string name="sign_in_desc">Við mælum með að þú búir til sérstakan Google-aðgang fyrir App Lounge og skráir þig síðan inn með honum. Þetta veitir bestu mögulegu blöndu af persónuvernd og þægindum. Að öðrum kosti geturðu notað nafnleysisham.</string>
     <string name="pwa_and_open_source_apps">PWA-vefforrit og opinn hugbúnaður</string>
     <string name="rating_description">Stig af 5 mögulegum. Reiknað út frá þeim einkunnum sem notendur hafa gefið forritinu.</string>
     <string name="message_app_available_later">Þetta forrit verður tiltækt síðar!</string>

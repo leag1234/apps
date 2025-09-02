@@ -72,9 +72,9 @@
     <string name="tos_disagree">Hylkää</string>
     <string name="tos_agree">Hyväksy</string>
     <string name="or">tai näytä vain</string>
-    <string name="sign_in_anonymous">Anonyymi tila</string>
-    <string name="sign_in_google">Kirjaudu sisään Googlella</string>
-    <string name="sign_in_desc">Kirjaudu sisään App Loungeen Google-tililläsi tai valitse anonyymi tila kirjautuaksesi sisään yksityisesti.</string>
+    <string name="sign_in_anonymous">Pysy anonyyminä</string>
+    <string name="sign_in_google">Kirjaudu sisään Google-tilillä</string>
+    <string name="sign_in_desc">Suosittelemme luomaan erillisen Google-tilin App Loungea varten ja kirjautumaan sisään sillä. Tämä tarjoaa parhaan tasapainon yksityisyyden ja käyttömukavuuden välillä. Vaihtoehtoisesti voit käyttää anonyymitilaa.</string>
     <string name="sign_in_title">Tervetuloa</string>
     <string name="pwa">PWA</string>
     <string name="open_source">Avoin lähdekoodi</string>

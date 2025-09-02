@@ -28,8 +28,8 @@
     <string name="tos_disagree">Odmietnuť</string>
     <string name="tos_agree">Prijať</string>
     <string name="or">alebo</string>
-    <string name="sign_in_anonymous">Anonymný režim</string>
-    <string name="sign_in_google">Prihlásenie pomocou služby Google</string>
+    <string name="sign_in_anonymous">Zostaňte anonymní</string>
+    <string name="sign_in_google">Prihláste sa pomocou Google účtu</string>
     <string name="sign_in_title">Vitajte</string>
     <string name="pwa">PWA</string>
     <string name="open_source">Otvorený zdroj</string>
