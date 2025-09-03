@@ -273,33 +273,41 @@ class SearchRepositoryImpl @Inject constructor(
     }
 
     /*
-     * This function will replace a GPlay app with F-Droid app if exists,
-     * else will show the GPlay app itself.
+     * Replaces Play Store apps with their F-Droid counterpart if exist,
+     * otherwise returns the Play Store apps as-is.
      */
-    private suspend fun replaceWithFDroid(gPlayApps: List<Application>): List<Application> {
-        try {
-            if (gPlayApps.isEmpty()) return emptyList()
+    private suspend fun replaceWithFDroid(playStoreApps: List<Application>): List<Application> {
+        if (playStoreApps.isEmpty()) {
+            return emptyList()
+        }
 
-            val packageNames = gPlayApps.map { it.package_name }
-            val storeRepository = stores.getStore(Source.OPEN_SOURCE)
+        val replacedApps = try {
+            when (val storeRepository = stores.getStore(Source.OPEN_SOURCE)) {
+                is CleanApkRepository -> {
+                    val packageNames = playStoreApps.map { it.package_name }
+                    val response = storeRepository.checkAvailablePackages(packageNames)
 
-            if (storeRepository !is CleanApkRepository) {
-                return gPlayApps
-            }
+                    if (response.isSuccessful) {
+                        val availableApps = response.body()?.apps ?: emptyList()
+                        playStoreApps.map { playStoreApp ->
+                            availableApps.find { it.package_name == playStoreApp.package_name }
+                                ?.apply {
+                                    isGplayReplaced = true
+                                    source = Source.OPEN_SOURCE
+                                } ?: playStoreApp
+                        }
+                    } else {
+                        playStoreApps
+                    }
+                }
 
-            val response = storeRepository.checkAvailablePackages(packageNames)
-
-            val availableApps = response.body()?.apps ?: emptyList()
-
-            return gPlayApps.map { gPlayApp ->
-                availableApps.find { it.package_name == gPlayApp.package_name }?.apply {
-                    isGplayReplaced = true
-                    source = Source.OPEN_SOURCE
-                } ?: gPlayApp
+                else -> playStoreApps
             }
         } catch (e: Exception) {
-            Timber.w(e, "Failed to replace Google apps with their F-Droid counterparts.")
-            return gPlayApps
+            Timber.w(e, "Failed to replace Play Store apps with their F-Droid counterparts.")
+            playStoreApps
         }
+
+        return replacedApps
     }
 }
