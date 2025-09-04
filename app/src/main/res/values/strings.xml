@@ -166,6 +166,7 @@
     <!-- Settings Preferences-->
     <string name="update_check_intervals" translatable="false">updateCheckIntervals</string>
     <string name="update_check_intervals_anonymous" translatable="false">updateCheckIntervalsAnonymous</string>
+    <string name="anonymous_update_migration_completed" translatable="false">anonymousUpdateMigrationCompleted</string>
     <string name="updateNotify" translatable="false">updateNotify</string>
     <string name="auto_install_enabled" translatable="false">updateInstallAuto</string>
     <string name="only_unmetered_network" translatable="false">updateUnmeteredOnly</string>

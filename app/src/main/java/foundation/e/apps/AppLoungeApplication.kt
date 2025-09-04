@@ -103,6 +103,7 @@ class AppLoungeApplication : Application(), Configuration.Provider {
             })
         }
 
+        appLoungePreference.migrateAnonymousUserUpdateInterval()
         UpdatesWorkManager.enqueueWork(
             this,
             appLoungePreference.getUpdateInterval(),

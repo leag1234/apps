@@ -83,4 +83,41 @@ class AppLoungePreference @Inject constructor(
         context.getString(R.string.update_apps_from_other_stores),
         true
     )
+
+    fun migrateAnonymousUserUpdateInterval() {
+        val updateIntervals = context.resources.getStringArray(R.array.update_interval_values)
+        val daily = updateIntervals[0]   // 24
+        val weekly = updateIntervals[1]  // 168
+        val monthly = updateIntervals[2] // 720
+        val migrationCompleted = preferenceManager.getBoolean(
+            context.getString(R.string.anonymous_update_migration_completed),
+            false
+        )
+
+        if (migrationCompleted) return
+
+        if (appLoungeDataStore.getUserType() == User.ANONYMOUS) {
+            val currentInterval = preferenceManager.getString(
+                context.getString(R.string.update_check_intervals),
+                null
+            )
+            currentInterval?.let { interval ->
+                val newVal = when (interval) {
+                    daily -> weekly
+                    weekly, monthly -> interval
+                    else -> context.getString(R.string.preference_update_interval_default_anonymous)
+                }
+                preferenceManager.edit {
+                    putString(
+                        context.getString(R.string.update_check_intervals_anonymous),
+                        newVal
+                    )
+                }
+            }
+        }
+
+        preferenceManager.edit {
+            putBoolean(context.getString(R.string.anonymous_update_migration_completed), true)
+        }
+    }
 }
