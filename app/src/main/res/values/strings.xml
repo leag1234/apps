@@ -51,6 +51,7 @@
     <!-- Settings Fragment -->
     <string name="preference_updates_title" weblate_ctx="settings">Updates</string>
     <string name="preference_update_interval_default">24</string>
+    <string name="preference_update_interval_default_anonymous">168</string>
     <string name="preference_update_interval_title" weblate_ctx="settings">Update check interval</string>
     <string name="preference_update_wifi_only_title" weblate_ctx="settings">Only on un-metered networks</string>
     <string name="preference_update_wifi_only_description" weblate_ctx="settings">Update apps automatically only on un-metered networks such as Wi-Fi</string>
@@ -164,6 +165,7 @@
     <string name="message_last_update_triggered">Update of %1$s apps completed on %2$s.</string>
     <!-- Settings Preferences-->
     <string name="update_check_intervals" translatable="false">updateCheckIntervals</string>
+    <string name="update_check_intervals_anonymous" translatable="false">updateCheckIntervalsAnonymous</string>
     <string name="updateNotify" translatable="false">updateNotify</string>
     <string name="auto_install_enabled" translatable="false">updateInstallAuto</string>
     <string name="only_unmetered_network" translatable="false">updateUnmeteredOnly</string>
