@@ -352,7 +352,7 @@ class SearchApiImpl @Inject constructor(
             return gPlayApps.map { gPlayApp ->
                 availableApps.find { it.package_name == gPlayApp.package_name }?.apply {
                     isGplayReplaced = true
-                    source = Source.PLAY_STORE
+                    source = Source.OPEN_SOURCE
                 } ?: gPlayApp
             }
         } catch (e: Exception) {
