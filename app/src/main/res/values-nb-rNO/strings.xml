@@ -101,7 +101,7 @@
     <string name="menu_search">Søk</string>
     <string name="menu_categories">Kategorier</string>
     <string name="menu_home">Hjem</string>
-    <string name="sign_in_desc">Logg inn på App Lounge med din Google-konto, eller velg anonym modus for å logge inn anonymt.</string>
+    <string name="sign_in_desc">Vi anbefaler at du oppretter en egen Google-konto for App Lounge og logger inn med den. Dette gir den beste balansen mellom personvern og brukervennlighet. Alternativt kan du bruke anonym modus.</string>
     <string name="user_anonymous">Anonym</string>
     <string name="terms_services">Bruksvilkår</string>
     <string name="account">Konto</string>
@@ -125,8 +125,8 @@
     <string name="tos_agree">Godta</string>
     <string name="pwa_and_open_source_apps">PWA- og åpen kildekode-applikasjoner</string>
     <string name="or">Eller vis bare</string>
-    <string name="sign_in_anonymous">Anonym modus</string>
-    <string name="sign_in_google">Logg inn med Google</string>
+    <string name="sign_in_anonymous">Forbli anonym</string>
+    <string name="sign_in_google">Logg inn med Google-konto</string>
     <string name="sign_in_title">Velkommen</string>
     <string name="pwa">PWA</string>
     <string name="open_source">Åpen kildekode</string>

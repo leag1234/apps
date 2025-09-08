@@ -26,8 +26,8 @@
     <string name="games" weblate_ctx="categories_games">Spel</string>
     <string name="open_source" weblate_ctx="categories_applications">Öppen källkod</string>
     <string name="sign_in_title" weblate_ctx="welcome">Välkommen</string>
-    <string name="sign_in_google" weblate_ctx="welcome">Logga in med Google</string>
-    <string name="sign_in_anonymous" weblate_ctx="welcome">Anonymt läge</string>
+    <string name="sign_in_google" weblate_ctx="welcome">Logga in med Google-konto</string>
+    <string name="sign_in_anonymous" weblate_ctx="welcome">Förbli anonym</string>
     <string name="tos_agree" weblate_ctx="tos">Godkänn</string>
     <string name="tos_disagree" weblate_ctx="tos">Neka</string>
     <string name="tos_agree_date">Godkände</string>
@@ -97,7 +97,7 @@
         <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> appuppdateringar är tillgängliga</item>
     </plurals>
     <string name="pwa" weblate_ctx="categories_applications">PWA</string>
-    <string name="sign_in_desc" weblate_ctx="welcome">Logga in i App Lounge med ditt Google-konto eller välj Anonymt läge för att logga in privat.</string>
+    <string name="sign_in_desc" weblate_ctx="welcome">Vi rekommenderar att du skapar ett dedikerat Google-konto för App Lounge och sedan loggar in med det. Detta ger den bästa balansen mellan integritet och bekvämlighet. Alternativt kan du använda anonymt läge.</string>
     <string name="or" weblate_ctx="welcome">Eller visa endast</string>
     <string name="pwa_and_open_source_apps" weblate_ctx="welcome">PWA och appar med öppen källkod</string>
     <string name="preference_update_interval_title" weblate_ctx="settings">Kontrollintervall för uppdateringar</string>

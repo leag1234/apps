@@ -13,8 +13,8 @@
     <string name="open_source" weblate_ctx="categories_applications">オープンソース</string>
     <string name="pwa" weblate_ctx="categories_applications">PWA</string>
     <string name="menu_updates" weblate_ctx="home">更新</string>
-    <string name="sign_in_google" weblate_ctx="welcome">Googleでサインイン</string>
-    <string name="sign_in_anonymous" weblate_ctx="welcome">匿名モード</string>
+    <string name="sign_in_google" weblate_ctx="welcome">Googleアカウントでサインイン</string>
+    <string name="sign_in_anonymous" weblate_ctx="welcome">匿名のままでいる</string>
     <string name="tos_agree" weblate_ctx="tos">承諾</string>
     <string name="tos_disagree" weblate_ctx="tos">拒否</string>
     <string name="preference_updates_title" weblate_ctx="settings">更新</string>
@@ -85,7 +85,7 @@
     <string name="monthly">毎月</string>
     <string name="sign_in">サインイン</string>
     <string name="ignore">無視</string>
-    <string name="sign_in_desc" weblate_ctx="welcome">あなたのGoogleアカウントでApp Loungeにサインインするか、匿名モードでプライベートにApp Loungeにサインインしてください。</string>
+    <string name="sign_in_desc" weblate_ctx="welcome">App Lounge専用のGoogleアカウントを作成し、それでサインインすることをおすすめします。これにより、プライバシーと利便性の最適なバランスが得られます。代わりに、匿名モードを使用することも可能です。</string>
     <string name="open">開く</string>
     <string name="dialog_confirm">承諾</string>
     <string name="min_android_version">必要なバージョン：<xliff:g id="version_code">%1$s</xliff:g></string>

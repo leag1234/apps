@@ -7,9 +7,9 @@
     <string name="open_source" weblate_ctx="categories_applications">Açık Kaynak</string>
     <string name="pwa" weblate_ctx="categories_applications">PWA</string>
     <string name="sign_in_title" weblate_ctx="welcome">Hoş Geldiniz</string>
-    <string name="sign_in_desc" weblate_ctx="welcome">Google hesabınızı kullanarak App Lounge\'da oturum açın veya özel olarak oturum açmak için Anonim modunu seçin.</string>
-    <string name="sign_in_google" weblate_ctx="welcome">Google ile oturum aç</string>
-    <string name="sign_in_anonymous" weblate_ctx="welcome">Anonim mod</string>
+    <string name="sign_in_desc" weblate_ctx="welcome">App Lounge için özel bir Google hesabı oluşturmanızı ve ardından bununla oturum açmanızı öneririz. Bu, gizlilik ve kullanım kolaylığı arasında en iyi dengeyi sağlar. Alternatif olarak, Anonim modu kullanabilirsiniz.</string>
+    <string name="sign_in_google" weblate_ctx="welcome">Google hesabınızla oturum açın</string>
+    <string name="sign_in_anonymous" weblate_ctx="welcome">Anonim kalın</string>
     <string name="or" weblate_ctx="welcome">Yada sadece</string>
     <string name="pwa_and_open_source_apps" weblate_ctx="welcome">PWA ve Açık Kaynaklı uygulamaları göster</string>
     <string name="tos_agree" weblate_ctx="tos">Kabul Et</string>

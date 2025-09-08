@@ -14,8 +14,8 @@
     <string name="open_source" weblate_ctx="categories_applications">Código Aberto</string>
     <string name="pwa" weblate_ctx="categories_applications">PWA</string>
     <string name="sign_in_title" weblate_ctx="welcome">Bem-vindo</string>
-    <string name="sign_in_google" weblate_ctx="welcome">Entrar com o Google</string>
-    <string name="sign_in_anonymous" weblate_ctx="welcome">Modo Anônimo</string>
+    <string name="sign_in_google" weblate_ctx="welcome">Entrar com a conta do Google</string>
+    <string name="sign_in_anonymous" weblate_ctx="welcome">Permanecer anônimo</string>
     <string name="pwa_and_open_source_apps" weblate_ctx="welcome">Aplicativos PWA e de Código Aberto</string>
     <string name="tos_agree" weblate_ctx="tos">Aceitar</string>
     <string name="tos_disagree" weblate_ctx="tos">Recusar</string>
@@ -105,7 +105,7 @@
     <string name="open_source_apps_unavailable">Aplicativos de Código Aberto e PWA indisponíveis</string>
     <string name="common_apps_data_load_error_description">Ocorreu um erro ao carregar aplicativos Comuns. Somente aplicativos de Código Aberto e PWA estão disponíveis no momento.</string>
     <string name="open_source_apps_data_load_error_description">Ocorreu um erro ao carregar aplicativos PWA e de Código Aberto. Por enquanto, somente os aplicativos Comuns estão disponíveis.</string>
-    <string name="sign_in_desc" weblate_ctx="welcome">Faça login no App Lounge usando sua conta do Google ou selecione o modo Anônimo para fazer login de forma privada.</string>
+    <string name="sign_in_desc" weblate_ctx="welcome">Recomendamos criar uma conta do Google dedicada para o App Lounge e, em seguida, fazer login com ela. Isso oferece o melhor equilíbrio entre privacidade e conveniência. Como alternativa, você pode usar o modo Anônimo.</string>
     <string name="install_blocked_anonymous">Os aplicativos pagos não podem ser instalados no modo anônimo. Faça login na sua conta do Google para instalar aplicativos pagos.</string>
     <string name="something_went_wrong">Algo deu errado!</string>
     <string name="unsupported_app_unreleased">O aplicativo %s não tem suporte no momento. Isso pode ocorrer porque o aplicativo ainda não foi amplamente lançado ou porque há algum outro erro.</string>
