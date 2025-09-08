@@ -169,11 +169,8 @@
     <string name="share">Delen</string>
     <string name="free_space_for_update">Maak %1$s vrij op jouw telefoon om de laatste updates te verkrijgen.</string>
     <string name="notification_content_full_db">Maak geheugen vrij op jouw telefoon zodat App Lounge goed kan functioneren.</string>
-    <string name="split_install_warning_title">Waarschuwing betreffende %s</string>
-    <string name="sign_in">Inloggen</string>
     <string name="ignore">Negeren</string>
     <string name="checking_updates">Controleren op updates...</string>
-    <string name="split_install_warning_text">%s wil extra modules installeren. Je moet terug inloggen in App Lounge om die te kunnen installeren.</string>
     <string name="proceed_to_google_login">Ga verder naar Google-aanmelden</string>
     <string name="preference_update_apps_from_other_stores_description">Update apps geïnstalleerd door andere app stores.
 \nEr zal geprobeerd worden om dergelijke apps te updates van de \"algemene\" en \"open source\" categorie.</string>
@@ -185,7 +182,6 @@
 \n
 \n\t• micro-targeting te ontwijken
 \n\t• Impact te beperken wanneer Google dit account ingeperkt wordt</string>
-    <string name="notification_channel_desc">Split-installatiekanaal</string>
     <string name="request_exodus_report_confirm_dialog">Wanneer je klikt op \"<xliff:g id="ok">%1$s</xliff:g>\" zal er een tab in jouw browser geopend worden met de pakket naam van de app ingevuld.&lt;br /&gt;&lt;br /&gt;Klik op \"Perform analysis\" om een analyse door Exodus te starten.&lt;br /&gt;&lt;br /&gt;Wanneer de knop \"See the report\" wordt weergegeven (dit kan even duren afhankelijk van de app) kan je de browser tab sluiten en terugkeren naar de app beschrijving in <xliff:g id="app_name">%2$s</xliff:g> waar je de Privacy Score kan zien. Het kan voorvallen dat de analyse door Exodus niet lukt.&lt;br /&gt;&lt;br /&gt;Ook kan het tot 10 min duren voor de score wordt weergegeven bij de app beschrijving.</string>
     <string name="restricted_app">[%1$s] Gelimiteerde App</string>
     <string name="age_rate_limit_message">Je bent te jong om %1$s te installeren. Bekijk met je ouders of jouw leeftijdsgroep correct is ingesteld of schakel ouderlijk toezicht uit om het te kunnen installeren.</string>

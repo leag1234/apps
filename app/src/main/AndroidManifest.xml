@@ -198,26 +198,10 @@
             android:exported="true"
             android:readPermission="${applicationId}.permission.PROVIDER_READ" />
 
-        <!-- TODO: ExportedService, suppressing because changes are needed in other apps -->
-        <service
-            android:name=".install.splitinstall.SplitInstallService"
-            tools:ignore="ExportedService"
-            android:exported="true"
-            android:foregroundServiceType="dataSync">
-        </service>
-
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync"
             tools:node="merge" />
-
-        <receiver
-            android:name=".install.splitinstall.SplitInstallBinder$IgnoreReceiver"
-            android:exported="false" />
-
-        <receiver
-            android:name=".install.splitinstall.SplitInstallBinder$SignInReceiver"
-            android:exported="false" />
 
         <provider
             android:name=".microg.AuthDataProvider"

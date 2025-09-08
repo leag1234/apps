@@ -157,9 +157,6 @@
     <string name="monthly">Aylık</string>
     <string name="free_space_for_update">En son güncellemeleri almak için telefonunuzda %1$s alan boşaltın.</string>
     <string name="notification_content_full_db">App Lounge\'un düzgün çalışabilmesi için lütfen telefonunuzda biraz yer açın.</string>
-    <string name="split_install_warning_title">%s ile ilgili uyarı</string>
-    <string name="notification_channel_desc">Bölünmüş Kurulum kanalı</string>
-    <string name="sign_in">Oturum aç</string>
     <string name="ignore">Yoksay</string>
     <string name="nsfw_dialog_title">İçerik Uyarısı</string>
     <string name="message_fetching_content_rating">Yüklediğiniz tüm uygulamalar için içerik derecelendirmesi toplanıyor.</string>
@@ -176,5 +173,4 @@
     <string name="anonymous_login_failed_desc">Bunun nedeni, belirtecin oluşturulamaması / doğrulanamaması veya başka nedenler olabilir.
 \n
 \nTekrar denemek için Yeniden Dene\'ye basın.</string>
-    <string name="split_install_warning_text">%s ekstra modüller yüklemek istiyor. Bunları yükleyebilmek için AppLounge\'da tekrar oturum açmalısınız.</string>
 </resources>
