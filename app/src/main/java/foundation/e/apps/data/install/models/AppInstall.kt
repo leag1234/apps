@@ -22,7 +22,7 @@ data class AppInstall(
     val orgStatus: Status = Status.UNAVAILABLE,
     val type: Type = Type.NATIVE,
     val iconImageUrl: String = String(),
-    val versionCode: Int = 1,
+    val versionCode: Long = 1,
     val offerType: Int = -1,
     val isFree: Boolean = true,
     var appSize: Long = 0,

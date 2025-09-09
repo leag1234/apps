@@ -38,7 +38,7 @@ class ApplicationDeserializer : JsonDeserializer<CleanApkApplication> {
         val lastUpdatedOn = lastUpdateJson
             ?.asJsonObject?.get("update_on")?.asString ?: ""
         cleanApkApplication.app.updatedOn = lastUpdatedOn
-        cleanApkApplication.app.latest_version_code = lastUpdateJson?.get("version_code")?.asInt ?: -1
+        cleanApkApplication.app.latest_version_code = lastUpdateJson?.get("version_code")?.asLong ?: -1
         val appSizeInBinary =
             (json?.asJsonObject?.get("app")?.asJsonObject?.get(lastUpdate)?.asJsonObject?.get("apk_file_size")?.asString
                 ?: "")

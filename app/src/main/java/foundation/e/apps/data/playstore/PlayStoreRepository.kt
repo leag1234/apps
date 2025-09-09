@@ -159,7 +159,7 @@ class PlayStoreRepository @Inject constructor(
             var appDetails: GplayApp
             appDetails = getAppDetailsHelper().getAppByPackageName(packageName)
 
-            if (!isEmulator() && appDetails.versionCode == 0
+            if (!isEmulator() && appDetails.versionCode == 0L
                 && authenticatorRepository.getGPlayAuthOrThrow().isAnonymous) {
                 // Google Play returns limited result ( i.e. version code being 0) with a stale token,
                 // so we need to refresh authentication to get a new token.
@@ -169,7 +169,7 @@ class PlayStoreRepository @Inject constructor(
 
                 appDetails = getAppDetailsHelper().getAppByPackageName(packageName)
 
-                if (appDetails.versionCode == 0) {
+                if (appDetails.versionCode == 0L) {
                     Timber.w("After refreshing auth, version code is still 0. Giving up installation.")
                     throw IllegalStateException("App version code cannot be 0")
                 }
@@ -233,19 +233,19 @@ class PlayStoreRepository @Inject constructor(
 
     suspend fun getDownloadInfo(
         idOrPackageName: String,
-        versionCode: Int,
+        versionCode: Long,
         offerType: Int
     ): List<PlayFile> = withContext(Dispatchers.IO) {
         var version = versionCode
         var offer = offerType
 
-        if (version == 0) {
+        if (version == 0L) {
             val appDetailsHelper = getAppDetails(idOrPackageName)
             version = appDetailsHelper.latest_version_code
             offer = appDetailsHelper.offer_type
         }
 
-        if (version == 0) {
+        if (version == 0L) {
             throw IllegalStateException("Could not get download details for $idOrPackageName")
         }
 
@@ -260,7 +260,7 @@ class PlayStoreRepository @Inject constructor(
     suspend fun getOnDemandModule(
         packageName: String,
         moduleName: String,
-        versionCode: Int,
+        versionCode: Long,
         offerType: Int
     ): List<PlayFile> {
         val downloadData = mutableListOf<PlayFile>()

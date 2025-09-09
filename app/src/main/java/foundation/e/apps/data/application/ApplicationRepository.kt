@@ -101,7 +101,7 @@ class ApplicationRepository @Inject constructor(
     suspend fun getOnDemandModule(
         packageName: String,
         moduleName: String,
-        versionCode: Int,
+        versionCode: Long,
         offerType: Int
     ): String? {
         return downloadInfoApi.getOnDemandModule(packageName, moduleName, versionCode, offerType)

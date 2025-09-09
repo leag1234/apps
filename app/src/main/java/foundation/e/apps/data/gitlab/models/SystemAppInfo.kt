@@ -29,7 +29,7 @@ import java.util.UUID
 data class SystemAppInfo(
     val name: String,
     @Json(name = "package_name") val packageName: String,
-    @Json(name = "version_code") val versionCode: Int,
+    @Json(name = "version_code") val versionCode: Long,
     @Json(name = "min_sdk") val minSdk: Int,
     @Json(name = "version_name") val versionName: String,
     @Json(name = "url") val downloadUrl: String,

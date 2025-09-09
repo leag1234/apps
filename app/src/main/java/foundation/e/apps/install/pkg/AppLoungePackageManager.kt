@@ -71,10 +71,10 @@ class AppLoungePackageManager @Inject constructor(
         }
     }
 
-    private fun isUpdatable(packageName: String, versionCode: Int): Boolean {
+    private fun isUpdatable(packageName: String, versionCode: Long): Boolean {
         val packageInfo = getPackageInfo(packageName) ?: return false
         val installedVersionNumber = PackageInfoCompat.getLongVersionCode(packageInfo)
-        return versionCode.toLong() > installedVersionNumber
+        return versionCode > installedVersionNumber
     }
 
     fun getLaunchIntent(packageName: String): Intent? {
@@ -96,7 +96,7 @@ class AppLoungePackageManager @Inject constructor(
      */
     fun getPackageStatus(
         packageName: String,
-        versionCode: Int,
+        versionCode: Long,
     ): Status {
         return if (isInstalled(packageName)) {
             if (isUpdatable(packageName, versionCode)) {
