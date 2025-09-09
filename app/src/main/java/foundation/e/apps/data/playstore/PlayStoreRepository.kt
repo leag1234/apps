@@ -21,7 +21,7 @@ package foundation.e.apps.data.playstore
 import android.content.Context
 import com.aurora.gplayapi.data.models.Category
 import com.aurora.gplayapi.data.models.ContentRating
-import com.aurora.gplayapi.data.models.File
+import com.aurora.gplayapi.data.models.PlayFile
 import com.aurora.gplayapi.data.models.StreamCluster
 import com.aurora.gplayapi.helpers.AppDetailsHelper
 import com.aurora.gplayapi.helpers.ContentRatingHelper
@@ -235,7 +235,7 @@ class PlayStoreRepository @Inject constructor(
         idOrPackageName: String,
         versionCode: Int,
         offerType: Int
-    ): List<File> = withContext(Dispatchers.IO) {
+    ): List<PlayFile> = withContext(Dispatchers.IO) {
         var version = versionCode
         var offer = offerType
 
@@ -262,8 +262,8 @@ class PlayStoreRepository @Inject constructor(
         moduleName: String,
         versionCode: Int,
         offerType: Int
-    ): List<File> {
-        val downloadData = mutableListOf<File>()
+    ): List<PlayFile> {
+        val downloadData = mutableListOf<PlayFile>()
         val authData = authenticatorRepository.getGPlayAuthOrThrow()
 
         withContext(Dispatchers.IO) {

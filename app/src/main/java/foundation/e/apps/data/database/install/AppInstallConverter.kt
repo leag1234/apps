@@ -2,7 +2,7 @@ package foundation.e.apps.data.database.install
 
 import androidx.room.TypeConverter
 import com.aurora.gplayapi.data.models.ContentRating
-import com.aurora.gplayapi.data.models.File
+import com.aurora.gplayapi.data.models.PlayFile
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
@@ -25,11 +25,11 @@ class AppInstallConverter {
         gson.fromJson(value, object : TypeToken<MutableMap<Long, Boolean>>() {}.type)
 
     @TypeConverter
-    fun filesToJsonString(value: List<File>): String = gson.toJson(value)
+    fun filesToJsonString(value: List<PlayFile>): String = gson.toJson(value)
 
     @TypeConverter
     fun jsonStringToFiles(value: String) =
-        gson.fromJson(value, Array<File>::class.java).toMutableList()
+        gson.fromJson(value, Array<PlayFile>::class.java).toMutableList()
 
     @TypeConverter
     fun fromContentRating(contentRating: ContentRating): String {

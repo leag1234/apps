@@ -45,7 +45,7 @@ import java.io.File
 import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton
-import com.aurora.gplayapi.data.models.File as AuroraFile
+import com.aurora.gplayapi.data.models.PlayFile as AuroraFile
 
 @Singleton
 class AppManagerImpl @Inject constructor(
@@ -240,7 +240,7 @@ class AppManagerImpl @Inject constructor(
         count: Int
     ): File {
         val downloadingFile = appInstall.files[appInstall.downloadURLList.indexOf(it)]
-        return if (downloadingFile.type == AuroraFile.FileType.BASE || downloadingFile.type == AuroraFile.FileType.SPLIT) {
+        return if (downloadingFile.type == AuroraFile.Type.BASE || downloadingFile.type == AuroraFile.Type.SPLIT) {
             File(parentPath, "${appInstall.packageName}_$count.apk")
         } else {
             createObbFileForDownload(appInstall, it)
