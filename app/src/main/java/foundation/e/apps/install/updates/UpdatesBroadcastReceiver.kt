@@ -21,15 +21,20 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.work.ExistingPeriodicWorkPolicy
+import dagger.hilt.android.AndroidEntryPoint
 import foundation.e.apps.data.preference.AppLoungePreference
 import timber.log.Timber
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class UpdatesBroadcastReceiver : BroadcastReceiver() {
+
+    @Inject
+    lateinit var appLoungePreference: AppLoungePreference
 
     override fun onReceive(context: Context, intent: Intent) {
         Timber.d("onReceive: ${intent.action}")
         if (intent.action in listOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED)) {
-            val appLoungePreference = AppLoungePreference(context)
             val interval = appLoungePreference.getUpdateInterval()
             UpdatesWorkManager.enqueueWork(context, interval, ExistingPeriodicWorkPolicy.REPLACE)
         }

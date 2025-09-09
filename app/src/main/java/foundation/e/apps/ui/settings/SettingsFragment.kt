@@ -30,6 +30,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.findNavController
 import androidx.preference.CheckBoxPreference
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.Preference.OnPreferenceChangeListener
 import androidx.preference.PreferenceFragmentCompat
@@ -99,8 +100,10 @@ class SettingsFragment : PreferenceFragmentCompat() {
         troubleShootPreference = findPreference(getString(R.string.having_troubles))
 
         val updateCheckInterval =
-            preferenceManager.findPreference<Preference>(getString(R.string.update_check_intervals))
-        updateCheckInterval?.setOnPreferenceChangeListener { _, newValue ->
+            preferenceManager.findPreference<ListPreference>(getString(R.string.update_check_intervals))
+        val updateCheckIntervalAnonymous =
+            preferenceManager.findPreference<ListPreference>(getString(R.string.update_check_intervals_anonymous))
+        val updateChangeListener = { _: Preference, newValue: Any ->
             Timber.d("onCreatePreferences: updated Value: $newValue")
             context?.let {
                 UpdatesWorkManager.enqueueWork(
@@ -111,6 +114,9 @@ class SettingsFragment : PreferenceFragmentCompat() {
             }
             true
         }
+        updateCheckInterval?.setOnPreferenceChangeListener(updateChangeListener)
+        updateCheckIntervalAnonymous?.setOnPreferenceChangeListener(updateChangeListener)
+        configureUpdatePreferencesForUser(updateCheckInterval, updateCheckIntervalAnonymous)
 
         val versionInfo = findPreference<LongPressPreference>("versionInfo")
         versionInfo?.apply {
@@ -316,6 +322,22 @@ class SettingsFragment : PreferenceFragmentCompat() {
             stores.enableStore(source)
         } else {
             stores.disableStore(source)
+        }
+    }
+
+    private fun configureUpdatePreferencesForUser(
+        updateCheckInterval: ListPreference?,
+        updateCheckIntervalAnonymous: ListPreference?
+    ) {
+        when (user) {
+            User.ANONYMOUS -> {
+                updateCheckInterval?.isVisible = false
+                updateCheckIntervalAnonymous?.isVisible = true
+            }
+            else -> {
+                updateCheckInterval?.isVisible = true
+                updateCheckIntervalAnonymous?.isVisible = false
+            }
         }
     }
 }
