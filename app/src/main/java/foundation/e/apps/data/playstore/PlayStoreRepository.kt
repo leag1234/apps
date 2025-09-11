@@ -46,7 +46,9 @@ import foundation.e.apps.data.handleNetworkResult
 import foundation.e.apps.data.login.AuthenticatorRepository
 import foundation.e.apps.data.login.PlayStoreAuthenticator
 import foundation.e.apps.data.playstore.utils.GPlayHttpClient
+import foundation.e.apps.data.playstore.utils.GplayHttpRequestException
 import foundation.e.apps.utils.SystemInfoProvider
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -99,12 +101,27 @@ class PlayStoreRepository @Inject constructor(
     )
 
     override suspend fun getSearchResults(pattern: String): List<Application> {
-        val searchResult = playStoreSearchHelper.getSearchResults(pattern)
+        val searchResult = try {
+            playStoreSearchHelper.getSearchResults(pattern)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: GplayHttpRequestException) {
+            Timber.w("Couldn't fetch search results.", e)
+            emptyList()
+        }
+
         return searchResult.map { it.toApplication(context) }
     }
 
     override suspend fun getSearchSuggestions(pattern: String): List<SearchSuggestion> {
-        return playStoreSearchHelper.getSearchSuggestions(pattern)
+        return try {
+            playStoreSearchHelper.getSearchSuggestions(pattern)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: GplayHttpRequestException) {
+            Timber.w("Couldn't fetch search suggestions.", e)
+            emptyList()
+        }
     }
 
     fun getAppsByCategory(category: String, pageUrl: String?): StreamCluster {
