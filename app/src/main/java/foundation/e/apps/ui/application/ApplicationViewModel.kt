@@ -44,6 +44,7 @@ import foundation.e.apps.ui.parentFragment.LoadingViewModel
 import foundation.e.apps.utils.eventBus.AppEvent
 import foundation.e.apps.utils.eventBus.EventBus
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -155,6 +156,7 @@ class ApplicationViewModel @Inject constructor(
                 }
             } catch (e: InternalException.AppNotFound) {
                 _errorMessageLiveData.postValue(R.string.app_not_found)
+                scheduleAutoRedirect()
             } catch (e: Exception) {
                 _errorMessageLiveData.postValue(R.string.unknown_error)
             }
@@ -194,6 +196,7 @@ class ApplicationViewModel @Inject constructor(
                 val app = apps.firstOrNull()
                 if (app == null || app.package_name.isBlank()) {
                     _errorMessageLiveData.postValue(R.string.app_not_found)
+                    scheduleAutoRedirect()
                     return@launch
                 }
 
@@ -232,6 +235,17 @@ class ApplicationViewModel @Inject constructor(
 
     fun isKnownNsfwApp(app: Application): Boolean {
         return app.package_name in fDroidAntiFeatureRepository.fDroidNsfwApps
+    }
+
+    private fun scheduleAutoRedirect() {
+        viewModelScope.launch {
+            delay(REDIRECT_DELAY_MS)
+            EventBus.invokeEvent(AppEvent.AppNotFoundAutoRedirect())
+        }
+    }
+
+    companion object {
+        private const val REDIRECT_DELAY_MS = 2000L
     }
 }
 
