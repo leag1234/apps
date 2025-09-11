@@ -19,7 +19,6 @@
 package foundation.e.apps.ui.search
 
 import androidx.annotation.GuardedBy
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -36,6 +35,9 @@ import foundation.e.apps.data.exodus.repositories.PrivacyScoreRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -53,9 +55,9 @@ class SearchViewModel @Inject constructor(
 
     val searchSuggestions: MutableLiveData<List<SearchSuggestion>> = MutableLiveData()
 
-    private val _searchResult: MutableLiveData<SearchResult> =
-        MutableLiveData()
-    val searchResult: LiveData<SearchResult> = _searchResult
+    private val _searchUiState: MutableStateFlow<SearchResultsUiState> =
+        MutableStateFlow(SearchResultsUiState.Loading)
+    val searchUiState: StateFlow<SearchResultsUiState> = _searchUiState.asStateFlow()
 
     private var isLoading: Boolean = false
 
@@ -92,28 +94,18 @@ class SearchViewModel @Inject constructor(
     fun loadData(query: String) {
         if (query.isBlank()) return
 
+        _searchUiState.value = SearchResultsUiState.Loading
+
         viewModelScope.launch {
             mutex.withLock {
                 accumulatedList.clear()
             }
+
+            fetchCleanApkData(query)
+            fetchPlayStoreData(query)
         }
-
-        _searchResult.postValue(
-            ResultSupreme.Success(
-                Pair(emptyList(), false)
-            )
-        )
-
-        fetchCleanApkData(query)
-        fetchGplayData(query)
     }
 
-    /*
-     * Observe data from Fused API and publish the result in searchResult.
-     * This allows us to show apps as they are being fetched from the network,
-     * without having to wait for all of the apps.
-     * Issue: https://gitlab.e.foundation/e/backlog/-/issues/5171
-     */
     private fun fetchCleanApkData(query: String) {
         viewModelScope.launch(Dispatchers.IO) {
             val searchResults = searchRepository.getOpenSourceSearchResults(query)
@@ -127,7 +119,7 @@ class SearchViewModel @Inject constructor(
                 Timber.d("Search result is loading....")
                 return@launch
             }
-            fetchGplayData(query)
+            fetchPlayStoreData(query)
         }
     }
 
@@ -135,7 +127,7 @@ class SearchViewModel @Inject constructor(
         return apps.filter { it.name.isNotBlank() }.sortedBy { it.source }.distinctBy { it.package_name }
     }
 
-    private fun fetchGplayData(query: String) {
+    private fun fetchPlayStoreData(query: String) {
         viewModelScope.launch(Dispatchers.IO) {
             isLoading = true
 
@@ -215,34 +207,24 @@ class SearchViewModel @Inject constructor(
     /**
      * Pass [result] as null to re-emit already loaded search results with new filters.
      */
-    private suspend fun emitFilteredResults(
-        result: SearchResult? = null
-    ) {
-
-        // When filters are changed but no data is fetched yet
-        if (result == null && _searchResult.value == null) {
-            return
-        }
-
+    private suspend fun emitFilteredResults(result: SearchResult? = null) {
         if (result != null && !result.isSuccess()) {
-            _searchResult.postValue(result!!)
+            _searchUiState.value = SearchResultsUiState.Error(result.message, result.exception)
             return
         }
 
         if (result != null) {
-            result.data?.first?.let {
-                mutex.withLock {
-                    accumulatedList.addAll(it)
-                }
+            result.data?.first?.let { newItems ->
+                mutex.withLock { accumulatedList.addAll(newItems) }
             }
         }
 
         val filteredList = getFilteredList()
 
-        _searchResult.postValue(
-            ResultSupreme.Success(
-                Pair(filteredList.toList(), false)
-            )
-        )
+        _searchUiState.value = if (filteredList.isEmpty()) {
+            SearchResultsUiState.Empty
+        } else {
+            SearchResultsUiState.Success(filteredList.toList())
+        }
     }
 }

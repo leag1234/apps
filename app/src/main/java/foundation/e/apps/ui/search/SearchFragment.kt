@@ -35,7 +35,9 @@ import androidx.cursoradapter.widget.SimpleCursorAdapter
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -61,6 +63,7 @@ import foundation.e.apps.utils.isNetworkAvailable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.util.Locale
 import javax.inject.Inject
@@ -144,18 +147,34 @@ class SearchFragment :
     }
 
     private fun observeSearchResult(listAdapter: ApplicationListRVAdapter?) {
-        searchViewModel.searchResult.observe(viewLifecycleOwner) { result ->
-            val apps = result.data?.first
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                searchViewModel.searchUiState.collectLatest { state ->
+                    when (state) {
+                        is SearchResultsUiState.Loading -> {
+                            noAppsFoundLayout?.visibility = View.GONE
+                            showLoadingUi()
+                        }
 
-            if (apps.isNullOrEmpty()) {
-                noAppsFoundLayout?.visibility = View.VISIBLE
-            } else {
-                listAdapter?.let { adapter ->
-                    observeDownloadList(adapter)
+                        is SearchResultsUiState.Success -> {
+                            listAdapter?.let { observeDownloadList(it) }
+                            updateSearchResult(listAdapter, state.apps)
+                            observeScrollOfSearchResult(listAdapter)
+                        }
+
+                        is SearchResultsUiState.Empty -> {
+                            stopLoadingUi()
+                            noAppsFoundLayout?.visibility = View.VISIBLE
+                            listAdapter?.setData(emptyList())
+                        }
+
+                        is SearchResultsUiState.Error -> {
+                            stopLoadingUi()
+                            noAppsFoundLayout?.visibility = View.VISIBLE
+                        }
+                    }
                 }
             }
-            updateSearchResult(listAdapter, apps ?: emptyList())
-            observeScrollOfSearchResult(listAdapter)
         }
     }
 
@@ -201,7 +220,7 @@ class SearchFragment :
     }
 
     private fun showData() {
-        stopLoadingUI()
+        stopLoadingUi()
         noAppsFoundLayout?.visibility = View.GONE
         searchHintLayout?.visibility = View.GONE
     }
@@ -257,7 +276,7 @@ class SearchFragment :
         binding.filterChipGroup.isSingleSelection = true
 
         val listener = OnCheckedChangeListener { _, _ ->
-            showLoadingUI()
+            showLoadingUi()
             searchViewModel.setFilterFlags(
                 flagOpenSource = filterChipOpenSource.isChecked,
                 flagPWA = filterChipPWA.isChecked,
@@ -304,24 +323,26 @@ class SearchFragment :
         appInstallList: List<AppInstall>,
         applicationListRVAdapter: ApplicationListRVAdapter
     ) {
-        val searchList =
-            searchViewModel.searchResult.value?.data?.first?.toMutableList() ?: emptyList()
+        val searchList = when (val state = searchViewModel.searchUiState.value) {
+            is SearchResultsUiState.Success -> state.apps.toMutableList()
+            else -> emptyList()
+        }
 
         mainActivityViewModel.updateStatusOfFusedApps(searchList, appInstallList)
         updateSearchResult(applicationListRVAdapter, searchList)
     }
 
     private fun initiateSearch() {
-        showLoadingUI()
+        showLoadingUi()
         searchViewModel.loadData(searchText)
     }
 
-    private fun showLoadingUI() {
+    private fun showLoadingUi() {
         shimmerLayout?.visibility = View.VISIBLE
         shimmerLayout?.startShimmer()
     }
 
-    private fun stopLoadingUI() {
+    private fun stopLoadingUi() {
         shimmerLayout?.stopShimmer()
         shimmerLayout?.visibility = View.GONE
     }
