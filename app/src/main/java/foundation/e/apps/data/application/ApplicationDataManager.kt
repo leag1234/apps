@@ -21,12 +21,13 @@ package foundation.e.apps.data.application
 import com.aurora.gplayapi.Constants
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
+import foundation.e.apps.data.application.utils.AppVisibilityResolver
 import foundation.e.apps.data.enums.FilterLevel
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.enums.Status
-import foundation.e.apps.data.playstore.PlayStoreRepository
 import foundation.e.apps.install.pkg.AppLoungePackageManager
 import foundation.e.apps.install.pkg.PwaManager
+import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -34,7 +35,7 @@ import javax.inject.Singleton
 class ApplicationDataManager @Inject constructor(
     private val appLoungePackageManager: AppLoungePackageManager,
     private val pwaManager: PwaManager,
-    private val playStoreRepository: PlayStoreRepository
+    private val visibilityFetcher: AppVisibilityResolver,
 ) {
     suspend fun updateFilterLevel(application: Application) {
         application.filterLevel = getAppFilterLevel(application)
@@ -56,6 +57,7 @@ class ApplicationDataManager @Inject constructor(
     }
 
     suspend fun getAppFilterLevel(application: Application): FilterLevel {
+        Timber.i("getAppFilterLevel: $application")
         return when {
             application.package_name.isBlank() -> FilterLevel.UNKNOWN
             !application.isFree && application.price.isBlank() -> FilterLevel.UI
@@ -72,12 +74,8 @@ class ApplicationDataManager @Inject constructor(
         return application.restriction != Constants.Restriction.NOT_RESTRICTED
     }
 
-    /*
-    * Some apps are not visible because of geo-restriction, banning, etc.
-    */
     private suspend fun isApplicationVisible(application: Application): Boolean {
-        val appDetails = playStoreRepository.getAppDetailsWeb(application.package_name)
-        return appDetails != null
+        return visibilityFetcher.isApplicationVisible(application)
     }
 
     fun updateStatus(application: Application) {

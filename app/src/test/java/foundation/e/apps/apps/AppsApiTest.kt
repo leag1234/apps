@@ -22,12 +22,12 @@ import android.content.Context
 import android.text.format.Formatter
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.aurora.gplayapi.Constants
-import foundation.e.apps.FakeAppLoungePreference
 import foundation.e.apps.data.Stores
 import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.apps.AppsApiImpl
 import foundation.e.apps.data.application.data.Application
+import foundation.e.apps.data.application.utils.AppVisibilityResolver
 import foundation.e.apps.data.enums.FilterLevel
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.enums.Status
@@ -48,6 +48,7 @@ import org.mockito.Mock
 import org.mockito.MockedStatic
 import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
+import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -78,11 +79,12 @@ class AppsApiTest {
     @Mock
     private lateinit var stores: Stores
 
+    @Mock
+    private lateinit var visibilityFetcher: AppVisibilityResolver
+
     private lateinit var appsApi: AppsApi
 
     private lateinit var applicationDataManager: ApplicationDataManager
-
-    private lateinit var preferenceManagerModule: FakeAppLoungePreference
 
     private lateinit var formatterMocked: MockedStatic<Formatter>
 
@@ -90,9 +92,8 @@ class AppsApiTest {
     fun setup() {
         MockitoAnnotations.openMocks(this)
         formatterMocked = Mockito.mockStatic(Formatter::class.java)
-        preferenceManagerModule = FakeAppLoungePreference(context)
         applicationDataManager =
-            ApplicationDataManager(appLoungePackageManager, pwaManager, playStoreRepository)
+            ApplicationDataManager(appLoungePackageManager, pwaManager, visibilityFetcher)
         appsApi = AppsApiImpl(
             stores,
             applicationDataManager
@@ -462,13 +463,14 @@ class AppsApiTest {
     @Test
     fun `getAppFilterLevel when app is restricted and getAppDetails and getDownloadDetails returns success`() =
         runTest {
+
             val fusedApp = getFusedAppForFilterLevelTest().apply {
                 this.source = Source.PLAY_STORE
                 this.restriction = Constants.Restriction.UNKNOWN
             }
 
-            Mockito.`when`(playStoreRepository.getAppDetailsWeb(fusedApp.package_name))
-                .thenReturn(Application(fusedApp.package_name))
+            Mockito.`when`(visibilityFetcher.isApplicationVisible(any()))
+                .thenReturn(true)
 
             Mockito.`when`(
                 playStoreRepository.getDownloadInfo(

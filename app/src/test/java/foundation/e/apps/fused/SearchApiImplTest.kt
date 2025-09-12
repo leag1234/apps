@@ -30,6 +30,7 @@ import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.apps.AppsApiImpl
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.search.SearchApiImpl
+import foundation.e.apps.data.application.utils.AppVisibilityResolver
 import foundation.e.apps.data.cleanapk.data.search.Search
 import foundation.e.apps.data.cleanapk.repositories.CleanApkAppsRepository
 import foundation.e.apps.data.cleanapk.repositories.CleanApkPwaRepository
@@ -91,6 +92,9 @@ class SearchApiImplTest {
     @Mock
     private lateinit var stores: Stores
 
+    @Mock
+    private lateinit var visibilityFetcher: AppVisibilityResolver
+
     private lateinit var appsApi: AppsApi
 
     private lateinit var applicationDataManager: ApplicationDataManager
@@ -105,7 +109,7 @@ class SearchApiImplTest {
         formatterMocked = Mockito.mockStatic(Formatter::class.java)
         preferenceManagerModule = FakeAppLoungePreference(context)
         applicationDataManager =
-            ApplicationDataManager(appLoungePackageManager, pwaManager, playStoreRepository)
+            ApplicationDataManager(appLoungePackageManager, pwaManager, visibilityFetcher)
         val appSourcesContainer =
             AppSourcesContainer(playStoreRepository, cleanApkAppsRepository, cleanApkPWARepository)
         appsApi = AppsApiImpl(

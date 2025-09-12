@@ -28,6 +28,7 @@ import foundation.e.apps.data.Stores
 import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.category.CategoryApi
 import foundation.e.apps.data.application.category.CategoryApiImpl
+import foundation.e.apps.data.application.utils.AppVisibilityResolver
 import foundation.e.apps.data.application.utils.CategoryType
 import foundation.e.apps.data.cleanapk.data.categories.Categories
 import foundation.e.apps.data.cleanapk.repositories.CleanApkAppsRepository
@@ -85,6 +86,9 @@ class CategoryApiTest {
     @Mock
     private lateinit var appLoungePreference: AppLoungePreference
 
+    @Mock
+    private lateinit var visibilityFetcher: AppVisibilityResolver
+
     private lateinit var fakeStores: Stores
 
     private lateinit var categoryApi: CategoryApi
@@ -93,7 +97,7 @@ class CategoryApiTest {
     fun setup() {
         MockitoAnnotations.openMocks(this)
         val applicationDataManager =
-            ApplicationDataManager(appLoungePackageManager, pwaManager, playStoreRepository)
+            ApplicationDataManager(appLoungePackageManager, pwaManager, visibilityFetcher)
 
         fakeStores = Stores(playStoreRepository, cleanApkAppsRepository, cleanApkPWARepository, appLoungePreference)
 
