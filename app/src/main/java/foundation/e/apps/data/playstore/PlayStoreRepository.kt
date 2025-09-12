@@ -150,7 +150,8 @@ class PlayStoreRepository @Inject constructor(
             var appDetails: GplayApp
             appDetails = getAppDetailsHelper().getAppByPackageName(packageName)
 
-            if (!isEmulator() && appDetails.versionCode == 0) {
+            if (!isEmulator() && appDetails.versionCode == 0
+                && authenticatorRepository.getGPlayAuthOrThrow().isAnonymous) {
                 // Google Play returns limited result ( i.e. version code being 0) with a stale token,
                 // so we need to refresh authentication to get a new token.
                 Timber.i("Version code is 0 for ${appDetails.packageName}.")
