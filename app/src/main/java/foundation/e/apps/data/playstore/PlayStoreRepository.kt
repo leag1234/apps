@@ -174,7 +174,7 @@ class PlayStoreRepository @Inject constructor(
 
     private suspend fun refreshPlayStoreAuthentication() {
         Timber.i("Refreshing authentication.")
-        authenticatorRepository.getAuthObjects(listOf(PlayStoreAuthenticator::class.java.simpleName))
+        authenticatorRepository.fetchAuthObjects(listOf(PlayStoreAuthenticator::class.java.simpleName))
     }
 
     private fun isEmulator(): Boolean {

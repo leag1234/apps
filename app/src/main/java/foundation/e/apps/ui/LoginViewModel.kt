@@ -59,7 +59,7 @@ class LoginViewModel @Inject constructor(
      */
     fun startLoginFlow(clearList: List<String> = listOf()) {
         viewModelScope.launch {
-            val authObjectsLocal = authenticatorRepository.getAuthObjects(clearList)
+            val authObjectsLocal = authenticatorRepository.fetchAuthObjects(clearList)
             authObjects.postValue(authObjectsLocal)
         }
     }
