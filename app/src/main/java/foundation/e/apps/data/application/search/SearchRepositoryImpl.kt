@@ -32,7 +32,6 @@ import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.handleNetworkResult
 import foundation.e.apps.data.login.exceptions.GPlayIOException
 import foundation.e.apps.data.playstore.PlayStoreRepository
-import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -254,7 +253,7 @@ class SearchRepositoryImpl @Inject constructor(
             }
 
             val searchResults = stores.getStore(source)?.getSearchResults(query)
-                    ?: throw IllegalStateException("Could not get store")
+                ?: error("Couldn't get Store for Source: $source")
 
             val apps = replaceWithFDroid(searchResults).toMutableList()
             if (searchResults.isNotEmpty()) {
@@ -281,31 +280,26 @@ class SearchRepositoryImpl @Inject constructor(
             return emptyList()
         }
 
-        val replacedApps = try {
-            when (val storeRepository = stores.getStore(Source.OPEN_SOURCE)) {
-                is CleanApkRepository -> {
-                    val packageNames = playStoreApps.map { it.package_name }
-                    val response = storeRepository.checkAvailablePackages(packageNames)
+        val replacedApps = when (val storeRepository = stores.getStore(Source.OPEN_SOURCE)) {
+            is CleanApkRepository -> {
+                val packageNames = playStoreApps.map { it.package_name }
+                val response = storeRepository.checkAvailablePackages(packageNames)
 
-                    if (response.isSuccessful) {
-                        val availableApps = response.body()?.apps ?: emptyList()
-                        playStoreApps.map { playStoreApp ->
-                            availableApps.find { it.package_name == playStoreApp.package_name }
-                                ?.apply {
-                                    isGplayReplaced = true
-                                    source = Source.OPEN_SOURCE
-                                } ?: playStoreApp
-                        }
-                    } else {
-                        playStoreApps
+                if (response.isSuccessful) {
+                    val availableApps = response.body()?.apps ?: emptyList()
+                    playStoreApps.map { playStoreApp ->
+                        availableApps.find { it.package_name == playStoreApp.package_name }
+                            ?.apply {
+                                isGplayReplaced = true
+                                source = Source.OPEN_SOURCE
+                            } ?: playStoreApp
                     }
+                } else {
+                    playStoreApps
                 }
-
-                else -> playStoreApps
             }
-        } catch (e: Exception) {
-            Timber.w(e, "Failed to replace Play Store apps with their F-Droid counterparts.")
-            playStoreApps
+
+            else -> playStoreApps
         }
 
         return replacedApps

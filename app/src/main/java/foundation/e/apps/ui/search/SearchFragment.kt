@@ -79,7 +79,7 @@ class SearchFragment :
     private var _binding: FragmentSearchBinding? = null
     private val binding get() = _binding!!
 
-    protected val searchViewModel: SearchViewModel by viewModels()
+    val searchViewModel: SearchViewModel by viewModels()
     private val privacyInfoViewModel: PrivacyInfoViewModel by viewModels()
     private val appInfoFetchViewModel: AppInfoFetchViewModel by viewModels()
     val mainActivityViewModel: MainActivityViewModel by activityViewModels()
