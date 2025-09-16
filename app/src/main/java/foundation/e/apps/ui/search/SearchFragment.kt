@@ -60,9 +60,7 @@ import foundation.e.apps.ui.PrivacyInfoViewModel
 import foundation.e.apps.ui.application.subFrags.ApplicationDialogFragment
 import foundation.e.apps.ui.applicationlist.ApplicationListRVAdapter
 import foundation.e.apps.utils.isNetworkAvailable
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -130,8 +128,6 @@ class SearchFragment :
         observeSearchResult(listAdapter)
 
         setupSearchFilters()
-
-        initiateSearch()
 
         binding.recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
@@ -266,8 +262,12 @@ class SearchFragment :
             CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER
         )
 
-        searchViewModel.searchSuggestions.observe(viewLifecycleOwner) {
-            it?.let { populateSuggestionsAdapter(it) }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                searchViewModel.searchSuggestions.collectLatest {
+                    populateSuggestionsAdapter(it)
+                }
+            }
         }
     }
 
@@ -333,7 +333,6 @@ class SearchFragment :
     }
 
     private fun initiateSearch() {
-        showLoadingUi()
         searchViewModel.loadData(searchText)
     }
 
@@ -421,16 +420,8 @@ class SearchFragment :
     }
 
     override fun onQueryTextChange(newText: String?): Boolean {
-        newText?.takeIf { it.isNotEmpty() }?.let(::doDebouncedSearch)
+        searchViewModel.onQueryChanged(newText.orEmpty())
         return true
-    }
-
-    private fun doDebouncedSearch(text: String) {
-        searchJob?.cancel()
-        searchJob = lifecycleScope.launch(Dispatchers.Main.immediate) {
-            delay(SEARCH_DEBOUNCE_DELAY_MILLIS)
-            searchViewModel.getSearchSuggestions(text)
-        }
     }
 
     override fun onSuggestionSelect(position: Int): Boolean {
@@ -438,7 +429,7 @@ class SearchFragment :
     }
 
     override fun onSuggestionClick(position: Int): Boolean {
-        searchViewModel.searchSuggestions.value?.let {
+        searchViewModel.searchSuggestions.value.let {
             if (it.isNotEmpty()) {
                 searchView?.setQuery(it[position].suggestion, true)
             }
@@ -504,7 +495,6 @@ class SearchFragment :
     }
 
     companion object {
-        private const val SEARCH_DEBOUNCE_DELAY_MILLIS = 500L
         private const val SCROLL_TO_TOP_DELAY_MILLIS = 100L
     }
 }

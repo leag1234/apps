@@ -19,7 +19,6 @@
 package foundation.e.apps.ui.search
 
 import androidx.annotation.GuardedBy
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -33,11 +32,18 @@ import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.exodus.repositories.IAppPrivacyInfoRepository
 import foundation.e.apps.data.exodus.repositories.PrivacyScoreRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -53,7 +59,9 @@ class SearchViewModel @Inject constructor(
     private val appPrivacyInfoRepository: IAppPrivacyInfoRepository
 ) : ViewModel() {
 
-    val searchSuggestions: MutableLiveData<List<SearchSuggestion>> = MutableLiveData()
+    companion object {
+        private const val SEARCH_DEBOUNCE_DELAY_MILLIS = 500L
+    }
 
     private val _searchUiState: MutableStateFlow<SearchResultsUiState> =
         MutableStateFlow(SearchResultsUiState.Loading)
@@ -69,6 +77,22 @@ class SearchViewModel @Inject constructor(
     private var flagOpenSource: Boolean = false
     private var flagPWA: Boolean = false
 
+    val query = MutableStateFlow("")
+
+    fun onQueryChanged(value: String) {
+        query.value = value
+    }
+
+    @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
+    val searchSuggestions: StateFlow<List<SearchSuggestion>> = query
+        .debounce(SEARCH_DEBOUNCE_DELAY_MILLIS)
+        .mapLatest {
+            if (it.isBlank()) emptyList()
+            else searchRepository.getSearchSuggestions(it)
+        }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+
     fun setFilterFlags(
         flagNoTrackers: Boolean = false,
         flagOpenSource: Boolean = false,
@@ -83,17 +107,7 @@ class SearchViewModel @Inject constructor(
         }
     }
 
-    fun getSearchSuggestions(query: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            searchSuggestions.postValue(
-                searchRepository.getSearchSuggestions(query)
-            )
-        }
-    }
-
     fun loadData(query: String) {
-        if (query.isBlank()) return
-
         _searchUiState.value = SearchResultsUiState.Loading
 
         viewModelScope.launch {
