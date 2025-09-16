@@ -45,13 +45,13 @@ class AuthenticatorRepository @Inject constructor(
         appLoungeDataStore.saveAuthData(auth)
     }
 
-    suspend fun getAuthObjects(clearAuthTypes: List<String> = listOf()): List<AuthObject> {
+    suspend fun fetchAuthObjects(authTypes: List<String> = listOf()): List<AuthObject> {
 
         val authObjectsLocal = ArrayList<AuthObject>()
 
         for (authenticator in authenticators) {
             if (!authenticator.isStoreActive()) continue
-            if (authenticator::class.java.simpleName in clearAuthTypes) {
+            if (authenticator::class.java.simpleName in authTypes) {
                 authenticator.logout()
             }
 
