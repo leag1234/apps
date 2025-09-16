@@ -27,7 +27,6 @@ import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.enums.Status
 import foundation.e.apps.install.pkg.AppLoungePackageManager
 import foundation.e.apps.install.pkg.PwaManager
-import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -57,7 +56,6 @@ class ApplicationDataManager @Inject constructor(
     }
 
     suspend fun getAppFilterLevel(application: Application): FilterLevel {
-        Timber.i("getAppFilterLevel: $application")
         return when {
             application.package_name.isBlank() -> FilterLevel.UNKNOWN
             !application.isFree && application.price.isBlank() -> FilterLevel.UI

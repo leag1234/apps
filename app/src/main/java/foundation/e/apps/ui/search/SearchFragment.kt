@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2025 e Foundation
  * Copyright (C) 2021-2024 MURENA SAS
  *
  * This program is free software: you can redistribute it and/or modify
@@ -60,7 +61,6 @@ import foundation.e.apps.ui.PrivacyInfoViewModel
 import foundation.e.apps.ui.application.subFrags.ApplicationDialogFragment
 import foundation.e.apps.ui.applicationlist.ApplicationListRVAdapter
 import foundation.e.apps.utils.isNetworkAvailable
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -103,8 +103,6 @@ class SearchFragment :
      * Issue: https://gitlab.e.foundation/e/backlog/-/issues/5413
      */
     private var searchText = ""
-
-    private var searchJob: Job? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
