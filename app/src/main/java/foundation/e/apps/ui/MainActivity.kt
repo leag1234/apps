@@ -258,6 +258,10 @@ class MainActivity : AppCompatActivity() {
                 launch {
                     observeSuccessfulLogin()
                 }
+
+                launch {
+                    observeAppNotFoundAutoRedirect()
+                }
             }
         }
     }
@@ -592,6 +596,23 @@ class MainActivity : AppCompatActivity() {
                 ).show(supportFragmentManager, TAG)
             }
         }
+    }
+
+    private suspend fun observeAppNotFoundAutoRedirect() {
+        EventBus.events.filterIsInstance<AppEvent.AppNotFoundAutoRedirect>()
+            .collectLatest {
+                try {
+                    findNavController(R.id.fragment).navigateUp()
+                } catch (e: IllegalArgumentException) {
+                    Timber.w(e, "Failed to navigate up from app not found")
+
+                    try {
+                        findNavController(R.id.fragment).popBackStack()
+                    } catch (e2: IllegalArgumentException) {
+                        Timber.w(e2, "Failed to pop back stack from app not found")
+                    }
+                }
+            }
     }
 
     fun showSnackbarMessage(message: String) {
