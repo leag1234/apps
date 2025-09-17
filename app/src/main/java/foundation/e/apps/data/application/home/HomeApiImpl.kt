@@ -22,8 +22,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.liveData
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.Stores
+import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Home
-import foundation.e.apps.data.application.search.SearchApi
+import foundation.e.apps.data.application.search.SearchRepository
 import foundation.e.apps.data.enums.ResultStatus
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.handleNetworkResult
@@ -78,8 +79,8 @@ class HomeApiImpl @Inject constructor(
         setHomeErrorMessage(result.getResultStatus(), source)
         priorList.sortBy {
             when (it.source) {
-                SearchApi.APP_TYPE_OPEN -> AppSourceWeight.OPEN_SOURCE.ordinal
-                SearchApi.APP_TYPE_PWA -> AppSourceWeight.PWA.ordinal
+                ApplicationRepository.APP_TYPE_OPEN -> AppSourceWeight.OPEN_SOURCE.ordinal
+                ApplicationRepository.APP_TYPE_PWA -> AppSourceWeight.PWA.ordinal
                 else -> AppSourceWeight.GPLAY.ordinal
             }
         }

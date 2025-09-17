@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024 MURENA SAS
+ * Copyright (C) 2024-2025 e Foundation
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,7 +19,6 @@
 package foundation.e.apps.data.playstore
 
 import android.content.Context
-import com.aurora.gplayapi.SearchSuggestEntry
 import com.aurora.gplayapi.data.models.Category
 import com.aurora.gplayapi.data.models.ContentRating
 import com.aurora.gplayapi.data.models.File
@@ -29,9 +28,9 @@ import com.aurora.gplayapi.helpers.ContentRatingHelper
 import com.aurora.gplayapi.helpers.PurchaseHelper
 import com.aurora.gplayapi.helpers.contracts.TopChartsContract.Chart
 import com.aurora.gplayapi.helpers.contracts.TopChartsContract.Type
+import com.aurora.gplayapi.helpers.web.WebAppDetailsHelper
 import com.aurora.gplayapi.helpers.web.WebCategoryHelper
 import com.aurora.gplayapi.helpers.web.WebCategoryStreamHelper
-import com.aurora.gplayapi.helpers.web.WebSearchHelper
 import com.aurora.gplayapi.helpers.web.WebTopChartsHelper
 import dagger.hilt.android.qualifiers.ApplicationContext
 import foundation.e.apps.R
@@ -39,13 +38,17 @@ import foundation.e.apps.data.StoreRepository
 import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
+import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.application.utils.CategoryType
 import foundation.e.apps.data.application.utils.toApplication
 import foundation.e.apps.data.enums.Source
+import foundation.e.apps.data.handleNetworkResult
 import foundation.e.apps.data.login.AuthenticatorRepository
 import foundation.e.apps.data.login.PlayStoreAuthenticator
 import foundation.e.apps.data.playstore.utils.GPlayHttpClient
+import foundation.e.apps.data.playstore.utils.GplayHttpRequestException
 import foundation.e.apps.utils.SystemInfoProvider
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -57,7 +60,8 @@ class PlayStoreRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val gPlayHttpClient: GPlayHttpClient,
     private val authenticatorRepository: AuthenticatorRepository,
-    private val applicationDataManager: ApplicationDataManager
+    private val applicationDataManager: ApplicationDataManager,
+    private val playStoreSearchHelper: PlayStoreSearchHelper
 ) : StoreRepository {
 
     override suspend fun getHomeScreenData(list: MutableList<Home>): List<Home> {
@@ -97,19 +101,27 @@ class PlayStoreRepository @Inject constructor(
     )
 
     override suspend fun getSearchResults(pattern: String): List<Application> {
-        val searchResult = WebSearchHelper().using(gPlayHttpClient).searchResults(pattern)
-        return searchResult.appList.map {
-            it.toApplication(context)
+        val searchResult = try {
+            playStoreSearchHelper.getSearchResults(pattern)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: GplayHttpRequestException) {
+            Timber.w("Couldn't fetch search results.", e)
+            emptyList()
         }
+
+        return searchResult.map { it.toApplication(context) }
     }
 
-    suspend fun getSearchSuggestions(query: String): List<SearchSuggestEntry> {
-        val searchData = mutableListOf<SearchSuggestEntry>()
-        withContext(Dispatchers.IO) {
-            val searchHelper = WebSearchHelper().using(gPlayHttpClient)
-            searchData.addAll(searchHelper.searchSuggestions(query))
+    override suspend fun getSearchSuggestions(pattern: String): List<SearchSuggestion> {
+        return try {
+            playStoreSearchHelper.getSearchSuggestions(pattern)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: GplayHttpRequestException) {
+            Timber.w("Couldn't fetch search suggestions.", e)
+            emptyList()
         }
-        return searchData.filter { it.title.isNotBlank() }
     }
 
     fun getAppsByCategory(category: String, pageUrl: String?): StreamCluster {
@@ -176,6 +188,18 @@ class PlayStoreRepository @Inject constructor(
     private suspend fun refreshPlayStoreAuthentication() {
         Timber.i("Refreshing authentication.")
         authenticatorRepository.fetchAuthObjects(listOf(PlayStoreAuthenticator::class.java.simpleName))
+    }
+
+    suspend fun getAppDetailsWeb(packageName: String): Application? {
+        val webAppDetailsHelper = WebAppDetailsHelper().using(gPlayHttpClient)
+
+        return withContext(Dispatchers.IO) {
+            val result =
+                handleNetworkResult { webAppDetailsHelper.getAppByPackageName(packageName) }
+            val app = result.data ?: return@withContext null
+
+            app.toApplication(context)
+        }
     }
 
     private fun isEmulator(): Boolean {

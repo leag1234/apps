@@ -1,6 +1,6 @@
 /*
+ * Copyright (C) 2025 e Foundation
  * Copyright MURENA SAS 2023
- * Apps  Quickly and easily install Android apps onto your device!
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,16 +14,19 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
  */
 
 package foundation.e.apps.data.cleanapk.repositories
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
+import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
-import foundation.e.apps.data.application.search.SearchApi
+import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.cleanapk.CleanApkRetrofit
+import foundation.e.apps.data.cleanapk.CleanApkSearchHelper
 import foundation.e.apps.data.cleanapk.data.categories.Categories
 import foundation.e.apps.data.cleanapk.data.search.Search
 import foundation.e.apps.data.enums.Source
@@ -33,7 +36,8 @@ import javax.inject.Inject
 class CleanApkPwaRepository @Inject constructor(
     private val cleanApkRetrofit: CleanApkRetrofit,
     private val homeConverter: HomeConverter,
-    @ApplicationContext val context: Context
+    @ApplicationContext val context: Context,
+    private val cleanApkSearchHelper: CleanApkSearchHelper
 ) : CleanApkRepository {
 
     override suspend fun getHomeScreenData(list: MutableList<Home>): List<Home> {
@@ -52,7 +56,7 @@ class CleanApkPwaRepository @Inject constructor(
 
         listHome.forEach { (title, apps) ->
             apps.forEach { app -> app.source = Source.PWA }
-            list.add(Home(title, apps, SearchApi.APP_TYPE_PWA))
+            list.add(Home(title, apps, ApplicationRepository.APP_TYPE_PWA))
         }
 
         return list
@@ -87,23 +91,14 @@ class CleanApkPwaRepository @Inject constructor(
     }
 
     override suspend fun getSearchResults(pattern: String): List<Application> {
-        val searchResult = cleanApkRetrofit.searchApps(
-            pattern,
-            CleanApkRetrofit.APP_SOURCE_ANY,
-            CleanApkRetrofit.APP_TYPE_PWA,
-            NUMBER_OF_ITEMS,
-            NUMBER_OF_PAGES
+        return cleanApkSearchHelper.getSearchResults(
+            keyword = pattern,
+            appSource = CleanApkRetrofit.APP_SOURCE_ANY,
+            appType = CleanApkRetrofit.APP_TYPE_PWA,
         )
+    }
 
-        val apps = searchResult.body()?.apps
-        apps?.forEach { app ->
-            app.source = if (app.is_pwa) {
-                Source.PWA
-            } else {
-                Source.OPEN_SOURCE
-            }
-        }
-
-        return apps ?: emptyList()
+    override suspend fun getSearchSuggestions(pattern: String): List<SearchSuggestion> {
+        return emptyList() // Not supported yet
     }
 }

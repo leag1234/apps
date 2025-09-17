@@ -29,7 +29,7 @@ import foundation.e.apps.data.application.ApplicationDataManager
 import foundation.e.apps.data.application.apps.AppsApi
 import foundation.e.apps.data.application.apps.AppsApiImpl
 import foundation.e.apps.data.application.data.Application
-import foundation.e.apps.data.application.search.SearchApiImpl
+import foundation.e.apps.data.application.search.SearchRepositoryImpl
 import foundation.e.apps.data.application.utils.AppVisibilityResolver
 import foundation.e.apps.data.cleanapk.data.search.Search
 import foundation.e.apps.data.cleanapk.repositories.CleanApkAppsRepository
@@ -57,7 +57,7 @@ import org.mockito.kotlin.eq
 import retrofit2.Response
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class SearchApiImplTest {
+class SearchRepositoryImplTest {
 
     // Run tasks synchronously
     @Rule
@@ -69,7 +69,7 @@ class SearchApiImplTest {
     @get:Rule
     var mainCoroutineRule = MainCoroutineRule()
 
-    private lateinit var fusedAPIImpl: SearchApiImpl
+    private lateinit var searchRepository: SearchRepositoryImpl
 
     @Mock
     private lateinit var pwaManager: PwaManager
@@ -117,9 +117,7 @@ class SearchApiImplTest {
             applicationDataManager,
         )
 
-        fusedAPIImpl = SearchApiImpl(
-            appsApi,
-            appSourcesContainer,
+        searchRepository = SearchRepositoryImpl(
             stores,
             applicationDataManager
         )
@@ -188,7 +186,7 @@ class SearchApiImplTest {
         setupMockingSearchApp(playStoreApps, gplayPackageResult)
 
         val searchResultLiveData =
-            fusedAPIImpl.getCleanApkSearchResults("com.search.package")
+            searchRepository.getOpenSourceSearchResults("com.search.package")
 
         val size = searchResultLiveData.data?.first?.size ?: -2
         assertEquals("getSearchResult", 8, size)
@@ -276,7 +274,7 @@ class SearchApiImplTest {
         preferenceManagerModule.isGplaySelectedFake = true
 
         val searchResultLiveData =
-            fusedAPIImpl.getCleanApkSearchResults("com.search.package")
+            searchRepository.getOpenSourceSearchResults("com.search.package")
 
         val size = searchResultLiveData.data?.first?.size ?: -2
         assertEquals("getSearchResult", 4, size)

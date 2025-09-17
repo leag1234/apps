@@ -18,11 +18,14 @@
 
 package foundation.e.apps.data.cleanapk.repositories
 
+import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.data.Home
-import foundation.e.apps.data.application.search.SearchApi
+import foundation.e.apps.data.application.search.SearchRepository
+import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.cleanapk.CleanApkDownloadInfoFetcher
 import foundation.e.apps.data.cleanapk.CleanApkRetrofit
+import foundation.e.apps.data.cleanapk.CleanApkSearchHelper
 import foundation.e.apps.data.cleanapk.data.categories.Categories
 import foundation.e.apps.data.cleanapk.data.download.Download
 import foundation.e.apps.data.cleanapk.data.search.Search
@@ -32,7 +35,8 @@ import javax.inject.Inject
 
 class CleanApkAppsRepository @Inject constructor(
     private val cleanApkRetrofit: CleanApkRetrofit,
-    private val homeConverter: HomeConverter
+    private val homeConverter: HomeConverter,
+    private val cleanApkSearchHelper: CleanApkSearchHelper
 ) : CleanApkRepository, CleanApkDownloadInfoFetcher {
 
     override suspend fun getHomeScreenData(list: MutableList<Home>): List<Home> {
@@ -51,7 +55,7 @@ class CleanApkAppsRepository @Inject constructor(
 
         listHome.forEach { (title, apps) ->
             apps.forEach { app -> app.source = Source.OPEN_SOURCE }
-            list.add(Home(title, apps, SearchApi.APP_TYPE_OPEN))
+            list.add(Home(title, apps, ApplicationRepository.APP_TYPE_OPEN))
         }
 
         return list
@@ -89,24 +93,15 @@ class CleanApkAppsRepository @Inject constructor(
     }
 
     override suspend fun getSearchResults(pattern: String): List<Application> {
-        val searchResult = cleanApkRetrofit.searchApps(
-            pattern,
-            CleanApkRetrofit.APP_SOURCE_FOSS,
-            CleanApkRetrofit.APP_TYPE_NATIVE,
-            NUMBER_OF_ITEMS,
-            NUMBER_OF_PAGES
+        return cleanApkSearchHelper.getSearchResults(
+            keyword = pattern,
+            appSource = CleanApkRetrofit.APP_SOURCE_FOSS,
+            appType = CleanApkRetrofit.APP_TYPE_NATIVE
         )
+    }
 
-        val apps = searchResult.body()?.apps
-        apps?.forEach { app ->
-            app.source = if (app.is_pwa) {
-                Source.PWA
-            } else {
-                Source.OPEN_SOURCE
-            }
-        }
-
-        return apps ?: emptyList()
+    override suspend fun getSearchSuggestions(pattern: String): List<SearchSuggestion> {
+        return emptyList() // Not supported yet
     }
 
     override suspend fun getDownloadInfo(idOrPackageName: String, versionCode: Any?): Response<Download> {

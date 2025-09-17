@@ -1,6 +1,5 @@
 /*
- * Apps  Quickly and easily install Android apps onto your device!
- * Copyright (C) 2021  E FOUNDATION
+ * Copyright (C) 2021-2025 e Foundation
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,6 +13,7 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
  */
 
 package foundation.e.apps.ui.search
@@ -21,23 +21,21 @@ package foundation.e.apps.ui.search
 import androidx.annotation.GuardedBy
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.gplayapi.SearchSuggestEntry
 import dagger.hilt.android.lifecycle.HiltViewModel
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Application
+import foundation.e.apps.data.application.search.SearchRepository
 import foundation.e.apps.data.application.search.SearchResult
+import foundation.e.apps.data.application.search.SearchSuggestion
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.exodus.repositories.IAppPrivacyInfoRepository
 import foundation.e.apps.data.exodus.repositories.PrivacyScoreRepository
-import foundation.e.apps.data.login.AuthObject
-import foundation.e.apps.ui.parentFragment.LoadingViewModel
-import kotlinx.coroutines.Dispatchers.IO
-import kotlinx.coroutines.Dispatchers.Main
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -48,17 +46,16 @@ import javax.inject.Inject
 @HiltViewModel
 class SearchViewModel @Inject constructor(
     private val applicationRepository: ApplicationRepository,
+    private val searchRepository: SearchRepository,
     private val privacyScoreRepository: PrivacyScoreRepository,
     private val appPrivacyInfoRepository: IAppPrivacyInfoRepository
-) : LoadingViewModel() {
+) : ViewModel() {
 
-    val searchSuggest: MutableLiveData<List<SearchSuggestEntry>?> = MutableLiveData()
+    val searchSuggestions: MutableLiveData<List<SearchSuggestion>> = MutableLiveData()
 
     private val _searchResult: MutableLiveData<SearchResult> =
         MutableLiveData()
     val searchResult: LiveData<SearchResult> = _searchResult
-
-    private var lastAuthObjects: List<AuthObject>? = null
 
     private var isLoading: Boolean = false
 
@@ -70,10 +67,6 @@ class SearchViewModel @Inject constructor(
     private var flagOpenSource: Boolean = false
     private var flagPWA: Boolean = false
 
-    companion object {
-        private const val PREVENT_HTTP_429_DELAY_IN_MS = 1000L
-    }
-
     fun setFilterFlags(
         flagNoTrackers: Boolean = false,
         flagOpenSource: Boolean = false,
@@ -83,47 +76,36 @@ class SearchViewModel @Inject constructor(
         this.flagOpenSource = flagOpenSource
         this.flagPWA = flagPWA
 
-        viewModelScope.launch(IO) {
+        viewModelScope.launch(Dispatchers.IO) {
             emitFilteredResults(null)
         }
     }
 
     fun getSearchSuggestions(query: String) {
-        viewModelScope.launch(IO) {
-            searchSuggest.postValue(
-                applicationRepository.getSearchSuggestions(query)
+        viewModelScope.launch(Dispatchers.IO) {
+            searchSuggestions.postValue(
+                searchRepository.getSearchSuggestions(query)
             )
         }
     }
 
-    fun loadData(
-        query: String,
-        authObjects: List<AuthObject>,
-        retryBlock: (failedObjects: List<AuthObject>) -> Boolean
-    ) {
+    fun loadData(query: String) {
         if (query.isBlank()) return
 
-        this.lastAuthObjects = authObjects
-        super.onLoadData(authObjects, { successObjects, failedObjects ->
-            viewModelScope.launch {
-                mutex.withLock {
-                    accumulatedList.clear()
-                }
+        viewModelScope.launch {
+            mutex.withLock {
+                accumulatedList.clear()
             }
+        }
 
-            successObjects.find { it is AuthObject.CleanApk }?.run {
-                fetchCleanApkData(query)
-            }
+        _searchResult.postValue(
+            ResultSupreme.Success(
+                Pair(emptyList(), false)
+            )
+        )
 
-            successObjects.find { it is AuthObject.GPlayAuth }?.run {
-                fetchGplayData(query)
-            }
-
-            failedObjects.find { it is AuthObject.GPlayAuth }?.run {
-                fetchGplayData(query)
-            }
-
-        }, retryBlock)
+        fetchCleanApkData(query)
+        fetchGplayData(query)
     }
 
     /*
@@ -132,29 +114,18 @@ class SearchViewModel @Inject constructor(
      * without having to wait for all of the apps.
      * Issue: https://gitlab.e.foundation/e/backlog/-/issues/5171
      */
-    private fun fetchCleanApkData(
-        query: String
-    ) {
-        viewModelScope.launch(IO) {
-            val searchResultSupreme = applicationRepository.getCleanApkSearchResults(query)
-
-            emitFilteredResults(searchResultSupreme)
-
-            if (!searchResultSupreme.isSuccess()) {
-                searchResultSupreme.exception?.let { handleException(it) }
-            }
+    private fun fetchCleanApkData(query: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val searchResults = searchRepository.getOpenSourceSearchResults(query)
+            emitFilteredResults(searchResults)
         }
     }
 
-    fun loadMore(query: String, autoTriggered: Boolean = false) {
-        viewModelScope.launch(Main) {
+    fun loadMore(query: String) {
+        viewModelScope.launch(Dispatchers.Main) {
             if (isLoading) {
                 Timber.d("Search result is loading....")
                 return@launch
-            }
-
-            if (autoTriggered) {
-                delay(PREVENT_HTTP_429_DELAY_IN_MS)
             }
             fetchGplayData(query)
         }
@@ -165,19 +136,12 @@ class SearchViewModel @Inject constructor(
     }
 
     private fun fetchGplayData(query: String) {
-        viewModelScope.launch(IO) {
+        viewModelScope.launch(Dispatchers.IO) {
             isLoading = true
 
-            val gplaySearchResult =
-                applicationRepository.getGplaySearchResults(query)
+            val playStoreSearchResults = searchRepository.getPlayStoreSearchResults(query)
 
-            if (!gplaySearchResult.isSuccess()) {
-                gplaySearchResult.exception?.let {
-                    handleException(it)
-                }
-            }
-
-            val currentAppList = updateCurrentAppList(gplaySearchResult)
+            val currentAppList = updateCurrentAppList(playStoreSearchResults)
 
             val finalResult = ResultSupreme.Success(
                 Pair(currentAppList.toList(), false)
@@ -199,11 +163,6 @@ class SearchViewModel @Inject constructor(
         return currentAppList.distinctBy { it.package_name }
     }
 
-    private fun handleException(exception: Exception) {
-        exceptionsList.add(exception)
-        exceptionsLiveData.postValue(exceptionsList)
-    }
-
     /**
      * @return returns true if there is changes in data, otherwise false
      */
@@ -211,10 +170,6 @@ class SearchViewModel @Inject constructor(
         newApplications: List<Application>,
         oldApplications: List<Application>
     ) = applicationRepository.isAnyFusedAppUpdated(newApplications, oldApplications)
-
-    fun isAuthObjectListSame(authObjectList: List<AuthObject>?): Boolean {
-        return lastAuthObjects == authObjectList
-    }
 
     private fun hasTrackers(app: Application): Boolean {
         return when {
@@ -231,7 +186,7 @@ class SearchViewModel @Inject constructor(
         }
     }
 
-    private suspend fun getFilteredList(): List<Application> = withContext(IO) {
+    private suspend fun getFilteredList(): List<Application> = withContext(Dispatchers.IO) {
         if (flagNoTrackers) {
             mutex.withLock {
                 val deferredCheck = accumulatedList.map {
