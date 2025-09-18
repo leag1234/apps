@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2025 e Foundation
  * Copyright (C) 2021-2024 MURENA SAS
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,7 +36,9 @@ import androidx.cursoradapter.widget.SimpleCursorAdapter
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -58,9 +61,7 @@ import foundation.e.apps.ui.PrivacyInfoViewModel
 import foundation.e.apps.ui.application.subFrags.ApplicationDialogFragment
 import foundation.e.apps.ui.applicationlist.ApplicationListRVAdapter
 import foundation.e.apps.utils.isNetworkAvailable
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.util.Locale
 import javax.inject.Inject
@@ -103,8 +104,6 @@ class SearchFragment :
      */
     private var searchText = ""
 
-    private var searchJob: Job? = null
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentSearchBinding.bind(view)
@@ -128,8 +127,6 @@ class SearchFragment :
 
         setupSearchFilters()
 
-        initiateSearch()
-
         binding.recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
                 super.onScrollStateChanged(recyclerView, newState)
@@ -144,18 +141,34 @@ class SearchFragment :
     }
 
     private fun observeSearchResult(listAdapter: ApplicationListRVAdapter?) {
-        searchViewModel.searchResult.observe(viewLifecycleOwner) { result ->
-            val apps = result.data?.first
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                searchViewModel.searchUiState.collectLatest { state ->
+                    when (state) {
+                        is SearchResultsUiState.Loading -> {
+                            noAppsFoundLayout?.visibility = View.GONE
+                            showLoadingUi()
+                        }
 
-            if (apps.isNullOrEmpty()) {
-                noAppsFoundLayout?.visibility = View.VISIBLE
-            } else {
-                listAdapter?.let { adapter ->
-                    observeDownloadList(adapter)
+                        is SearchResultsUiState.Success -> {
+                            listAdapter?.let { observeDownloadList(it) }
+                            updateSearchResult(listAdapter, state.apps)
+                            observeScrollOfSearchResult(listAdapter)
+                        }
+
+                        is SearchResultsUiState.Empty -> {
+                            stopLoadingUi()
+                            noAppsFoundLayout?.visibility = View.VISIBLE
+                            listAdapter?.setData(emptyList())
+                        }
+
+                        is SearchResultsUiState.Error -> {
+                            stopLoadingUi()
+                            noAppsFoundLayout?.visibility = View.VISIBLE
+                        }
+                    }
                 }
             }
-            updateSearchResult(listAdapter, apps ?: emptyList())
-            observeScrollOfSearchResult(listAdapter)
         }
     }
 
@@ -201,7 +214,7 @@ class SearchFragment :
     }
 
     private fun showData() {
-        stopLoadingUI()
+        stopLoadingUi()
         noAppsFoundLayout?.visibility = View.GONE
         searchHintLayout?.visibility = View.GONE
     }
@@ -247,8 +260,12 @@ class SearchFragment :
             CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER
         )
 
-        searchViewModel.searchSuggestions.observe(viewLifecycleOwner) {
-            it?.let { populateSuggestionsAdapter(it) }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                searchViewModel.searchSuggestions.collectLatest {
+                    populateSuggestionsAdapter(it)
+                }
+            }
         }
     }
 
@@ -257,7 +274,7 @@ class SearchFragment :
         binding.filterChipGroup.isSingleSelection = true
 
         val listener = OnCheckedChangeListener { _, _ ->
-            showLoadingUI()
+            showLoadingUi()
             searchViewModel.setFilterFlags(
                 flagOpenSource = filterChipOpenSource.isChecked,
                 flagPWA = filterChipPWA.isChecked,
@@ -304,24 +321,25 @@ class SearchFragment :
         appInstallList: List<AppInstall>,
         applicationListRVAdapter: ApplicationListRVAdapter
     ) {
-        val searchList =
-            searchViewModel.searchResult.value?.data?.first?.toMutableList() ?: emptyList()
+        val searchList = when (val state = searchViewModel.searchUiState.value) {
+            is SearchResultsUiState.Success -> state.apps.toMutableList()
+            else -> emptyList()
+        }
 
         mainActivityViewModel.updateStatusOfFusedApps(searchList, appInstallList)
         updateSearchResult(applicationListRVAdapter, searchList)
     }
 
     private fun initiateSearch() {
-        showLoadingUI()
         searchViewModel.loadData(searchText)
     }
 
-    private fun showLoadingUI() {
+    private fun showLoadingUi() {
         shimmerLayout?.visibility = View.VISIBLE
         shimmerLayout?.startShimmer()
     }
 
-    private fun stopLoadingUI() {
+    private fun stopLoadingUi() {
         shimmerLayout?.stopShimmer()
         shimmerLayout?.visibility = View.GONE
     }
@@ -400,16 +418,8 @@ class SearchFragment :
     }
 
     override fun onQueryTextChange(newText: String?): Boolean {
-        newText?.takeIf { it.isNotEmpty() }?.let(::doDebouncedSearch)
+        searchViewModel.onQueryChanged(newText.orEmpty())
         return true
-    }
-
-    private fun doDebouncedSearch(text: String) {
-        searchJob?.cancel()
-        searchJob = lifecycleScope.launch(Dispatchers.Main.immediate) {
-            delay(SEARCH_DEBOUNCE_DELAY_MILLIS)
-            searchViewModel.getSearchSuggestions(text)
-        }
     }
 
     override fun onSuggestionSelect(position: Int): Boolean {
@@ -417,7 +427,7 @@ class SearchFragment :
     }
 
     override fun onSuggestionClick(position: Int): Boolean {
-        searchViewModel.searchSuggestions.value?.let {
+        searchViewModel.searchSuggestions.value.let {
             if (it.isNotEmpty()) {
                 searchView?.setQuery(it[position].suggestion, true)
             }
@@ -483,7 +493,6 @@ class SearchFragment :
     }
 
     companion object {
-        private const val SEARCH_DEBOUNCE_DELAY_MILLIS = 500L
         private const val SCROLL_TO_TOP_DELAY_MILLIS = 100L
     }
 }
