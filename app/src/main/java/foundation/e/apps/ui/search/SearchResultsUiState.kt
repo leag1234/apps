@@ -27,6 +27,7 @@ import foundation.e.apps.data.application.data.Application
  * - Error: failure with optional message/throwable
  */
 sealed interface SearchResultsUiState {
+    data object Initial : SearchResultsUiState
     data object Loading : SearchResultsUiState
     data class Success(val apps: List<Application>) : SearchResultsUiState
     data object Empty : SearchResultsUiState
