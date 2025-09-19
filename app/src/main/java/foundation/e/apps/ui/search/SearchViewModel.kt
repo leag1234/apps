@@ -23,6 +23,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import foundation.e.apps.data.ResultSupreme
+import foundation.e.apps.data.StoreRepository
+import foundation.e.apps.data.Stores
 import foundation.e.apps.data.application.ApplicationRepository
 import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.application.search.SearchRepository
@@ -48,7 +50,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -56,7 +57,8 @@ class SearchViewModel @Inject constructor(
     private val applicationRepository: ApplicationRepository,
     private val searchRepository: SearchRepository,
     private val privacyScoreRepository: PrivacyScoreRepository,
-    private val appPrivacyInfoRepository: IAppPrivacyInfoRepository
+    private val appPrivacyInfoRepository: IAppPrivacyInfoRepository,
+    private val stores: Stores,
 ) : ViewModel() {
 
     companion object {
@@ -64,10 +66,13 @@ class SearchViewModel @Inject constructor(
     }
 
     private val _searchUiState: MutableStateFlow<SearchResultsUiState> =
-        MutableStateFlow(SearchResultsUiState.Loading)
+        MutableStateFlow(SearchResultsUiState.Initial)
     val searchUiState: StateFlow<SearchResultsUiState> = _searchUiState.asStateFlow()
 
     private var isLoading: Boolean = false
+    private var isCleanApkDataLoading = false
+
+    private var previousStores = mapOf<Source, StoreRepository>()
 
     @GuardedBy("mutex")
     private val accumulatedList = mutableListOf<Application>()
@@ -76,6 +81,8 @@ class SearchViewModel @Inject constructor(
     private var flagNoTrackers: Boolean = false
     private var flagOpenSource: Boolean = false
     private var flagPWA: Boolean = false
+
+    var searchText = ""
 
     val query = MutableStateFlow("")
 
@@ -107,33 +114,47 @@ class SearchViewModel @Inject constructor(
         }
     }
 
-    fun loadData(query: String) {
-        _searchUiState.value = SearchResultsUiState.Loading
-
+    fun loadData() {
         viewModelScope.launch {
+            _searchUiState.value = SearchResultsUiState.Loading
+
             mutex.withLock {
                 accumulatedList.clear()
             }
 
-            fetchCleanApkData(query)
-            fetchPlayStoreData(query)
+            fetchCleanApkData(searchText)
+            fetchPlayStoreData(searchText)
         }
+    }
+
+    fun haveSourcesChanged(): Boolean {
+        val newStores = stores.getStores()
+        if (newStores == previousStores) {
+            return false
+        }
+
+        previousStores = newStores.toMap()
+        return true
     }
 
     private fun fetchCleanApkData(query: String) {
         viewModelScope.launch(Dispatchers.IO) {
+            isCleanApkDataLoading = true
+
             val searchResults = searchRepository.getOpenSourceSearchResults(query)
+            isCleanApkDataLoading = false
+
             emitFilteredResults(searchResults)
+
         }
     }
 
-    fun loadMore(query: String) {
+    fun loadMore() {
         viewModelScope.launch(Dispatchers.Main) {
             if (isLoading) {
-                Timber.d("Search result is loading....")
                 return@launch
             }
-            fetchPlayStoreData(query)
+            fetchPlayStoreData(searchText)
         }
     }
 
@@ -235,10 +256,10 @@ class SearchViewModel @Inject constructor(
 
         val filteredList = getFilteredList()
 
-        _searchUiState.value = if (filteredList.isEmpty()) {
-            SearchResultsUiState.Empty
-        } else {
-            SearchResultsUiState.Success(filteredList.toList())
+        _searchUiState.value = when {
+            isCleanApkDataLoading -> SearchResultsUiState.Loading
+            filteredList.isEmpty() -> SearchResultsUiState.Empty
+            else -> SearchResultsUiState.Success(filteredList.toList())
         }
     }
 }

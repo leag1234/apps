@@ -66,7 +66,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 import javax.inject.Inject
 
-@Suppress("TooManyFunctions") // TODO: Remove after refactoring is complete
+@Suppress("TooManyFunctions", "MaxLineLength") // TODO: Remove after refactoring is complete
 @AndroidEntryPoint
 class SearchFragment :
     Fragment(R.layout.fragment_search),
@@ -98,12 +98,6 @@ class SearchFragment :
     lateinit var filterChipOpenSource: Chip
     lateinit var filterChipPWA: Chip
 
-    /*
-     * Store the string from onQueryTextSubmit() and access it from loadData()
-     * Issue: https://gitlab.e.foundation/e/backlog/-/issues/5413
-     */
-    private var searchText = ""
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentSearchBinding.bind(view)
@@ -134,7 +128,7 @@ class SearchFragment :
                     if (!requireContext().isNetworkAvailable()) {
                         return
                     }
-                    searchViewModel.loadMore(searchText)
+                    searchViewModel.loadMore()
                 }
             }
         })
@@ -145,26 +139,42 @@ class SearchFragment :
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 searchViewModel.searchUiState.collectLatest { state ->
                     when (state) {
+                        is SearchResultsUiState.Initial -> {
+                            searchHintLayout?.visibility = View.VISIBLE
+                            noAppsFoundLayout?.visibility = View.GONE
+                        }
+
                         is SearchResultsUiState.Loading -> {
                             noAppsFoundLayout?.visibility = View.GONE
+                            searchHintLayout?.visibility = View.GONE
                             showLoadingUi()
                         }
 
                         is SearchResultsUiState.Success -> {
+                            noAppsFoundLayout?.visibility = View.GONE
+                            searchHintLayout?.visibility = View.GONE
+
                             listAdapter?.let { observeDownloadList(it) }
                             updateSearchResult(listAdapter, state.apps)
                             observeScrollOfSearchResult(listAdapter)
                         }
 
                         is SearchResultsUiState.Empty -> {
+                            searchHintLayout?.visibility = View.GONE
+                            noAppsFoundLayout?.visibility = View.GONE
+
                             stopLoadingUi()
+
                             noAppsFoundLayout?.visibility = View.VISIBLE
+
                             listAdapter?.setData(emptyList())
                         }
 
                         is SearchResultsUiState.Error -> {
-                            stopLoadingUi()
+                            searchHintLayout?.visibility = View.GONE
                             noAppsFoundLayout?.visibility = View.VISIBLE
+
+                            stopLoadingUi()
                         }
                     }
                 }
@@ -186,9 +196,9 @@ class SearchFragment :
                      * Compare lastSearch with searchText to avoid falsely updating to
                      * current query text even before submitting the new search.
                      */
-                    if (lastSearch != searchText && positionStart == 0) {
+                    if (lastSearch != searchViewModel.searchText && positionStart == 0) {
                         scrollToTop()
-                        lastSearch = searchText
+                        lastSearch = searchViewModel.searchText
                     }
                 }
             }
@@ -331,7 +341,7 @@ class SearchFragment :
     }
 
     private fun initiateSearch() {
-        searchViewModel.loadData(searchText)
+        searchViewModel.loadData()
     }
 
     private fun showLoadingUi() {
@@ -378,9 +388,13 @@ class SearchFragment :
             }
         }
 
-        if (searchText.isEmpty() && (recyclerView?.adapter as ApplicationListRVAdapter).currentList.isEmpty()) {
+        if (searchViewModel.searchText.isEmpty() && (recyclerView?.adapter as ApplicationListRVAdapter).currentList.isEmpty()) {
             searchView?.requestFocus()
             showKeyboard()
+        }
+
+        if (searchViewModel.searchText.isNotBlank() && searchViewModel.haveSourcesChanged()) {
+            initiateSearch()
         }
     }
 
@@ -392,7 +406,7 @@ class SearchFragment :
     }
 
     private fun shouldRefreshData() =
-        searchText.isNotEmpty() && recyclerView?.adapter != null
+        searchViewModel.searchText.isNotEmpty() && recyclerView?.adapter != null
 
     override fun onPause() {
         binding.shimmerLayout.stopShimmer()
@@ -411,7 +425,7 @@ class SearchFragment :
             /*
              * Set the search text and call for network result.
              */
-            searchText = text
+            searchViewModel.searchText = text
             initiateSearch()
         }
         return false
