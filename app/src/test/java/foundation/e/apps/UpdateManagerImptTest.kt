@@ -20,17 +20,17 @@ package foundation.e.apps
 import android.content.Context
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.aurora.gplayapi.data.models.AuthData
+import foundation.e.apps.data.application.ApplicationRepository
+import foundation.e.apps.data.application.data.Application
 import foundation.e.apps.data.blockedApps.BlockedAppRepository
 import foundation.e.apps.data.enums.FilterLevel
 import foundation.e.apps.data.enums.ResultStatus
+import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.faultyApps.FaultyAppRepository
 import foundation.e.apps.data.fdroid.FDroidRepository
-import foundation.e.apps.data.application.ApplicationRepository
-import foundation.e.apps.data.application.search.SearchRepository
-import foundation.e.apps.data.application.data.Application
-import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.gitlab.SystemAppsUpdatesRepository
+import foundation.e.apps.data.preference.AppLoungeDataStore
 import foundation.e.apps.data.updates.UpdatesManagerImpl
 import foundation.e.apps.util.MainCoroutineRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -82,13 +82,16 @@ class UpdateManagerImptTest {
     @Mock
     private lateinit var systemAppsUpdatesRepository: SystemAppsUpdatesRepository
 
+    @Mock
+    private lateinit var appLoungeDataStore: AppLoungeDataStore
+
     val authData = AuthData("e@e.email", "AtadyMsIAtadyM")
 
     @Before
     fun setup() {
         MockitoAnnotations.openMocks(this)
         faultyAppRepository = FaultyAppRepository(FakeFaultyAppDao())
-        preferenceModule = FakeAppLoungePreference(context)
+        preferenceModule = FakeAppLoungePreference(context, appLoungeDataStore)
         pkgManagerModule = FakeAppLoungePackageManager(context, getGplayApps())
         updatesManagerImpl = UpdatesManagerImpl(
             context,

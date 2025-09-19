@@ -19,20 +19,14 @@
 package foundation.e.apps
 
 import android.content.Context
-import foundation.e.apps.data.enums.User
 import foundation.e.apps.data.preference.AppLoungeDataStore
 import foundation.e.apps.data.preference.AppLoungePreference
-import io.mockk.every
-import io.mockk.mockk
 
-class FakeAppLoungePreference(private val context: Context) : AppLoungePreference(context, createMockDataStore()) {
-    companion object {
-        private fun createMockDataStore(): AppLoungeDataStore {
-            val mockDataStore = mockk<AppLoungeDataStore>(relaxed = true)
-            every { mockDataStore.getUserType() } returns User.ANONYMOUS
-            return mockDataStore
-        }
-    }
+class FakeAppLoungePreference(
+    private val context: Context,
+    appLoungeDataStore: AppLoungeDataStore,
+) : AppLoungePreference(context, appLoungeDataStore) {
+
     var isPWASelectedFake = false
     var isOpenSourceelectedFake = false
     var isGplaySelectedFake = false
