@@ -37,6 +37,7 @@ import foundation.e.apps.data.cleanapk.repositories.CleanApkPwaRepository
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.enums.Status
 import foundation.e.apps.data.playstore.PlayStoreRepository
+import foundation.e.apps.data.preference.AppLoungeDataStore
 import foundation.e.apps.install.pkg.AppLoungePackageManager
 import foundation.e.apps.install.pkg.PwaManager
 import foundation.e.apps.util.MainCoroutineRule
@@ -95,6 +96,9 @@ class SearchRepositoryImplTest {
     @Mock
     private lateinit var visibilityFetcher: AppVisibilityResolver
 
+    @Mock
+    private lateinit var appLoungeDataStore: AppLoungeDataStore
+
     private lateinit var appsApi: AppsApi
 
     private lateinit var applicationDataManager: ApplicationDataManager
@@ -107,7 +111,7 @@ class SearchRepositoryImplTest {
     fun setup() {
         MockitoAnnotations.openMocks(this)
         formatterMocked = Mockito.mockStatic(Formatter::class.java)
-        preferenceManagerModule = FakeAppLoungePreference(context)
+        preferenceManagerModule = FakeAppLoungePreference(context, appLoungeDataStore)
         applicationDataManager =
             ApplicationDataManager(appLoungePackageManager, pwaManager, visibilityFetcher)
         val appSourcesContainer =

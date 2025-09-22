@@ -34,6 +34,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import foundation.e.apps.BuildConfig
+import foundation.e.apps.utils.ProtobufExclusionStrategy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -105,6 +106,7 @@ object CommonUtilsModule {
     fun provideGsonInstance(): Gson {
         return GsonBuilder()
             .excludeFieldsWithModifiers(Modifier.TRANSIENT, Modifier.STATIC)
+            .addDeserializationExclusionStrategy(ProtobufExclusionStrategy)
             .create()
     }
 

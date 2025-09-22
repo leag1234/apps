@@ -38,7 +38,7 @@ fun App.toApplication(context: Context): Application {
         latest_version_code = this.versionCode,
         latest_version_number = this.versionName,
         name = this.displayName,
-        other_images_path = this.screenshots.toList(),
+        other_images_path = this.screenshots.toList().map { it.url },
         package_name = this.packageName,
         ratings = Ratings(
             usageQualityScore =

@@ -196,45 +196,47 @@ class GPlayHttpClient @Inject constructor(
     }
 
     private fun buildPlayResponse(response: Response): PlayResponse {
-        return PlayResponse().apply {
-            isSuccessful = response.isSuccessful
-            code = response.code
-            val url = response.request.url
+        val url = response.request.url
+        val code = response.code
+        val isSuccessful = response.isSuccessful
+        val errorMessage = if (!isSuccessful) response.message else null
+        val responseBytes = response.body?.bytes() ?: byteArrayOf()
 
-            when (code) {
-                STATUS_CODE_UNAUTHORIZED -> MainScope().launch {
-                    EventBus.invokeEvent(
-                        AppEvent.InvalidAuthEvent(AuthObject.GPlayAuth::class.java.simpleName)
-                    )
-                }
-
-                STATUS_CODE_TOO_MANY_REQUESTS -> MainScope().launch {
-                    if (url.toString().contains(SEARCH_SUGGEST)) {
-                        return@launch
-                    }
-
-                    EventBus.invokeEvent(
-                        AppEvent.TooManyRequests()
-                    )
-                }
-            }
-
-            if (!url.toString().contains(URL_SUBSTRING_PURCHASE) && code !in listOf(
-                    STATUS_CODE_OK,
-                    STATUS_CODE_UNAUTHORIZED
+        when (code) {
+            STATUS_CODE_UNAUTHORIZED -> MainScope().launch {
+                EventBus.invokeEvent(
+                    AppEvent.InvalidAuthEvent(AuthObject.GPlayAuth::class.java.simpleName)
                 )
-            ) {
-                throw GplayHttpRequestException(code, response.message)
             }
 
-            if (response.body != null) {
-                responseBytes = response.body!!.bytes()
-            }
+            STATUS_CODE_TOO_MANY_REQUESTS -> MainScope().launch {
+                if (url.toString().contains(SEARCH_SUGGEST)) {
+                    return@launch
+                }
 
-            if (!isSuccessful) {
-                errorString = response.message
+                EventBus.invokeEvent(
+                    AppEvent.TooManyRequests()
+                )
             }
+        }
 
+        if (!url.toString().contains(URL_SUBSTRING_PURCHASE) && code !in listOf(
+                STATUS_CODE_OK,
+                STATUS_CODE_UNAUTHORIZED
+            )
+        ) {
+            throw GplayHttpRequestException(code, response.message)
+        }
+
+        fun PlayResponse.withErrorString(error: String?): PlayResponse {
+            return if (error == null) return this else copy(errorString = error)
+        }
+
+        return PlayResponse(
+            isSuccessful = isSuccessful,
+            code = code,
+            responseBytes = responseBytes,
+        ).withErrorString(errorMessage).apply {
             _responseCode.value = response.code
         }
     }

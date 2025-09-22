@@ -32,7 +32,7 @@ class DownloadInfoApiImpl @Inject constructor(
     override suspend fun getOnDemandModule(
         packageName: String,
         moduleName: String,
-        versionCode: Int,
+        versionCode: Long,
         offerType: Int
     ): String? {
         val result = handleNetworkResult {

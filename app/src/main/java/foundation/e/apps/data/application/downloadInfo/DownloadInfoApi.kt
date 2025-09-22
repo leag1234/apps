@@ -28,7 +28,7 @@ interface DownloadInfoApi {
     suspend fun getOnDemandModule(
         packageName: String,
         moduleName: String,
-        versionCode: Int,
+        versionCode: Long,
         offerType: Int
     ): String?
 

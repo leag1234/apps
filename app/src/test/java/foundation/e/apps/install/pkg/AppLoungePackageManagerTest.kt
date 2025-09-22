@@ -105,7 +105,7 @@ class AppLoungePackageManagerTest {
     fun givenPackageInfoIsAbsent_whenCheckIsUpdatable_thenReturnStatusUNAVAILABLE() {
         mockPackageAbsence()
 
-        val newVersionCode = 40903000
+        val newVersionCode = 40903000L
 
         assertEquals(
             Status.UNAVAILABLE, appLoungePackageManager.getPackageStatus(

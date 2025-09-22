@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import com.aurora.gplayapi.data.models.ContentRating
-import com.aurora.gplayapi.data.models.File
+import com.aurora.gplayapi.data.models.PlayFile
 import foundation.e.apps.data.cleanapk.CleanApkRetrofit
 import foundation.e.apps.data.enums.Source
 import foundation.e.apps.data.enums.Status
@@ -22,11 +22,11 @@ data class AppInstall(
     val orgStatus: Status = Status.UNAVAILABLE,
     val type: Type = Type.NATIVE,
     val iconImageUrl: String = String(),
-    val versionCode: Int = 1,
+    val versionCode: Long = 1,
     val offerType: Int = -1,
     val isFree: Boolean = true,
     var appSize: Long = 0,
-    var files: List<File> = mutableListOf(),
+    var files: List<PlayFile> = mutableListOf(),
     var signature: String = String(),
     var contentRating: ContentRating = ContentRating()
 ) {
