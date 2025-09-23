@@ -115,7 +115,7 @@
     <string name="weekly">Viikottain</string>
     <string name="daily">Päivittäin</string>
     <string name="select_one_source_of_applications">Valitse vähintään yksi sovelluslähde.</string>
-    <string name="may_not_work_warning_message">Asennuksen pakottaminen mahdollistaa sen lataamisen ja asentamisen, mutta se ei takaa, että se toimii.<br/><br/>Yritys asentaa tukemattomia sovelluksia voi aiheuttaa kaatumisia tai hidastaa järjestelmän toimintaa.<br/><br/>Pyrimme parantamaan yhteensopivuutta tämän sovelluksen kanssa lähitulevaisuudessa.</string>
+    <string name="may_not_work_warning_message">Asennuksen pakottaminen tuo sovelluksen laitteeseen, muttei takaa sen toimivuutta.<br/><br/>Tukemattomien sovellusten asentelu voi kaadella tai hidastaa järjestelmää.<br/><br/>Aiomme parantaa yhteensopivuutta.</string>
     <string name="this_app_may_not_work_properly">Tämä sovellus ei välttämättä toimi oikein!</string>
     <string name="install_anyway">Asenna silti</string>
     <string name="unsupported_app_unreleased">Sovellusta %s ei ole tueta vielä. Tämä voi johtua siitä, että sovellusta ei ole vielä julkaistu laajalti, tai siinä on jokin muu virhe.</string>
