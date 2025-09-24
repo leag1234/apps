@@ -86,7 +86,7 @@ class SearchViewModel @Inject constructor(
 
     val query = MutableStateFlow("")
 
-    fun onQueryChanged(value: String) {
+    fun onSearchQueryChanged(value: String) {
         query.value = value
     }
 
