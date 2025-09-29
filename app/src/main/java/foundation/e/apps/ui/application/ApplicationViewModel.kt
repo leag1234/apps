@@ -90,7 +90,9 @@ class ApplicationViewModel @Inject constructor(
          * GPlayAuth, it will only have CleanApkAuth.
          */
         if (gPlayObj == null && params.source == Source.PLAY_STORE) {
-            _errorMessageLiveData.postValue(R.string.gplay_data_for_oss)
+            viewModelScope.launch {
+                EventBus.invokeEvent(AppEvent.AutoRedirectHome(R.string.gplay_data_for_oss))
+            }
             return
         }
 
@@ -240,7 +242,7 @@ class ApplicationViewModel @Inject constructor(
     private fun scheduleAutoRedirect() {
         viewModelScope.launch {
             delay(REDIRECT_DELAY_MS)
-            EventBus.invokeEvent(AppEvent.AppNotFoundAutoRedirect())
+            EventBus.invokeEvent(AppEvent.AutoRedirectHome())
         }
     }
 

@@ -260,7 +260,7 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 launch {
-                    observeAppNotFoundAutoRedirect()
+                    observeAutoRedirect()
                 }
             }
         }
@@ -598,11 +598,21 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private suspend fun observeAppNotFoundAutoRedirect() {
-        EventBus.events.filterIsInstance<AppEvent.AppNotFoundAutoRedirect>()
-            .collectLatest {
+    private suspend fun observeAutoRedirect() {
+        EventBus.events.filterIsInstance<AppEvent.AutoRedirectHome>()
+            .collectLatest { event ->
+                event.message?.let { messageResId ->
+                    showSnackbarMessage(getString(messageResId))
+                }
+
                 try {
-                    findNavController(R.id.fragment).navigateUp()
+                    val navController = findNavController(R.id.fragment)
+
+                    if (event.message != null && navController.currentDestination?.id == R.id.applicationFragment) {
+                        navController.navigate(R.id.action_applicationFragment_to_homeFragment)
+                    } else {
+                        navController.navigateUp()
+                    }
                 } catch (e: IllegalArgumentException) {
                     Timber.w(e, "Failed to navigate up from app not found")
 
