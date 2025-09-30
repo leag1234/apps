@@ -41,5 +41,5 @@ sealed class AppEvent(val data: Any) {
         val onClose: CompletableDeferred<Unit>? = null
     ) : AppEvent(type)
     class SuccessfulLogin(user: User): AppEvent(user)
-    class AppNotFoundAutoRedirect : AppEvent(Unit)
+    class AutoRedirectHome(val message: Int? = null) : AppEvent(message ?: Unit)
 }
