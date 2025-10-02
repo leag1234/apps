@@ -84,7 +84,7 @@
     <string name="weekly">毎週</string>
     <string name="monthly">毎月</string>
     <string name="ignore">無視</string>
-    <string name="sign_in_desc" weblate_ctx="welcome">App Lounge専用のGoogleアカウントを作成し、それでサインインすることをおすすめします。これにより、プライバシーと利便性の最適なバランスが得られます。代わりに、匿名モードを使用することも可能です。</string>
+    <string name="sign_in_desc" weblate_ctx="welcome">App Lounge専用のGoogleアカウントを作成し、それでサインインすることをおすすめします。これにより、プライバシーと利便性の最適なバランスが得られます。</string>
     <string name="open">開く</string>
     <string name="dialog_confirm">承諾</string>
     <string name="min_android_version">必要なバージョン：<xliff:g id="version_code">%1$s</xliff:g></string>

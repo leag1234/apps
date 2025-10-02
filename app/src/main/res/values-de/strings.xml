@@ -87,7 +87,7 @@
     <string name="no_internet_message">Keine Verbindung möglich. Bitte überprüfe die Internetverbindung und versuche es erneut</string>
     <string name="menu_home">Start</string>
     <string name="search_hint">App-Suche</string>
-    <string name="sign_in_desc">Wir empfehlen, ein spezielles Google-Konto für die App Lounge zu erstellen und sich anschließend damit anzumelden. Dies bietet die beste Balance zwischen Datenschutz und Komfort. Alternativ kannst du den anonymen Modus verwenden.</string>
+    <string name="sign_in_desc">Wir empfehlen, ein spezielles Google-Konto für die App Lounge zu erstellen und sich anschließend damit anzumelden. Dies bietet die beste Balance zwischen Datenschutz und Komfort.</string>
     <string name="preference_update_interval_title">Überprüfungsintervall für Aktualisierungen</string>
     <string name="preference_update_install_automatically_description">Das Herunterladen und Installieren von App-Aktualisierungen im Hintergrund ausführen</string>
     <string name="privacy_score">Datenschutz-Bewertung</string>

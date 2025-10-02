@@ -101,7 +101,7 @@
     <string name="automatically_install_updates_notification_text">Les mises à jour d\'application seront installées automatiquement</string>
     <string name="updates_notification_unmetered_network_warning">En attente d\'un réseau illimité</string>
     <string name="category_icon">Icône de catégorie</string>
-    <string name="sign_in_desc">Nous vous recommandons de créer un compte Google dédié pour App Lounge, puis de vous connecter avec celui-ci. Cela offre le meilleur équilibre entre confidentialité et praticité. Vous pouvez également utiliser le mode Anonyme.</string>
+    <string name="sign_in_desc">Nous vous recommandons de créer un compte Google dédié pour App Lounge, puis de vous connecter avec celui-ci. Cela offre le meilleur équilibre entre confidentialité et praticité.</string>
     <string name="topgrossing_apps">Apps les mieux classées</string>
     <string name="topgrossing_games">Jeux les mieux classés</string>
     <string name="all_apps_updated">Toutes les applications sont à jour</string>

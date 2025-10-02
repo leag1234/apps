@@ -74,7 +74,7 @@
     <string name="or">tai näytä vain</string>
     <string name="sign_in_anonymous">Pysy anonyyminä</string>
     <string name="sign_in_google">Kirjaudu sisään Google-tilillä</string>
-    <string name="sign_in_desc">Suosittelemme luomaan erillisen Google-tilin App Loungea varten ja kirjautumaan sisään sillä. Tämä tarjoaa parhaan tasapainon yksityisyyden ja käyttömukavuuden välillä. Vaihtoehtoisesti voit käyttää anonyymitilaa.</string>
+    <string name="sign_in_desc">Suosittelemme luomaan erillisen Google-tilin App Loungea varten ja kirjautumaan sisään sillä. Tämä tarjoaa parhaan tasapainon yksityisyyden ja käyttömukavuuden välillä.</string>
     <string name="sign_in_title">Tervetuloa</string>
     <string name="pwa">PWA</string>
     <string name="open_source">Avoin lähdekoodi</string>

@@ -38,7 +38,7 @@
     <string name="pwa" weblate_ctx="categories_applications">PWA</string>
     <!-- SignIn Fragment -->
     <string name="sign_in_title" weblate_ctx="welcome">Welcome</string>
-    <string name="sign_in_desc" weblate_ctx="welcome">We recommend creating and then signing in below with a dedicated Google account for App Lounge. This offers the best balance between privacy and convenience. Alternatively, you can use Anonymous mode.</string>
+    <string name="sign_in_desc" weblate_ctx="welcome">We recommend creating and then signing in below with a dedicated Google account for App Lounge. This offers the best balance between privacy and convenience.</string>
     <string name="sign_in_google" weblate_ctx="welcome">Sign in with Google Account</string>
     <string name="sign_in_anonymous" weblate_ctx="welcome">Stay Anonymous</string>
     <string name="or" weblate_ctx="welcome">Or show only</string>

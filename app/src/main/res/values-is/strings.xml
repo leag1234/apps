@@ -112,7 +112,7 @@
         <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> uppfærsla forrits er tiltæk</item>
         <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> uppfærslur forrita eru tiltækar</item>
     </plurals>
-    <string name="sign_in_desc">Við mælum með að þú búir til sérstakan Google-aðgang fyrir App Lounge og skráir þig síðan inn með honum. Þetta veitir bestu mögulegu blöndu af persónuvernd og þægindum. Að öðrum kosti geturðu notað nafnleysisham.</string>
+    <string name="sign_in_desc">Við mælum með að þú búir til sérstakan Google-aðgang fyrir App Lounge og skráir þig síðan inn með honum. Þetta veitir bestu mögulegu blöndu af persónuvernd og þægindum.</string>
     <string name="pwa_and_open_source_apps">PWA-vefforrit og opinn hugbúnaður</string>
     <string name="rating_description">Stig af 5 mögulegum. Reiknað út frá þeim einkunnum sem notendur hafa gefið forritinu.</string>
     <string name="message_app_available_later">Þetta forrit verður tiltækt síðar!</string>

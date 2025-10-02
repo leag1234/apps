@@ -36,7 +36,7 @@
     <string name="open_source">Open Source</string>
     <string name="pwa">PWA</string>
     <string name="sign_in_title">Benvenuto</string>
-    <string name="sign_in_desc">Ti consigliamo di creare un account Google dedicato per App Lounge e di accedere con quello. Questo offre il miglior equilibrio tra privacy e praticità. In alternativa, puoi utilizzare la Modalità Anonima.</string>
+    <string name="sign_in_desc">Ti consigliamo di creare un account Google dedicato per App Lounge e di accedere con quello. Questo offre il miglior equilibrio tra privacy e praticità.</string>
     <string name="sign_in_google">Accedi con account Google</string>
     <string name="sign_in_anonymous">Rimani anonimo</string>
     <string name="tos_agree">Accetta</string>

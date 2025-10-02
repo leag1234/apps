@@ -1,10 +1,30 @@
+# --- Android/Gradle ---
+.gradle/
+**/build/
+.cxx/
+.externalNativeBuild/
+captures/
+outputs/
+# APKs / bundles / profilers
+*.apk
+*.aab
+*.ap_
+*.hprof
+# Signing / secrets
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+secrets.*.properties
+
+# --- Android Studio / IntelliJ ---
+.idea/
 *.iml
-.gradle
-/local.properties
-/.idea
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
 local.properties
+
+# --- OS cruft ---
+.DS_Store
+Thumbs.db
+
+# keep Gradle wrapper in repo (important)
+!gradle/wrapper/gradle-wrapper.jar

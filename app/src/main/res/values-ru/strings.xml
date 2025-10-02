@@ -47,7 +47,7 @@
     <string name="or">Или только просмотр</string>
     <string name="sign_in_anonymous">Оставайтесь анонимным</string>
     <string name="sign_in_google">Войдите в систему с помощью аккаунта Google</string>
-    <string name="sign_in_desc">Рекомендуем создать отдельную учетную запись Google для App Lounge и затем войти с её помощью. Это обеспечивает наилучший баланс между конфиденциальностью и удобством. В качестве альтернативы вы можете использовать анонимный режим.</string>
+    <string name="sign_in_desc">Рекомендуем создать отдельную учетную запись Google для App Lounge и затем войти с её помощью. Это обеспечивает наилучший баланс между конфиденциальностью и удобством.</string>
     <string name="sign_in_title">Добро пожаловать</string>
     <string name="pwa">PWA</string>
     <string name="category_icon">Значок категории</string>

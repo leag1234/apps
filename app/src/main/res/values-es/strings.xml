@@ -90,7 +90,7 @@
     <string name="updates_notification_unmetered_network_warning">Esperando una red sin contador</string>
     <string name="menu_home">Inicio</string>
     <string name="apps">Aplicaciones</string>
-    <string name="sign_in_desc">Recomendamos crear una cuenta de Google dedicada para App Lounge y luego iniciar sesión con ella. Esto ofrece el mejor equilibrio entre privacidad y comodidad. Alternativamente, puedes usar el modo anónimo.</string>
+    <string name="sign_in_desc">Recomendamos crear una cuenta de Google dedicada para App Lounge y luego iniciar sesión con ella. Esto ofrece el mejor equilibrio entre privacidad y comodidad.</string>
     <string name="preference_update_notify_available_description">Mostrar una notificación cuando hayan actualizaciones disponibles</string>
     <string name="preference_update_wifi_only_description">Actualizar las aplicaciones automáticamente solo en redes sin datos móviles como el WI-FI</string>
     <string name="update">Actualizar</string>

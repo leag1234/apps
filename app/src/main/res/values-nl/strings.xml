@@ -115,7 +115,7 @@
     <string name="or">Of toon alleen</string>
     <string name="sign_in_anonymous">Blijf anoniem</string>
     <string name="sign_in_google">Log in met Google-account</string>
-    <string name="sign_in_desc">We raden aan om een speciaal Google-account aan te maken voor App Lounge en je vervolgens daarmee aan te melden. Dit biedt de beste balans tussen privacy en gebruiksgemak. Als alternatief kun je de Anonieme modus gebruiken.</string>
+    <string name="sign_in_desc">We raden aan om een speciaal Google-account aan te maken voor App Lounge en je vervolgens daarmee aan te melden. Dit biedt de beste balans tussen privacy en gebruiksgemak.</string>
     <string name="sign_in_title">Welkom</string>
     <string name="pwa">PWA</string>
     <string name="open_source">Open source</string>
