@@ -137,7 +137,7 @@ class MainActivityViewModel @Inject constructor(
      */
     fun shouldShowPaidAppsSnackBar(app: Application): Boolean {
         if (!app.isFree && gPlayAuthData.isAnonymous) {
-            _errorMessageStringResource.value = R.string.paid_app_anonymous_message
+            _errorMessageStringResource.value = R.string.paid_app_requires_google_message
             return true
         }
         return false

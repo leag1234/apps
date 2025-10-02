@@ -111,7 +111,7 @@ class SearchRepositoryImplTest {
     fun setup() {
         MockitoAnnotations.openMocks(this)
         formatterMocked = Mockito.mockStatic(Formatter::class.java)
-        preferenceManagerModule = FakeAppLoungePreference(context, appLoungeDataStore)
+        preferenceManagerModule = FakeAppLoungePreference(context)
         applicationDataManager =
             ApplicationDataManager(appLoungePackageManager, pwaManager, visibilityFetcher)
         val appSourcesContainer =

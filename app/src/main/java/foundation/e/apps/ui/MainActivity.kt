@@ -173,7 +173,7 @@ class MainActivity : AppCompatActivity() {
 
         if (!viewModel.gPlayLoginRequested) return
         if (!viewModel.getTocStatus()) return
-        if (viewModel.getUser() !in listOf(User.GOOGLE, User.ANONYMOUS)) {
+        if (viewModel.getUser() != User.GOOGLE) {
             loginViewModel.logout()
         }
     }

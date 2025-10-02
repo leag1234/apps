@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
     <string name="sign_in_title" weblate_ctx="welcome">ようこそ</string>
     <string name="menu_home" weblate_ctx="home">ホーム</string>
     <string name="menu_categories" weblate_ctx="home">カテゴリー</string>
@@ -14,7 +14,6 @@
     <string name="pwa" weblate_ctx="categories_applications">PWA</string>
     <string name="menu_updates" weblate_ctx="home">更新</string>
     <string name="sign_in_google" weblate_ctx="welcome">Googleアカウントでサインイン</string>
-    <string name="sign_in_anonymous" weblate_ctx="welcome">匿名のままでいる</string>
     <string name="tos_agree" weblate_ctx="tos">承諾</string>
     <string name="tos_disagree" weblate_ctx="tos">拒否</string>
     <string name="preference_updates_title" weblate_ctx="settings">更新</string>
@@ -32,7 +31,6 @@
     <string name="copied">コピーしました</string>
     <string name="account" weblate_ctx="settings">アカウント</string>
     <string name="terms_services" weblate_ctx="settings">利用規約</string>
-    <string name="user_anonymous" weblate_ctx="settings">匿名</string>
     <string name="logout" weblate_ctx="settings">ログアウト</string>
     <string name="login">ログイン</string>
     <string name="logged_out">ログアウトしました</string>
@@ -54,10 +52,14 @@
     <string name="permissions">権限</string>
     <string name="trackers_title">追跡機能</string>
     <string name="information">情報</string>
-    <string name="version">バージョン：<xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="updated_on">更新日：<xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="license">ライセンス：<xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="package_name">パッケージの名称：<xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="version">バージョン：<xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="updated_on">更新日：<xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="license">ライセンス：<xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="package_name">パッケージの名称：<xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="unknown_error">不明なエラーです！</string>
     <string name="not_enough_storage">このアプリケーションのダウンロードに十分な空き領域がありません！</string>
     <string name="app_not_found">アプリケーションが見つかりませんでした。</string>
@@ -73,7 +75,9 @@
     <string name="updates">更新</string>
     <string name="topselling_free_apps" weblate_ctx="home">上位の無料アプリ</string>
     <string name="topselling_free_games" weblate_ctx="home">上位の無料ゲーム</string>
-    <string name="more_info"><u>詳細を表示</u></string>
+    <string name="more_info">
+        <u>詳細を表示</u>
+    </string>
     <string name="install_anyway">インストール</string>
     <string name="this_app_may_not_work_properly">このアプリは適切に動作しない可能性があります！</string>
     <string name="purchase_complete">購入しました！</string>
@@ -87,7 +91,8 @@
     <string name="sign_in_desc" weblate_ctx="welcome">App Lounge専用のGoogleアカウントを作成し、それでサインインすることをおすすめします。これにより、プライバシーと利便性の最適なバランスが得られます。</string>
     <string name="open">開く</string>
     <string name="dialog_confirm">承諾</string>
-    <string name="min_android_version">必要なバージョン：<xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="min_android_version">必要なバージョン：<xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="something_went_wrong">問題が発生しました！</string>
     <string name="pwa_and_open_source_apps" weblate_ctx="welcome">PWAとオープンソースのアプリ</string>
     <string name="tos_agree_date">承諾済</string>
@@ -98,12 +103,11 @@
     <string name="show_only_open_source_apps">オープンソースのアプリを表示</string>
     <string name="show_only_pwa_apps">PWA（プログレッシブウェブアプリ）を表示</string>
     <string name="rating_description">5点満点のスコア。アプリのユーザー評価を使用して計算。</string>
-    <string name="install_blocked_anonymous">匿名モードで購入済アプリをインストールすることはできません。インストールするにはGoogleアカウントにログインしてください。</string>
     <string name="refresh_session">セッションを更新</string>
     <string name="data_load_error">アプリを読み込む際にエラーが発生しました。</string>
     <string name="sign_in_failed_title">Googleにサインインできませんでした！</string>
-    <string name="dialog_title_paid_app"><b>%1$s</b>を購入</string>
-    <string name="paid_app_anonymous_message">匿名モードで購入済アプリをインストールすることはできません。インストールするにはGoogleアカウントにログインしてください。</string>
+    <string name="dialog_title_paid_app">
+        <b>%1$s</b>を購入</string>
     <string name="update_error">アップデートの際にエラーが発生しました！</string>
     <string name="open_source_apps">オープンソースのアプリ</string>
     <string name="topgrossing_apps" weblate_ctx="home">売上が上位のアプリ</string>
@@ -117,7 +121,8 @@
     <string name="why_open_source_version">オープンソースのバージョンが表示されている理由</string>
     <string name="duplicate_app_from_sources">プロプライエタリーなアプリの中には、オープンソースのバージョンもある場合があります。その場合、App Loungeは重複を避けるため、オープンソースのバージョンのみを表示します。</string>
     <plurals name="updates_notification_title">
-        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g>個のアプリのアップデートが利用できます</item>
+        <item quantity="other">
+            <xliff:g id="version_code">%1$d</xliff:g>個のアプリのアップデートが利用できます</item>
     </plurals>
     <string name="message_update_failed">一時的な問題のため、一部のアプリをアップデートできません。後ほど再度試してください。</string>
     <string name="additional_file_for">%sの追加のファイル</string>
@@ -129,7 +134,6 @@
     <string name="manually_install_updates_notification_text">アプリのアップデートは自動的にインストールされません</string>
     <string name="timeout_desc_cleanapk">ネットワークの問題のため、全てのアプリケーションを取得できません。</string>
     <string name="too_many_requests_desc">現在使用している匿名のアカウントは利用できません。セッションを更新して新しいセッションを取得してください。</string>
-    <string name="anonymous_login_failed">匿名ログインに失敗しました！</string>
     <string name="proceed_to_google_login">Googleログインに進む</string>
     <string name="free_space_for_update">アップデートを取得するために%1$sの空き領域を設定してください。</string>
     <string name="preference_update_apps_from_other_stores_description">他のアプリストア経由でインストールしたアプリをアップデート。
@@ -140,9 +144,6 @@
     <string name="data_load_error_desc">サーバーが応答していないか、サーバーの他のエラーが原因の可能性があります。
 \n
 \n再度お試しください。</string>
-    <string name="anonymous_login_failed_desc">トークンを生成できなかったか、または検証できなかったことなどが原因の可能性があります。
-\n
-\n「再試行」を押して再度試してください。</string>
     <string name="request_exodus_report">Exodusのレポートを請求</string>
     <string name="request_exodus_report_confirm_dialog">\"<xliff:g id="ok">%1$s</xliff:g>\"を押すと、アプリのパッケージ名が記入されたタブをブラウザーで開きます。&lt;br /&gt;&lt;br /&gt;「Perform analysis」（分析を実行） をクリックすると、Exodusが分析を開始します。&lt;br /&gt;&lt;br /&gt;「See the report」（レポートを閲覧）のボタンが表示されたら（アプリによってはしばらく時間がかかる可能性があります）、タブを閉じて<xliff:g id="app_name">%2$s</xliff:g>のアプリの説明欄に戻ると、プライバシーの点数が表示されているはずです。ただし、Exodusにはアプリを分析できない場合があります。&lt;br /&gt;&lt;br /&gt;注意：アプリの説明欄に点数が表示されるまで、最大で10分掛かる場合があります。</string>
     <string name="notification_content_full_db">App Loungeが適切に機能するよう、電話の空き領域を設定してください。</string>

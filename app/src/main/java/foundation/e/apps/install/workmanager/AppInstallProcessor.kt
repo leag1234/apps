@@ -19,9 +19,12 @@
 package foundation.e.apps.install.workmanager
 
 import android.content.Context
+import android.content.Intent
 import com.aurora.gplayapi.exceptions.InternalException
 import dagger.hilt.android.qualifiers.ApplicationContext
 import foundation.e.apps.R
+import android.provider.Settings
+import android.net.Uri
 import foundation.e.apps.data.ResultSupreme
 import foundation.e.apps.data.enums.ResultStatus
 import foundation.e.apps.data.enums.Status
@@ -124,11 +127,24 @@ class AppInstallProcessor @Inject constructor(
     ) {
         try {
             val user = appLoungeDataStore.getUserType()
-            if (!isSystemApp && (user == User.GOOGLE || user == User.ANONYMOUS)) {
-                val authData = appLoungeDataStore.getAuthData()
-                if (!appInstall.isFree && authData.isAnonymous) {
-                    EventBus.invokeEvent(AppEvent.ErrorMessageEvent(R.string.paid_app_anonymous_message))
+            if (!isSystemApp) {
+                if (user == User.GOOGLE) {
+                    val authData = appLoungeDataStore.getAuthData()
+                    if (!appInstall.isFree && authData.isAnonymous) {
+                        EventBus.invokeEvent(AppEvent.ErrorMessageEvent(R.string.paid_app_requires_google_message))
+                    }
+                } else if (!appInstall.isFree) {
+                    EventBus.invokeEvent(AppEvent.ErrorMessageEvent(R.string.paid_app_requires_google_message))
                 }
+            }
+
+            if (!context.packageManager.canRequestPackageInstalls()) {
+                promptForUnknownSourcesPermission()
+                appInstallComponents.appManagerWrapper.installationIssue(appInstall)
+                EventBus.invokeEvent(
+                    AppEvent.ErrorMessageDialogEvent(R.string.install_unknown_sources_permission_required)
+                )
+                return
             }
 
             if (appInstall.type != Type.PWA && !updateDownloadUrls(appInstall)) return
@@ -188,6 +204,18 @@ class AppInstallProcessor @Inject constructor(
         val deferred = CompletableDeferred<Unit>()
         EventBus.invokeEvent(AppEvent.AgeLimitRestrictionEvent(type, deferred))
         deferred.await() // await closing dialog box
+    }
+
+    private fun promptForUnknownSourcesPermission() {
+        val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
+            data = Uri.parse("package:${context.packageName}")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        try {
+            context.startActivity(intent)
+        } catch (exception: Exception) {
+            Timber.e(exception, "Unable to launch unknown sources settings")
+        }
     }
 
     // returns TRUE if updating urls is successful, otherwise false.

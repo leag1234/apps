@@ -1,36 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2024 MURENA SAS
-  ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  ~
-  --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
     <plurals name="updates_notification_title">
-        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> sovelluspäivitys saatavilla</item>
-        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> sovelluspäivitystä saatavilla</item>
+        <item quantity="one">
+            <xliff:g id="version_code">%1$d</xliff:g> sovelluspäivitys saatavilla</item>
+        <item quantity="other">
+            <xliff:g id="version_code">%1$d</xliff:g> sovelluspäivitystä saatavilla</item>
     </plurals>
     <string name="update_all">Päivitä kaikki</string>
     <string name="not_enough_storage">Tämän sovelluksen lataamiseen ei ole riittävästi tilaa!</string>
     <string name="unknown_error">Tuntematon virhe!</string>
     <string name="message_app_available_later">Tämä sovellus tulee saataville myöhemmin!</string>
     <string name="install_blocked_google">App Lounge ei vielä tue maksullisia sovelluksia. Vielä vähän kärsivällisyyttä, niin pian se on totta.</string>
-    <string name="install_blocked_anonymous">Maksullisia sovelluksia ei voi asentaa anonyymissä tilassa. Kirjaudu Google-tilillesi asentaaksesi maksullisia sovelluksia.</string>
-    <string name="package_name">Paketin nimi: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="license">Lisenssi: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="min_android_version">Vaatii: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="updated_on">Päivitetty: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="version">Versio: <xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="package_name">Paketin nimi: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="license">Lisenssi: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="min_android_version">Vaatii: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="updated_on">Päivitetty: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="version">Versio: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="information">Tiedot</string>
     <string name="trackers_title">Seuraimet</string>
     <string name="permissions">Käyttöoikeudet</string>
@@ -51,7 +41,6 @@
     <string name="ok">OK</string>
     <string name="description">Kuvaus</string>
     <string name="logout">Kirjaudu ulos</string>
-    <string name="user_anonymous">Anonyymi</string>
     <string name="terms_services">Käyttöehdot</string>
     <string name="account">Tili</string>
     <string name="show_only_pwa_apps">Näytä PWAt</string>
@@ -72,7 +61,6 @@
     <string name="tos_disagree">Hylkää</string>
     <string name="tos_agree">Hyväksy</string>
     <string name="or">tai näytä vain</string>
-    <string name="sign_in_anonymous">Pysy anonyyminä</string>
     <string name="sign_in_google">Kirjaudu sisään Google-tilillä</string>
     <string name="sign_in_desc">Suosittelemme luomaan erillisen Google-tilin App Loungea varten ja kirjautumaan sisään sillä. Tämä tarjoaa parhaan tasapainon yksityisyyden ja käyttömukavuuden välillä.</string>
     <string name="sign_in_title">Tervetuloa</string>
@@ -88,10 +76,10 @@
     <string name="menu_updates">Päivitykset</string>
     <string name="menu_search">Hae</string>
     <string name="menu_home">Aloitus</string>
-    <string name="paid_app_anonymous_message">Maksullisia sovelluksia ei voi asentaa anonyymissä tilassa. Kirjaudu Google-tilillesi asentaaksesi maksullisia sovelluksia.</string>
     <string name="dialog_confirm">VAHVISTA</string>
     <string name="dialog_paidapp_message">Kun klikkaat vahvista, pääset sovelluksen Google Play -sivulle ja voit suorittaa oston loppuun selaimellasi. Klikkaa vahvista ostaaksesi %1$s hintaan %2$s.</string>
-    <string name="dialog_title_paid_app">Osta <b>%1$s</b></string>
+    <string name="dialog_title_paid_app">Osta <b>%1$s</b>
+    </string>
     <string name="no_internet_message">Yhteyden muodostaminen ei onnistu! Tarkista internetyhteytesi ja yritä uudelleen</string>
     <string name="updates_notification_unmetered_network_warning">Odotetaan mittaamatonta verkkoa</string>
     <string name="manually_install_updates_notification_text">Sovelluspäivityksiä ei asenneta automaattisesti</string>
@@ -115,7 +103,9 @@
     <string name="weekly">Viikottain</string>
     <string name="daily">Päivittäin</string>
     <string name="select_one_source_of_applications">Valitse vähintään yksi sovelluslähde.</string>
-    <string name="may_not_work_warning_message">Asennuksen pakottaminen tuo sovelluksen laitteeseen, muttei takaa sen toimivuutta.<br/><br/>Tukemattomien sovellusten asentelu voi kaadella tai hidastaa järjestelmää.<br/><br/>Aiomme parantaa yhteensopivuutta.</string>
+    <string name="may_not_work_warning_message">Asennuksen pakottaminen tuo sovelluksen laitteeseen, muttei takaa sen toimivuutta.<br />
+        <br />Tukemattomien sovellusten asentelu voi kaadella tai hidastaa järjestelmää.<br />
+        <br />Aiomme parantaa yhteensopivuutta.</string>
     <string name="this_app_may_not_work_properly">Tämä sovellus ei välttämättä toimi oikein!</string>
     <string name="install_anyway">Asenna silti</string>
     <string name="unsupported_app_unreleased">Sovellusta %s ei ole tueta vielä. Tämä voi johtua siitä, että sovellusta ei ole vielä julkaistu laajalti, tai siinä on jokin muu virhe.</string>
@@ -123,17 +113,15 @@
     <string name="purchase_error">Ostovirhe!</string>
     <string name="download_automatically_message">Sovelluksesi ladataan automaattisesti tähän laitteeseen</string>
     <string name="purchase_complete">Osto suoritettu!</string>
-    <string name="anonymous_login_failed_desc">Tämä voi johtua siitä, että tunnusta ei ole voitu luoda/varmentaa, tai muista syistä.
-\n
-\nYritä uudelleen painamalla Yritä uudelleen.</string>
-    <string name="anonymous_login_failed">Anonyymi kirjautuminen epäonnistui!</string>
     <string name="sign_in_failed_desc">Verkkovirheen vuoksi App Lounge ei saanut Google-kirjautumistietoja.</string>
     <string name="sign_in_failed_title">Google kirjautuminen epäonnistui!</string>
     <string name="data_load_error_desc">Tämä voi johtua siitä, että palvelin ei vastaa, tai muusta palvelinvirheestä.
 \n
 \nYritä uudelleen tai kokeile myöhemmin.</string>
     <string name="data_load_error">Sovellusten lataamisessa tapahtui virhe.</string>
-    <string name="more_info"><u>Lisätietoja</u></string>
+    <string name="more_info">
+        <u>Lisätietoja</u>
+    </string>
     <string name="open_settings">Avaa asetukset</string>
     <string name="timeout_desc_cleanapk">Jokin verkko-ongelma estää kaikkien sovellusten hakemisen.</string>
     <string name="timeout_desc_gplay">Jokin verkko-ongelma estää kaikkien sovellusten hakemisen.
@@ -141,7 +129,8 @@
 \nAvaa asetukset ja etsi vain avoimen lähdekoodin sovelluksia tai PWA:ita.</string>
     <string name="timeout_title">Aikakatkaisu sovellusten hakemisessa!</string>
     <string name="update_error">Päivitysvirhe!</string>
-    <string name="error_signature_mismatch">Päivitystä ei voida asentaa, koska allekirjoitus on ristiriidassa %1$s ja puhelimeesi asennetun version välillä. Voit korjata tämän poistamalla %1$s ja asentamalla sen uudestaan App Loungesta. <br/><br/> Huomautus: Tätä viestiä ei näytetä uudelleen.</string>
+    <string name="error_signature_mismatch">Päivitystä ei voida asentaa, koska allekirjoitus on ristiriidassa %1$s ja puhelimeesi asennetun version välillä. Voit korjata tämän poistamalla %1$s ja asentamalla sen uudestaan App Loungesta. <br />
+        <br /> Huomautus: Tätä viestiä ei näytetä uudelleen.</string>
     <string name="gplay_data_for_oss">Google Play -sovelluksia ei voida näyttää, kun vain avoimen lähdekoodin sovellukset ovat sallittuna.</string>
     <string name="show_more">Näytä lisää</string>
     <string name="something_went_wrong">Tapahtui virhe!</string>

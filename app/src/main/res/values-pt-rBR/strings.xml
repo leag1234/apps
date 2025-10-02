@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
     <string name="about">Sobre</string>
     <string name="menu_home" weblate_ctx="home">Início</string>
     <string name="menu_categories" weblate_ctx="home">Categorias</string>
@@ -15,7 +15,6 @@
     <string name="pwa" weblate_ctx="categories_applications">PWA</string>
     <string name="sign_in_title" weblate_ctx="welcome">Bem-vindo</string>
     <string name="sign_in_google" weblate_ctx="welcome">Entrar com a conta do Google</string>
-    <string name="sign_in_anonymous" weblate_ctx="welcome">Permanecer anônimo</string>
     <string name="pwa_and_open_source_apps" weblate_ctx="welcome">Aplicativos PWA e de Código Aberto</string>
     <string name="tos_agree" weblate_ctx="tos">Aceitar</string>
     <string name="tos_disagree" weblate_ctx="tos">Recusar</string>
@@ -39,7 +38,6 @@
     <string name="os_version">Versão do /e/ OS</string>
     <string name="account" weblate_ctx="settings">Conta</string>
     <string name="terms_services" weblate_ctx="settings">Termos de Serviços</string>
-    <string name="user_anonymous" weblate_ctx="settings">Anônimo</string>
     <string name="logout" weblate_ctx="settings">Sair</string>
     <string name="login_to_see_gplay_apps">Você precisa fazer login para ver os aplicativos comuns.</string>
     <string name="login">Login</string>
@@ -85,9 +83,10 @@
     <string name="automatically_install_updates_notification_text">As atualizações de aplicativos serão instaladas automaticamente</string>
     <string name="manually_install_updates_notification_text">As atualizações de aplicativos não serão instaladas automaticamente</string>
     <string name="updates_notification_unmetered_network_warning">Aguardando a rede sem medição</string>
-    <string name="more_info"><u>Mais informações</u></string>
+    <string name="more_info">
+        <u>Mais informações</u>
+    </string>
     <string name="account_unavailable">Conta indisponível</string>
-    <string name="anonymous_login_failed">Falha no login anônimo!</string>
     <string name="purchase_complete">Compra concluída!</string>
     <string name="purchase_error">Erro de compra!</string>
     <string name="unsupported_app_title">Aplicativo não suportado!</string>
@@ -105,15 +104,17 @@
     <string name="common_apps_data_load_error_description">Ocorreu um erro ao carregar aplicativos Comuns. Somente aplicativos de Código Aberto e PWA estão disponíveis no momento.</string>
     <string name="open_source_apps_data_load_error_description">Ocorreu um erro ao carregar aplicativos PWA e de Código Aberto. Por enquanto, somente os aplicativos Comuns estão disponíveis.</string>
     <string name="sign_in_desc" weblate_ctx="welcome">Recomendamos criar uma conta do Google dedicada para o App Lounge e, em seguida, fazer login com ela. Isso oferece o melhor equilíbrio entre privacidade e conveniência.</string>
-    <string name="install_blocked_anonymous">Os aplicativos pagos não podem ser instalados no modo anônimo. Faça login na sua conta do Google para instalar aplicativos pagos.</string>
     <string name="something_went_wrong">Algo deu errado!</string>
     <string name="unsupported_app_unreleased">O aplicativo %s não tem suporte no momento. Isso pode ocorrer porque o aplicativo ainda não foi amplamente lançado ou porque há algum outro erro.</string>
     <string name="app_version_label">Versão do App Lounge</string>
     <string name="gplay_data_for_oss">Não é possível mostrar o aplicativo Google Play quando somente aplicativos de código aberto são permitidos.</string>
     <plurals name="updates_notification_title">
-        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> atualização de aplicativo está disponível</item>
-        <item quantity="many"><xliff:g id="version_code">%1$d</xliff:g> atualizações de aplicativos estão disponíveis</item>
-        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> atualizações de aplicativos estão disponíveis</item>
+        <item quantity="one">
+            <xliff:g id="version_code">%1$d</xliff:g> atualização de aplicativo está disponível</item>
+        <item quantity="many">
+            <xliff:g id="version_code">%1$d</xliff:g> atualizações de aplicativos estão disponíveis</item>
+        <item quantity="other">
+            <xliff:g id="version_code">%1$d</xliff:g> atualizações de aplicativos estão disponíveis</item>
     </plurals>
     <string name="download_automatically_message">Seu aplicativo será baixado automaticamente nesse dispositivo</string>
     <string name="age_rate_limit_message">Você é muito jovem para poder instalar %1$s. Por favor, verifique com seus pais se sua faixa etária está correta ou desative o controle dos pais para poder instalá-lo.</string>
@@ -126,11 +127,16 @@
     <string name="open">Abrir</string>
     <string name="retry">Repetir</string>
     <string name="trackers_title">Rastreadores</string>
-    <string name="version">Versão: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="updated_on">Atualizado em: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="min_android_version">Requer: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="license">Licença: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="package_name">Nome do pacote: <xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="version">Versão: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="updated_on">Atualizado em: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="min_android_version">Requer: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="license">Licença: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="package_name">Nome do pacote: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="duplicate_app_from_sources">Alguns aplicativos proprietários também podem ter uma versão de código aberto. Sempre que isso acontece, o App Lounge mostra apenas a versão de código aberto, para evitar duplicatas.</string>
     <string name="share">Compartilhar</string>
     <string name="message_update_failed">Devido a uma falha temporária, não foi possível atualizar todos os seus aplicativos. Tente novamente mais tarde.</string>
@@ -140,12 +146,13 @@
     <string name="timeout_desc_cleanapk">Algum problema de rede está impedindo a obtenção de todos os aplicativos.</string>
     <string name="data_load_error">Ocorreu um erro ao carregar aplicativos.</string>
     <string name="sign_in_failed_title">Falha no login do Google!</string>
-    <string name="dialog_title_paid_app">Comprar <b>%1$s</b></string>
+    <string name="dialog_title_paid_app">Comprar <b>%1$s</b>
+    </string>
     <string name="daily">Diariamente</string>
     <string name="proceed_to_google_login">Prosseguir para o login do Google</string>
     <string name="nsfw_dialog_message">O aplicativo pode conter nudez, profanação, insultos, violência, sexualidade intensa, incorreção política ou outros assuntos potencialmente perturbadores. Isso é especialmente relevante em ambientes como locais de trabalho, escolas, ambientes religiosos e familiares.</string>
-    <string name="paid_app_anonymous_message">Os aplicativos pagos não podem ser instalados no modo anônimo. Faça login na sua conta do Google para instalar aplicativos pagos.</string>
-    <string name="error_signature_mismatch">A atualização não pode ser aplicada porque há uma incompatibilidade de assinatura entre a atualização de %1$s e a versão que você instalou no telefone. Para remediar isso, você pode desinstalar o %1$s e instalá-lo novamente no App Lounge.<br/><br/> Observação: Esta mensagem não será exibida novamente.</string>
+    <string name="error_signature_mismatch">A atualização não pode ser aplicada porque há uma incompatibilidade de assinatura entre a atualização de %1$s e a versão que você instalou no telefone. Para remediar isso, você pode desinstalar o %1$s e instalá-lo novamente no App Lounge.<br />
+        <br /> Observação: Esta mensagem não será exibida novamente.</string>
     <string name="top_updated_apps">Principais Aplicativos de Código Aberto Recém-Atualizados</string>
     <string name="top_updated_games">Principais Jogos de Código Aberto Recém-Atualizados</string>
     <string name="topselling_free_apps" weblate_ctx="home">Principais Aplicativos Gratuitos</string>
@@ -164,9 +171,6 @@
 \n
 \nTente novamente ou tente mais tarde.</string>
     <string name="sign_in_failed_desc">Devido a um erro de rede, o App Lounge não conseguiu obter os dados de login do Google.</string>
-    <string name="anonymous_login_failed_desc">Isso pode ocorrer porque o token não pôde ser gerado / verificado ou por outros motivos.
-\n
-\nPressione Repetir para tentar novamente.</string>
     <string name="request_exodus_report">Solicitar relatório do Exodus</string>
     <string name="privacy_description">A Pontuação de Privacidade é calculada automaticamente a partir de permissões e rastreadores detectados nos aplicativos. Ela dá uma ideia do quanto um aplicativo pode estar usar microtargeting para seus usuários.&lt;br /&gt;&lt;br /&gt;O código-fonte de seu algoritmo de computação pode ser &lt;a href=<xliff:g id="source_code">%1$s</xliff:g>&gt;encontrado aqui&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;A detecção de rastreadores é realizada usando as &lt;a href=<xliff:g id="exodus">%2$s</xliff:g>&gt;ferramentas do Exodus Privacy&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;Pontuação de 10.&lt;br /&gt;&lt;br /&gt;Saiba mais sobre como a Pontuação de Privacidade é calculada, suas limitações e como você pode se proteger do microtargeting &lt;a href=<xliff:g id="e_doc">%3$s</xliff:g>&gt;nesta página&lt;/a&gt;.</string>
     <string name="update">Atualização</string>
@@ -178,7 +182,8 @@
 \n\t• limitar o impacto caso esta conta seja restrita pela Google</string>
     <string name="message_fetching_content_rating">Buscando a classificação de conteúdo de todos os aplicativos que você instalou.</string>
     <string name="or" weblate_ctx="welcome">Ou mostrar apenas</string>
-    <string name="may_not_work_warning_message">Forçar a instalação permitirá que você faça o download e instale-o, mas não garantirá que ele funcionará.<br/><br/>A tentativa de instalar aplicativos não compatíveis pode causar falhas ou tornar o sistema mais lento.<br/><br/>Estamos trabalhando para melhorar a compatibilidade com este aplicativo em um futuro próximo.</string>
+    <string name="may_not_work_warning_message">Forçar a instalação permitirá que você faça o download e instale-o, mas não garantirá que ele funcionará.<br />
+        <br />A tentativa de instalar aplicativos não compatíveis pode causar falhas ou tornar o sistema mais lento.<br />
+        <br />Estamos trabalhando para melhorar a compatibilidade com este aplicativo em um futuro próximo.</string>
     <string name="request_exodus_report_confirm_dialog">Clicar em \"%1$s\" abrirá uma aba em seu navegador com o nome do pacote do aplicativo preenchido previamente.&lt;br /&gt;&lt;br /&gt;Clique em \"Executar análise\" para iniciar a análise pelo Exodus.&lt;br /&gt;&lt;br /&gt;Quando o botão \"Ver o relatório\" for exibido (pode demorar um pouco, dependendo do aplicativo), você poderá fechar a aba e voltar à descrição do aplicativo em %2$s, onde deverá ver a Pontuação de Privacidade. Às vezes, o Exodus pode não conseguir analisar o aplicativo.&lt;br /&gt;&lt;br /&gt;N.B.: pode levar até 10 minutos para que a pontuação seja exibida na descrição do aplicativo.</string>
-    <string name="preference_update_interval_default_anonymous">168</string>
 </resources>

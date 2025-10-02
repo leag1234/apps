@@ -137,10 +137,9 @@ class PlayStoreAuthenticator @Inject constructor(
      * Generate new AuthData based on the user type.
      */
     private suspend fun generateAuthData(): ResultSupreme<AuthData?> {
-        return when (appLoungeDataStore.getUserType()) {
-            User.ANONYMOUS -> getAuthDataAnonymously()
+        return when (user) {
             User.GOOGLE -> getAuthDataWithGoogleAccount()
-            else -> ResultSupreme.Error("User type not ANONYMOUS or GOOGLE")
+            else -> ResultSupreme.Error("Play Store login requires a Google account")
         }
     }
 
@@ -151,13 +150,6 @@ class PlayStoreAuthenticator @Inject constructor(
     private fun formatAuthData(authData: AuthData): AuthData {
         val localAuthDataJson = gson.toJson(authData)
         return gson.fromJson(localAuthDataJson, AuthData::class.java)
-    }
-
-    private suspend fun getAuthDataAnonymously(): ResultSupreme<AuthData?> {
-        return loginWrapper.login(locale).run {
-            if (isSuccess()) ResultSupreme.Success(formatAuthData(this.data!!))
-            else this
-        }
     }
 
     private suspend fun getAuthDataWithGoogleAccount(): ResultSupreme<AuthData?> {

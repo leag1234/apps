@@ -30,14 +30,4 @@
         <item>720</item>
     </string-array>
 
-    <string-array name="update_interval_names_anonymous">
-        <item>@string/weekly</item>
-        <item>@string/monthly</item>
-    </string-array>
-
-    <string-array name="update_interval_values_anonymous">
-        <item>168</item>
-        <item>720</item>
-    </string-array>
-
 </resources>

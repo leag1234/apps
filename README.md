@@ -78,6 +78,10 @@ App Lounge use the following APIs to offer applications:
 - [CleanAPK API](https://info.cleanapk.org/) from CleanAPK
 - [Exodus API](https://github.com/Exodus-Privacy/exodus/blob/v1/doc/api.md) from Exodus-Privacy
 
+## Login modes
+
+App Lounge requires either a Google account sign-in to access Google Play content or a "PWA and Open Source" mode that stays completely Google-free. The legacy anonymous token workflow has been removed.
+
 ## Development
 
 - Documentation regarding development can be found on this repository's [wiki](https://gitlab.e.foundation/e/apps/apps/-/wikis/home)

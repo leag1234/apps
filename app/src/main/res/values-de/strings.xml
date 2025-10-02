@@ -1,21 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2024 MURENA SAS
-  ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  ~
-  --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
     <string name="menu_categories">Kategorien</string>
     <string name="menu_search">Suche</string>
     <string name="menu_updates">Aktualisierungen</string>
@@ -28,7 +12,6 @@
     <string name="pwa">PWA</string>
     <string name="sign_in_title">Willkommen</string>
     <string name="sign_in_google">Mit Google-Konto anmelden</string>
-    <string name="sign_in_anonymous">Anonym bleiben</string>
     <string name="tos_agree">Annehmen</string>
     <string name="tos_disagree">Verwerfen</string>
     <string name="tos_agree_date">Angenommen</string>
@@ -44,7 +27,6 @@
     <string name="show_only_pwa_apps">Zeige PWAs an</string>
     <string name="account">Konto</string>
     <string name="terms_services">Nutzungsbedingungen</string>
-    <string name="user_anonymous">Anonym</string>
     <string name="logout">Abmelden</string>
     <string name="description">Beschreibung</string>
     <string name="ok">OK</string>
@@ -62,9 +44,12 @@
     <string name="preference_update_wifi_only_title">Nur in unlimitierten Netzwerken</string>
     <string name="permissions">Berechtigungen</string>
     <string name="information">Information</string>
-    <string name="updated_on">Aktualisiert auf: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="min_android_version">Erfordert: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="package_name">Paketname: <xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="updated_on">Aktualisiert auf: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="min_android_version">Erfordert: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="package_name">Paketname: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="install_blocked_google">Kostenpflichtige Apps werden derzeit noch nicht in der App Lounge unterstützt. Bitte habe etwas Geduld, dies wird bald möglich sein.</string>
     <string name="message_app_available_later">Diese App wird bald verfügbar sein!</string>
     <string name="unknown_error">Unbekannter Fehler!</string>
@@ -93,23 +78,26 @@
     <string name="privacy_score">Datenschutz-Bewertung</string>
     <string name="privacy_analyses">Datenschutz-Analysen</string>
     <string name="trackers_title">Tracker (Verfolger)</string>
-    <string name="version">Version: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="license">Lizenz: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="install_blocked_anonymous">Kostenpflichtige Apps können nicht im anonymen Modus installiert werden. Bitte melde dich mit deinem Google-Konto an, um kostenpflichtige Apps zu installieren.</string>
+    <string name="version">Version: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="license">Lizenz: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <plurals name="updates_notification_title">
-        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> App-Aktualisierung ist verfügbar</item>
-        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> App-Aktualisierungen sind verfügbar</item>
+        <item quantity="one">
+            <xliff:g id="version_code">%1$d</xliff:g> App-Aktualisierung ist verfügbar</item>
+        <item quantity="other">
+            <xliff:g id="version_code">%1$d</xliff:g> App-Aktualisierungen sind verfügbar</item>
     </plurals>
     <string name="automatically_install_updates_notification_text">App-Aktualisierungen werden automatisch installiert</string>
     <string name="preference_update_wifi_only_description">Aktualisierungen von Apps nur in unlimitierten Netzwerken wie WLAN</string>
     <string name="all_apps_updated">Alle Apps sind aktuell</string>
     <string name="or">Oder nur anzeigen</string>
-    <string name="dialog_title_paid_app"><b>%1$s</b> kaufen</string>
+    <string name="dialog_title_paid_app">
+        <b>%1$s</b> kaufen</string>
     <string name="dialog_paidapp_message">Wenn du auf die Bestätigung tippst, wirst du zur Google Play Seite weitergeleitet, um den Bezahlvorgang für die App im Browser abzuschließen. Tippe zur Bestätigung des Kaufes von %1$s für %2$s.</string>
     <string name="dialog_confirm">BESTÄTIGUNG</string>
     <string name="privacy_description">Die Datenschutz-Bewertung wird automatisch berechnet aus den Berechtigungen und den Trackern, die in den Anwendungen aufgespürt werden. Es gibt einen Überblick darüber, wie sehr die App Benutzer ausspioniert. &lt;br /&gt;&lt;br /&gt;Die Quelle für den Berechnungsalgorithmus kann &lt;a href=<xliff:g id="source_code">%1$s</xliff:g>&gt;hier gefunden werden&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;Die Tracker-Aufspürung wird durchgeführt mit &lt;a href=<xliff:g id="exodus">%2$s</xliff:g>&gt;Exodus Privacy Werkzeuge&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;Bewertung von 1-10.&lt;br /&gt;&lt;br /&gt;Wenn du mehr erfahren willst, wie die Datenschutzbewertung berechnet wird, und wie du dich vor dem Ausspionieren schützen kannst, &lt;a href=<xliff:g id="e_doc">%3$s</xliff:g>&gt;besuche dieses Seite&lt;/a&gt;.</string>
     <string name="not_enough_storage">Es ist nicht genügend Speicher vorhanden, um diese App herunterzuladen!</string>
-    <string name="paid_app_anonymous_message">Bezahl-Apps können nicht im anonymen Modus installiert werden. Bitte melde dich mit deinem Google-Konto an.</string>
     <string name="unsupported_app_unreleased">Die %s App wird zurzeit nicht unterstützt. Ein Grund könnte sein, dass die App noch nicht sehr verbreitet, oder ein anderer Fehler aufgetreten ist.</string>
     <string name="unsupported_app_title">Diese App wird nicht unterstützt!</string>
     <string name="open_settings">Einstellungen öffnen</string>
@@ -120,7 +108,9 @@
     <string name="timeout_title">Zeit abgelaufen beim Holen von Apps!</string>
     <string name="app_not_found">Deine App wurde nicht gefunden.</string>
     <string name="installing">Wird installiert</string>
-    <string name="may_not_work_warning_message">Die Installation zu erzwingen, erlaubt es dir, die App herunterzuladen und zu installieren, garantiert aber nicht, dass sie funktioniert.<br/><br/> Zu versuchen, nicht unterstützte Apps zu installieren, kann Abstürze verursachen oder das System verlangsamen.<br/><br/>Wir arbeiten daran, die Kompatibilität mit dieser Anwendung in naher Zukunft zu verbessern.</string>
+    <string name="may_not_work_warning_message">Die Installation zu erzwingen, erlaubt es dir, die App herunterzuladen und zu installieren, garantiert aber nicht, dass sie funktioniert.<br />
+        <br /> Zu versuchen, nicht unterstützte Apps zu installieren, kann Abstürze verursachen oder das System verlangsamen.<br />
+        <br />Wir arbeiten daran, die Kompatibilität mit dieser Anwendung in naher Zukunft zu verbessern.</string>
     <string name="this_app_may_not_work_properly">Diese App könnte nicht korrekt funktionieren!</string>
     <string name="install_anyway">Trotzdem installieren</string>
     <string name="purchase_error">Fehler beim Kauf!</string>
@@ -130,24 +120,23 @@
     <string name="something_went_wrong">Etwas ist schiefgegangen!</string>
     <string name="sign_in_failed_title">Google Anmeldung fehlgeschlagen!</string>
     <string name="update_error">Aktualisierungsfehler!</string>
-    <string name="error_signature_mismatch">Die Aktualisierung kann nicht installiert werden, da die Signatur der Aktualisierung von %1$s nicht mit der Signatur der auf Ihrem Telefon installierten Version übereinstimmt. Um das Problem zu beheben, können Sie %1$s deinstallieren und es danach von der App Lounge erneut installieren. <br/><br/> Bemerkung: Diese Nachricht wird nicht wieder erscheinen.</string>
+    <string name="error_signature_mismatch">Die Aktualisierung kann nicht installiert werden, da die Signatur der Aktualisierung von %1$s nicht mit der Signatur der auf Ihrem Telefon installierten Version übereinstimmt. Um das Problem zu beheben, können Sie %1$s deinstallieren und es danach von der App Lounge erneut installieren. <br />
+        <br /> Bemerkung: Diese Nachricht wird nicht wieder erscheinen.</string>
     <string name="sign_in_failed_desc">Aufgrund eines Netzwerkfehlers konnte App Lounge die Google Anmeldedaten nicht erhalten.</string>
     <string name="copied">Kopiert</string>
     <string name="os_version">/e/ OS-Version</string>
     <string name="app_version_label">App Lounge-Version</string>
     <string name="about">Über</string>
     <string name="select_one_source_of_applications">Bitte wähle mindestens eine Quelle von Apps aus.</string>
-    <string name="anonymous_login_failed">Anonymer Login ist fehlgeschlagen!</string>
     <string name="data_load_error_desc">Das kann verursacht sein, weil ein Server nicht funktioniert.
 \n
 \nBitte versuche es später noch einmal.</string>
     <string name="data_load_error">Fehler beim Laden der Apps.</string>
-    <string name="more_info"><u>Mehr Info</u></string>
+    <string name="more_info">
+        <u>Mehr Info</u>
+    </string>
     <string name="gplay_data_for_oss">Google Play Apps können nicht angezeigt werden, wenn nur Open Source Apps anzeigen erlaubt sind.</string>
     <string name="close">Schließen</string>
-    <string name="anonymous_login_failed_desc">Dies kann verursacht sein durch einen Fehler bei der Generierung oder Verifizierung des Tokens.
-\n
-\nTippe auf „Nochmals versuchen“.</string>
     <string name="monthly">Monatlich</string>
     <string name="weekly">Wöchentlich</string>
     <string name="daily">Täglich</string>
@@ -191,7 +180,6 @@
     <string name="nsfw_dialog_message">Diese App kann Nacktheit, obszöne Ausdrücke, Verleumdungen, Sexualität, politische Inkorrektheit oder andere möglicherweise verstörende Inhalte anzeigen. Das kann fraglich sein für bestimmte Umgebungen wie Arbeitsplätze, Schulen, religiöse oder familiäre Situationen.</string>
     <string name="own_update_warning_title">Achtung – Aktualisierung!</string>
     <string name="own_update_warning_description">Die App Lounge wird während der Aktualisierung geschlossen. Bitte unternehmen Sie nichts, bis das Update (Download + Installation) abgeschlossen ist. Sie können in ein paar Minuten wieder darauf zugreifen.</string>
-    <!-- CleanAPK and GPlay data loading error -->
     <string name="common_apps_unavailable">Allgemeine Apps nicht verfügbar</string>
     <string name="open_source_apps_unavailable">Quelloffene Apps und PWA nicht verfügbar</string>
     <string name="common_apps_data_load_error_description">Beim Laden der allgemeinen Apps ist ein Fehler aufgetreten. Nur quelloffene Apps und PWA sind momentan verfügbar.</string>

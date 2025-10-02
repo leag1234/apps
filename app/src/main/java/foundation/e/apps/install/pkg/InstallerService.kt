@@ -65,6 +65,11 @@ class InstallerService : Service() {
         val packageNamePackageManagerModule = intent.getStringExtra(AppLoungePackageManager.PACKAGE_NAME)
 
         packageName = packageName ?: packageNamePackageManagerModule
+        if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            handlePendingUserAction(intent)
+            return START_NOT_STICKY
+        }
+
         postStatus(status, packageName, extra)
         stopSelf()
         return START_NOT_STICKY
@@ -111,6 +116,26 @@ class InstallerService : Service() {
         GlobalScope.launch {
             val fusedDownload = appManagerWrapper.getFusedDownload(packageName = pkgName)
             appManagerWrapper.installationIssue(fusedDownload)
+        }
+    }
+
+    private fun handlePendingUserAction(callbackIntent: Intent) {
+        val confirmationIntent =
+            callbackIntent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+
+        if (confirmationIntent == null) {
+            Timber.e("Pending user action intent is null")
+            stopSelf()
+            return
+        }
+
+        confirmationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            startActivity(confirmationIntent)
+        } catch (exception: Exception) {
+            Timber.e(exception, "Unable to start confirmation activity")
+        } finally {
+            stopSelf()
         }
     }
 }

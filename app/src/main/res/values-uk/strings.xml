@@ -1,21 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2024 MURENA SAS
-  ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  ~
-  --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
     <string name="not_enough_storage">Недостатньо доступного місця для завантаження цього застосунку!</string>
     <string name="unknown_error">Непередбачувана помилка!</string>
     <string name="information">Інформація</string>
@@ -44,7 +28,6 @@
     <string name="tos_disagree">Відхилити</string>
     <string name="tos_agree">Прийняти</string>
     <string name="or">або тільки показати</string>
-    <string name="sign_in_anonymous">Залишайтеся анонімними</string>
     <string name="sign_in_google">Увійдіть за допомогою облікового запису Google</string>
     <string name="sign_in_desc">Рекомендуємо створити окремий акаунт Google для App Lounge і увійти з його допомогою. Це забезпечує найкращий баланс між приватністю та зручністю.</string>
     <string name="sign_in_title">Ласкаво просимо</string>
@@ -67,11 +50,14 @@
     <string name="app_not_found">Вашого застосунку не було знайдено.</string>
     <string name="message_app_available_later">Цей застосунок буде доступний пізніше!</string>
     <string name="install_blocked_google">Магазин ще не підтримує платні застосунки. Потерпіть ще трохи, вони скоро будуть доступні.</string>
-    <string name="install_blocked_anonymous">Платні застосунки не можуть бути встановлені, якщо ви знаходитеся в Анонімному режимі. Будь ласка, увійдіть у ваш Google аккаунт, якщо ви хочете встановлювати платні застосунки.</string>
-    <string name="package_name">Назва пакету: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="license">Ліцензія: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="min_android_version">Потребує: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="version">Версія: <xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="package_name">Назва пакету: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="license">Ліцензія: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="min_android_version">Потребує: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="version">Версія: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="permissions">Дозволи</string>
     <string name="privacy_analyses">Аналізи приватності</string>
     <string name="privacy_score">Оцінка приватності</string>
@@ -90,7 +76,6 @@
     <string name="ok">ОК</string>
     <string name="description">Опис</string>
     <string name="logout">Вийти</string>
-    <string name="user_anonymous">Анонімно</string>
     <string name="menu_updates">Оновлення</string>
     <string name="menu_search">Пошук</string>
     <string name="message_retry">Оновлення не вдалося. Автоматичні повторні спроби уже в процесі.</string>
@@ -98,13 +83,18 @@
     <string name="topselling_free_games">Безкоштовні ігри в Топі</string>
     <string name="discover">Дослідити</string>
     <plurals name="updates_notification_title">
-        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> оновлення застосунку доступне</item>
-        <item quantity="few"><xliff:g id="version_code">%1$d</xliff:g> оновлень застосунків доступно</item>
-        <item quantity="many"><xliff:g id="version_code">%1$d</xliff:g> оновлень застосунків доступно</item>
-        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> оновлень застосунків доступно</item>
+        <item quantity="one">
+            <xliff:g id="version_code">%1$d</xliff:g> оновлення застосунку доступне</item>
+        <item quantity="few">
+            <xliff:g id="version_code">%1$d</xliff:g> оновлень застосунків доступно</item>
+        <item quantity="many">
+            <xliff:g id="version_code">%1$d</xliff:g> оновлень застосунків доступно</item>
+        <item quantity="other">
+            <xliff:g id="version_code">%1$d</xliff:g> оновлень застосунків доступно</item>
     </plurals>
     <string name="gplay_data_for_oss">Неможливо відобразити застосунок Google Play коли дозволені тільки застосунки з відкритим кодом.</string>
-    <string name="updated_on">Оновлено до: <xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="updated_on">Оновлено до: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="privacy_description">Рейтинг Приватності автоматично обчислюється з дозволів та трекерів, що були знайдені в застосунку.&lt;br /&gt;&lt;br /&gt; Його алгоритм обчислення можна &lt;a href=<xliff:g id="source_code">%1$s</xliff:g>&gt;побачити тут&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;Виявлення трекерів робиться за допомогою&lt;a href=<xliff:g id="exodus">%2$s</xliff:g>&gt; Інструментів Exodus Privacy&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;Рейтинг від 0 до 10.&lt;br /&gt;&lt;br /&gt;Дізнайтесь більше про те, як обчислюється Рейтинг Приватності, які в нього є обмеження та як він може допомогти Вам захистити себе від мікротаргетингу &lt;a href=<xliff:g id="e_doc">%3$s</xliff:g>&gt;на цій сторінці&lt;/a&gt;.</string>
     <string name="close">Закрити</string>
     <string name="open_source_apps">Застосунки з відкритим кодом</string>
@@ -130,14 +120,15 @@
     <string name="select_one_source_of_applications">Будь-ласка, оберіть хоча б одне джерело додатків.</string>
     <string name="pwa_and_open_source_apps">Прогресивні веб-застосунки та застосунки з відкритим кодом</string>
     <string name="monthly">Кожен місяць</string>
-    <string name="anonymous_login_failed">Анонімний вхід не вдався!</string>
     <string name="sign_in_failed_desc">Внаслідок помилки мережі, Магазин не зміг отримати дані Google для логіну.</string>
     <string name="sign_in_failed_title">Автентифікація Google не вдалася!</string>
     <string name="data_load_error_desc">Це може виникати із-за того, що сервер не відповідає, або внаслідок іншої проблеми сервера.
 \n
 \nБудь ласка, повторіть спробу, або спробуйте пізніше.</string>
     <string name="data_load_error">Виникла проблема при завантаженні застосунків.</string>
-    <string name="more_info"><u>Більше інформації</u></string>
+    <string name="more_info">
+        <u>Більше інформації</u>
+    </string>
     <string name="open_settings">Відкрити налаштування</string>
     <string name="timeout_desc_cleanapk">Деяка проблема мережі не дає отримувати всі застосунки.</string>
     <string name="timeout_desc_gplay">Деяка проблема з мережою не дає отримувати всі застосунки.
@@ -146,10 +137,13 @@
     <string name="timeout_title">Час запиту на отримання застосунків вичерпано!</string>
     <string name="no_internet_message">Неможливо приєднатись до мережі! Будь ласка, перевірте налаштування Вашої мережі та спробуйте знову</string>
     <string name="message_last_update_triggered">Оновлення застосунків %1$s було завершено %2$s.</string>
-    <string name="error_signature_mismatch">Це оновлення не може бути застосоване, тому що не співпадають сигнатури версії %1$s та версії, що встановлена на Вашому телефоні. Щоб виправити це, Ви можете видалити %1$s, а потім знову встановити з Магазину. <br/><br/> Примітка: Це повідомлення не показуватиметься знову.</string>
+    <string name="error_signature_mismatch">Це оновлення не може бути застосоване, тому що не співпадають сигнатури версії %1$s та версії, що встановлена на Вашому телефоні. Щоб виправити це, Ви можете видалити %1$s, а потім знову встановити з Магазину. <br />
+        <br /> Примітка: Це повідомлення не показуватиметься знову.</string>
     <string name="weekly">Щотижня</string>
     <string name="daily">Щодня</string>
-    <string name="may_not_work_warning_message">Примусове встановлення дозволить Вам завантажити та встановити застосунок, але не буде жодних гарантій, що він працюватиме.<br/><br/>Спроба встановити непідтримуваний додаток може викликати збої або сповільнити Вашу систему.<br/><br/>Ми працюємо над підтримкою цього застосунку та сподіваємося виправити це в найближчий час.</string>
+    <string name="may_not_work_warning_message">Примусове встановлення дозволить Вам завантажити та встановити застосунок, але не буде жодних гарантій, що він працюватиме.<br />
+        <br />Спроба встановити непідтримуваний додаток може викликати збої або сповільнити Вашу систему.<br />
+        <br />Ми працюємо над підтримкою цього застосунку та сподіваємося виправити це в найближчий час.</string>
     <string name="this_app_may_not_work_properly">Цей застосунок може не працювати як слід!</string>
     <string name="install_anyway">Всановити в будь-якому разі</string>
     <string name="unsupported_app_unreleased">Застосунок %s в даний момент не підтримується. Це може бути тому, що він ще не був опублікований, або сталася якась інша помилка.</string>
@@ -157,13 +151,10 @@
     <string name="purchase_error">Помилка покупки!</string>
     <string name="download_automatically_message">Ваш додаток буде автоматично завантажений на цей пристрій</string>
     <string name="purchase_complete">Покупка завершена успішно!</string>
-    <string name="paid_app_anonymous_message">Платні додатки не можуть бути встановлені з анонімного режиму. Будь ласка, увійдіть в ваш аккаунт Google щоб встановлювати платні додатки.</string>
     <string name="dialog_confirm">Підтвердити</string>
     <string name="dialog_paidapp_message">Коли натиснуто «Підтвердити», застосунок перенесе Вас до сторінки Google Play для завершення вашої покупки, використовуючи Ваш браузер. Натисніть «Підтвердити» щоб купити %1$s за %2$s.</string>
-    <string name="dialog_title_paid_app">Покупка <b>%1$s</b></string>
-    <string name="anonymous_login_failed_desc">Це може бути тому, що токен не міг бути згенерований / підтверджений, або за інших причин.
-\n
-\nНатисніть «Повторити спробу» щоб спробувати знову.</string>
+    <string name="dialog_title_paid_app">Покупка <b>%1$s</b>
+    </string>
     <string name="account_unavailable">Обліковий запис недоступний</string>
     <string name="share">Поділитися</string>
 </resources>

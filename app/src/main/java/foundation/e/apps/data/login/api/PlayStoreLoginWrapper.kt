@@ -29,11 +29,11 @@ import foundation.e.apps.utils.eventBus.EventBus
 import java.util.Locale
 
 /**
- * Call methods of [GoogleLoginManager] and [AnonymousLoginManager] from here.
+ * Call methods of [PlayStoreLoginManager] from here.
  *
  * Dependency Injection via hilt is not possible,
- * we need to manually check login type, create an instance of either [GoogleLoginManager]
- * or [AnonymousLoginManager] and pass it to [loginManager].
+ * we need to manually check login type, create an instance of the appropriate
+ * implementation (currently [GoogleLoginManager]) and pass it to [loginManager].
  *
  * Issue: https://gitlab.e.foundation/e/backlog/-/issues/5680
  */
@@ -67,7 +67,7 @@ class PlayStoreLoginWrapper constructor(
      * Advantage of not using a simple boolean is we get error message and
      * network code of the request inside PlayResponse object.
      *
-     * Applicable for both Google and Anonymous login.
+     * Applicable for Google login.
      *
      * Issue: https://gitlab.e.foundation/e/backlog/-/issues/5680
      */
@@ -99,8 +99,8 @@ class PlayStoreLoginWrapper constructor(
      * Issue: https://gitlab.e.foundation/e/backlog/-/issues/5680
      *
      * @param googleAccountLoginManager An instance of [GoogleLoginManager] must be passed, this method
-     * cannot work on [loginManager] as it is a common interface for both Google and Anonymous
-     * login, but this method is only for Google login.
+     * cannot work on [loginManager] as it is shared for different login workflows,
+     * but this method is only for Google login.
      */
     suspend fun getAasToken(
         googleAccountLoginManager: GoogleLoginManager,

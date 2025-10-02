@@ -223,7 +223,32 @@ class AppLoungePackageManager @Inject constructor(
             setInstallReason(PackageManager.INSTALL_REASON_USER)
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                setRequireUserAction(SessionParams.USER_ACTION_NOT_REQUIRED)
+                val hasInstallPermission =
+                    context.checkSelfPermission(android.Manifest.permission.INSTALL_PACKAGES) ==
+                        PackageManager.PERMISSION_GRANTED
+
+                val requiredUserAction = if (hasInstallPermission) {
+                    SessionParams.USER_ACTION_NOT_REQUIRED
+                } else {
+                    SessionParams.USER_ACTION_REQUIRED
+                }
+                val actionLabel = if (requiredUserAction == SessionParams.USER_ACTION_NOT_REQUIRED) {
+                    "NOT_REQUIRED"
+                } else {
+                    "REQUIRED"
+                }
+
+                try {
+                    setRequireUserAction(requiredUserAction)
+                } catch (securityException: SecurityException) {
+                    Timber.w(
+                        securityException,
+                        "Unable to set USER_ACTION_%s for %s",
+                        actionLabel,
+                        packageName
+                    )
+                    setRequireUserAction(SessionParams.USER_ACTION_REQUIRED)
+                }
             }
         }
 

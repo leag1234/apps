@@ -1,27 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2024 MURENA SAS
-  ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  ~
-  --><resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns1="http://schemas.android.com/tools">
     <string name="cancel">Annuler</string>
     <string name="open">Ouvrir</string>
     <string name="retry">Réessayer</string>
     <string name="ratings">Notes</string>
     <string name="rating">Note</string>
-    <string name="sign_in_anonymous">Rester anonyme</string>
     <string name="tos_agree">Accepter</string>
     <string name="tos_agree_date">Accepté</string>
     <string name="preference_updates_title">Mises à jour</string>
@@ -37,7 +20,6 @@
     <string name="show_only_pwa_apps">Afficher les PWAs</string>
     <string name="account">Compte</string>
     <string name="terms_services">Conditions de Service</string>
-    <string name="user_anonymous">Anonyme</string>
     <string name="logout">Se déconnecter</string>
     <string name="description">Description</string>
     <string name="ok">OK</string>
@@ -58,12 +40,16 @@
     <string name="permissions">Permissions</string>
     <string name="trackers_title">Pisteurs</string>
     <string name="information">Information</string>
-    <string name="updated_on">Mise à jour le <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="version">Version <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="min_android_version">Nécessite <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="license">Licence <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="package_name">Nom du package : <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="install_blocked_anonymous">Les applications payantes ne peuvent pas être installées en mode anonyme. Veuillez vous connecter à votre compte Google pour installer les applications payantes.</string>
+    <string name="updated_on">Mise à jour le <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="version">Version <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="min_android_version">Nécessite <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="license">Licence <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="package_name">Nom du package : <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="install_blocked_google">Les applications payantes ne sont pas encore prises en charge dans l\'App Lounge. Un peu de patience, ce sera bientôt le cas.</string>
     <string name="message_app_available_later">Cette application sera disponible plus tard !</string>
     <string name="unknown_error">Erreur inconnue !</string>
@@ -93,10 +79,13 @@
     <string name="update">Mettre à jour</string>
     <string name="rating_description">Score sur 5. Calculé à partir des notes des utilisateurs de l\'application.</string>
     <string name="privacy_description">Le Score de Confidentialité est calculé automatiquement à partir des permissions et pisteurs qui sont détectés dans l\'application. Il donne un aperçu de la capacité d\'une application à micro-cibler ses utilisateurs.&lt;br /&gt;&lt;br /&gt;Le code source de son algorithme est disponible &lt;a href=<xliff:g id="source_code">%1$s</xliff:g>&gt;ici&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;La détection des pisteurs est effectuée en utilisant &lt;a href=<xliff:g id="exodus">%2$s</xliff:g>&gt;les outils Exodus Privacy&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;Score sur 10.&lt;br /&gt;&lt;br /&gt;En savoir plus sur comment est calculé le Score de Confidentialité, ces limites et comment il peut vous protéger du micro-ciblage &lt;a href=<xliff:g id="e_doc">%3$s</xliff:g>&gt;on this page&lt;/a&gt;.</string>
-    <plurals name="updates_notification_title" tools:ignore="MissingQuantity">
-        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> mise à jour disponible</item>
-        <item quantity="many"><xliff:g id="version_code">%1$d</xliff:g> mises à jour disponibles</item>
-        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> mises à jour disponibles</item>
+    <plurals name="updates_notification_title" ns1:ignore="MissingQuantity">
+        <item quantity="one">
+            <xliff:g id="version_code">%1$d</xliff:g> mise à jour disponible</item>
+        <item quantity="many">
+            <xliff:g id="version_code">%1$d</xliff:g> mises à jour disponibles</item>
+        <item quantity="other">
+            <xliff:g id="version_code">%1$d</xliff:g> mises à jour disponibles</item>
     </plurals>
     <string name="automatically_install_updates_notification_text">Les mises à jour d\'application seront installées automatiquement</string>
     <string name="updates_notification_unmetered_network_warning">En attente d\'un réseau illimité</string>
@@ -106,7 +95,9 @@
     <string name="topgrossing_games">Jeux les mieux classés</string>
     <string name="all_apps_updated">Toutes les applications sont à jour</string>
     <string name="select_one_source_of_applications">Merci de sélectionner au moins une source d\'applications.</string>
-    <string name="may_not_work_warning_message">Forcer l\'installation vous permettra de la télécharger et l\'installer, mais cela ne garantira pas son bon fonctionnement.<br/><br/> Tenter d\'installer des applications non supportées pourrait provoquer un crash ou ralentir le système.<br/><br/> Nous travaillons à améliorer la compatibilité de cette application dans un futur proche.</string>
+    <string name="may_not_work_warning_message">Forcer l\'installation vous permettra de la télécharger et l\'installer, mais cela ne garantira pas son bon fonctionnement.<br />
+        <br /> Tenter d\'installer des applications non supportées pourrait provoquer un crash ou ralentir le système.<br />
+        <br /> Nous travaillons à améliorer la compatibilité de cette application dans un futur proche.</string>
     <string name="this_app_may_not_work_properly">Cette application pourrait ne pas fonctionner correctement !</string>
     <string name="install_anyway">Installer quand même</string>
     <string name="unsupported_app_unreleased">L\'application %s n\'est pas supportée actuellement. Cela peut être dû au fait que l\'application n\'est pas encore publiée largement ou à une autre erreur.</string>
@@ -114,21 +105,19 @@
     <string name="purchase_error">Erreur lors de l\'achat !</string>
     <string name="download_automatically_message">Votre application sera automatiquement téléchargée sur cet appareil</string>
     <string name="purchase_complete">Achat finalisé !</string>
-    <string name="paid_app_anonymous_message">Les applications payantes ne peuvent pas être installées en mode anonyme. Veuillez vous connecter à votre compte Google pour installer les applications payantes.</string>
     <string name="dialog_confirm">CONFIRMER</string>
     <string name="dialog_paidapp_message">Quand vous aurez cliqué sur confirmer, vous serez conduit à la page Google Play de l\'application pour terminer l\'achat depuis votre navigateur. Cliquez sur confirmer pour acheter %1$s pour %2$s.</string>
-    <string name="dialog_title_paid_app">Achetez <b>%1$s</b></string>
-    <string name="anonymous_login_failed_desc">Cela peut être dû à l\'impossibilité de générer / vérifier le token ou à d\'autres raisons.
-\n
-\nCliquez sur Réessayer pour essayer de nouveau.</string>
-    <string name="anonymous_login_failed">La connexion anonyme a échoué !</string>
+    <string name="dialog_title_paid_app">Achetez <b>%1$s</b>
+    </string>
     <string name="sign_in_failed_desc">A cause d\'une erreur réseau, App Lounge n\'a pu récupérer les données de connexion Google.</string>
     <string name="sign_in_failed_title">La connexion à Google a échoué !</string>
     <string name="data_load_error_desc">Cela peut être dû à une absence de réponse du serveur ou à une autre erreur serveur.
 \n
 \nMerci de réessayer maintenant ou plus tard.</string>
     <string name="data_load_error">Une erreur est survenue pendant le chargement de l\'application.</string>
-    <string name="more_info"><u>Plus d\'informations</u></string>
+    <string name="more_info">
+        <u>Plus d\'informations</u>
+    </string>
     <string name="open_settings">Ouvrir les Paramètres</string>
     <string name="timeout_desc_cleanapk">Des problèmes de connexion empêchent de récupérer toutes les applications.</string>
     <string name="timeout_desc_gplay">Des problèmes de connexion empêchent de récupérer toutes les applications.
@@ -136,7 +125,8 @@
 \nOuvrez les paramètres pour n\'afficher que les applications Open Source et PWA.</string>
     <string name="timeout_title">Expiration du délai de récupération des applications !</string>
     <string name="update_error">Erreur lors de la mise à jour !</string>
-    <string name="error_signature_mismatch">La mise à jour ne peut être appliquée car la signature de la mise à jour de %1$s ne correspond pas à la signature de la version installée sur votre téléphone. Pour y remédier vous pouvez désinstaller %1$s puis la réinstaller depuis App Lounge. <br/><br/> Note : Ce message ne s\'affichera plus.</string>
+    <string name="error_signature_mismatch">La mise à jour ne peut être appliquée car la signature de la mise à jour de %1$s ne correspond pas à la signature de la version installée sur votre téléphone. Pour y remédier vous pouvez désinstaller %1$s puis la réinstaller depuis App Lounge. <br />
+        <br /> Note : Ce message ne s\'affichera plus.</string>
     <string name="gplay_data_for_oss">Il est impossible d\'afficher les applications Google Play quand seules les applications Open Source sont sélectionnées.</string>
     <string name="show_more">Afficher plus</string>
     <string name="something_went_wrong">Une erreur s\'est produite !</string>
@@ -190,7 +180,6 @@
     <string name="request_exodus_report">Demander le rapport Exodus</string>
     <string name="request_exodus_report_confirm_dialog">Cliquer sur \"<xliff:g id="ok">%1$s</xliff:g>\" ouvrira un onglet dans votre navigateur avec le nom du paquet de l\'application pré-rempli.&lt;br /&gt;&lt;br /&gt; Cliquez sur \"Perform analysis\" pour lancer l\'analyse par Exodus.&lt;br /&gt;&lt;br /&gt; Quand le bouton \"See the report\" apparaît (cela peut prendre un moment selon l\'application) vous pouvez fermer l\'onglet et retourner sur la description de l\'application dans <xliff:g id="app_name">%2$s</xliff:g> où vous devriez voir la note de Confidentialité. Parfois Exodus peut échouer à analyser l\'application.&lt;br /&gt;&lt;br /&gt;NB : cela peut prendre jusqu\'à 10 min pour que le score apparaisse dans la description de l\'application.</string>
     <string name="refresh_session">RENOUVELER LA SESSION</string>
-    <!-- CleanAPK and GPlay data loading error -->
     <string name="common_apps_unavailable">Applications communes indisponibles</string>
     <string name="open_source_apps_unavailable">Applications Open Source et PWA indisponibles</string>
     <string name="common_apps_data_load_error_description">Une erreur est survenue lors du chargement des applications communes. Seules les applications Open Source et PWA sont disponibles pour l’instant.</string>

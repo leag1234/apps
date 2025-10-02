@@ -737,7 +737,7 @@ class ApplicationFragment : TimeoutFragment(R.layout.fragment_application) {
             val errorMsg = when (mainActivityViewModel.getUser()) {
                 User.ANONYMOUS,
                 User.NO_GOOGLE,
-                User.UNAVAILABLE -> getString(R.string.install_blocked_anonymous)
+                User.UNAVAILABLE -> getString(R.string.install_blocked_requires_google)
 
                 User.GOOGLE -> getString(R.string.install_blocked_google)
             }

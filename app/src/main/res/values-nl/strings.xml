@@ -1,21 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2024 MURENA SAS
-  ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  ~
-  --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
     <string name="monthly">Maandelijks</string>
     <string name="weekly">Wekelijks</string>
     <string name="daily">Dagelijks</string>
@@ -25,13 +9,14 @@
     <string name="purchase_error">Aankoop fout!</string>
     <string name="download_automatically_message">Je app zal automatisch op dit toestel gedownload worden</string>
     <string name="purchase_complete">Aankoop voltooid!</string>
-    <string name="paid_app_anonymous_message">Betalende apps kunnen niet geïnstalleerd worden in anonieme modus. Log alstublieft in met je Google account om betalende apps te installeren.</string>
     <string name="dialog_confirm">BEVESTIGEN</string>
-    <string name="dialog_title_paid_app"><b>%1$s</b> kopen</string>
-    <string name="anonymous_login_failed">Anoniem inloggen mislukt!</string>
+    <string name="dialog_title_paid_app">
+        <b>%1$s</b> kopen</string>
     <string name="sign_in_failed_title">Google aanmelden mislukt!</string>
     <string name="data_load_error">Fout tijdens het laden van apps.</string>
-    <string name="more_info"><u>Meer info</u></string>
+    <string name="more_info">
+        <u>Meer info</u>
+    </string>
     <string name="open_settings">Open Instellingen</string>
     <string name="no_internet_message">Kan niet verbinden! Kijk alstublieft je internet verbinding na en probeer opnieuw</string>
     <string name="message_last_update_triggered">Update van %1$s apps voltooid op %2$s.</string>
@@ -48,8 +33,10 @@
     <string name="update_error">Update Fout!</string>
     <string name="all_apps_updated">Alle apps zijn up-to-date</string>
     <plurals name="updates_notification_title">
-        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> app update is beschikbaar</item>
-        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> app updates zijn beschikbaar</item>
+        <item quantity="one">
+            <xliff:g id="version_code">%1$d</xliff:g> app update is beschikbaar</item>
+        <item quantity="other">
+            <xliff:g id="version_code">%1$d</xliff:g> app updates zijn beschikbaar</item>
     </plurals>
     <string name="update_all">Alles updaten</string>
     <string name="gplay_data_for_oss">Kan geen Google Play app tonen wanneer enkel open source apps toegelaten zijn.</string>
@@ -60,12 +47,16 @@
     <string name="unknown_error">Onbekende fout!</string>
     <string name="message_app_available_later">Deze app zal binnenkort beschikbaar zijn!</string>
     <string name="install_blocked_google">Betalende apps worden nog niet ondersteund in de App Lounge. Dit gaat binnenkort mogelijk zijn. Hebt u alstublieft nog een beetje geduld.</string>
-    <string name="install_blocked_anonymous">Betaalde apps kunnen niet geïnstalleerd worden in anonieme modus. Om betalende apps te installeren, gelieve in te loggen op je Google account.</string>
-    <string name="package_name">Pakket naam: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="license">Licentie: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="min_android_version">Vereist: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="updated_on">Bijgewerkt op: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="version">Versie: <xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="package_name">Pakket naam: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="license">Licentie: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="min_android_version">Vereist: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="updated_on">Bijgewerkt op: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="version">Versie: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="information">Informatie</string>
     <string name="trackers_title">Trackers</string>
     <string name="permissions">Machtigingen</string>
@@ -88,7 +79,6 @@
     <string name="ok">OK</string>
     <string name="description">Beschrijving</string>
     <string name="logout">Uitloggen</string>
-    <string name="user_anonymous">Anoniem</string>
     <string name="terms_services">Gebruiksvoorwaarden</string>
     <string name="account">Account</string>
     <string name="copied">Gekopieerd</string>
@@ -113,7 +103,6 @@
     <string name="tos_disagree">Afwijzen</string>
     <string name="tos_agree">Accepteren</string>
     <string name="or">Of toon alleen</string>
-    <string name="sign_in_anonymous">Blijf anoniem</string>
     <string name="sign_in_google">Log in met Google-account</string>
     <string name="sign_in_desc">We raden aan om een speciaal Google-account aan te maken voor App Lounge en je vervolgens daarmee aan te melden. Dit biedt de beste balans tussen privacy en gebruiksgemak.</string>
     <string name="sign_in_title">Welkom</string>
@@ -131,12 +120,11 @@
     <string name="menu_home">Home</string>
     <string name="topgrossing_games">Top Lucratieve Games</string>
     <string name="topgrossing_apps">Top Lucratieve Apps</string>
-    <string name="may_not_work_warning_message">De installatie afdwingen maakt het mogelijk om het te downloaden en installeren, maar het is niet gegarandeerd dat het zal werken.<br/><br/>Het installeren van niet ondersteunde apps kan je systeem vertragen of doen crashen.<br/><br/>We werken eraan om de compatibiliteit met deze applicatie te verbeteren in de nabije toekomst.</string>
+    <string name="may_not_work_warning_message">De installatie afdwingen maakt het mogelijk om het te downloaden en installeren, maar het is niet gegarandeerd dat het zal werken.<br />
+        <br />Het installeren van niet ondersteunde apps kan je systeem vertragen of doen crashen.<br />
+        <br />We werken eraan om de compatibiliteit met deze applicatie te verbeteren in de nabije toekomst.</string>
     <string name="unsupported_app_unreleased">De app %s wordt momenteel niet ondersteund. Dit kan zijn omdat de app nog niet algemeen beschikbaar is, of door een andere fout.</string>
     <string name="dialog_paidapp_message">Wanneer je klikt op bevestigen zal je naar de Google Play pagina doorgestuurd worden om je aankoop af te ronden in je browser. Klik \'bevestigen\' om %1$s te kopen voor %2$s.</string>
-    <string name="anonymous_login_failed_desc">Dit kan veroorzaakt zijn door een token dat niet kon aangemaakt/geverifieerd worden.
-\n
-\nDruk op \'Opnieuw proberen\'.</string>
     <string name="data_load_error_desc">Dit kan veroorzaakt zijn door een server probleem.
 \n
 \nProbeer a.u.b. opnieuw op een later tijdstip.</string>
@@ -153,7 +141,8 @@
     <string name="message_update_failed">Door een tijdelijk probleem konden niet alle apps geüpdatet worden. Probeer het later nog eens.</string>
     <string name="message_retry">Update is niet gelukt. Automatische nieuwe poging in uitvoering.</string>
     <string name="login_to_see_gplay_apps">Je moet inloggen om gedeelde apps te zien.</string>
-    <string name="error_signature_mismatch">De update kan niet worden uitgevoerd want de software signatuur van de update voor %1$s komt niet overeen met de geïnstalleerde versie op jouw telefoon. Om dit op te lossen kan je %1$s de-installeren en terug installeren vanuit de App Lounge. <br/><br/> Opmerking: Dit bericht wordt niet meer weergegeven.</string>
+    <string name="error_signature_mismatch">De update kan niet worden uitgevoerd want de software signatuur van de update voor %1$s komt niet overeen met de geïnstalleerde versie op jouw telefoon. Om dit op te lossen kan je %1$s de-installeren en terug installeren vanuit de App Lounge. <br />
+        <br /> Opmerking: Dit bericht wordt niet meer weergegeven.</string>
     <string name="sign_in_failed_desc">Vanwege een netwerk error kon App Lounge geen Google inloginformatie binnenhalen.</string>
     <string name="duplicate_app_from_sources">Sommige propriëtaire apps kunnen ook een Open Source versie hebben. Wanneer dit gebeurd zal App Lounge alleen de Open Source versie tonen om duplicaten te voorkomen.</string>
     <string name="open_source_apps">Open Source apps</string>

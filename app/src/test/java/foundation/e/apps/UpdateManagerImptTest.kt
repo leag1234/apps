@@ -91,7 +91,7 @@ class UpdateManagerImptTest {
     fun setup() {
         MockitoAnnotations.openMocks(this)
         faultyAppRepository = FaultyAppRepository(FakeFaultyAppDao())
-        preferenceModule = FakeAppLoungePreference(context, appLoungeDataStore)
+        preferenceModule = FakeAppLoungePreference(context)
         pkgManagerModule = FakeAppLoungePackageManager(context, getGplayApps())
         updatesManagerImpl = UpdatesManagerImpl(
             context,

@@ -28,6 +28,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import dagger.hilt.android.HiltAndroidApp
 import foundation.e.apps.data.Constants.TAG_APP_INSTALL_STATE
 import foundation.e.apps.data.Constants.TAG_AUTHDATA_DUMP
+import foundation.e.apps.data.enums.User
 import foundation.e.apps.data.preference.AppLoungeDataStore
 import foundation.e.apps.data.preference.AppLoungePreference
 import foundation.e.apps.install.pkg.AppLoungePackageManager
@@ -103,7 +104,7 @@ class AppLoungeApplication : Application(), Configuration.Provider {
             })
         }
 
-        appLoungePreference.migrateAnonymousUserUpdateInterval()
+        migrateLegacyAnonymousUser()
         UpdatesWorkManager.enqueueWork(
             this,
             appLoungePreference.getUpdateInterval(),
@@ -116,4 +117,18 @@ class AppLoungeApplication : Application(), Configuration.Provider {
             .setWorkerFactory(workerFactory)
             .setExecutor(Executors.newSingleThreadExecutor())
             .build()
+
+    private fun migrateLegacyAnonymousUser() {
+        if (appLoungeDataStore.getUserType() != User.ANONYMOUS) {
+            return
+        }
+
+        appLoungePreference.disablePlayStore()
+        appLoungePreference.enableOpenSource()
+        appLoungePreference.enablePwa()
+
+        runBlocking {
+            appLoungeDataStore.saveUserType(User.NO_GOOGLE)
+        }
+    }
 }

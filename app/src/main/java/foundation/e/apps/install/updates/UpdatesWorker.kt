@@ -112,7 +112,7 @@ class UpdatesWorker @AssistedInject constructor(
         val authData = authenticatorRepository.getValidatedAuthData().data
         val resultStatus: ResultStatus
 
-        if (user in listOf(User.ANONYMOUS, User.GOOGLE) && authData != null) {
+        if (user == User.GOOGLE && authData != null) {
             /*
              * Signifies valid Google user and valid auth data to update
              * apps from Google Play store.

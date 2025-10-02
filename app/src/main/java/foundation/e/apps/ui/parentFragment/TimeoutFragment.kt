@@ -154,8 +154,8 @@ abstract class TimeoutFragment(@LayoutRes layoutId: Int) : Fragment(layoutId) {
      * @param predefinedDialog An AlertDialog builder, already having some properties,
      * Fragment can change the dialog properties and return as the result.
      * By default:
-     * 1. Dialog title set to [R.string.anonymous_login_failed] or [R.string.sign_in_failed_title]
-     * 2. Content set to [R.string.anonymous_login_failed_desc] or [R.string.sign_in_failed_desc]
+     * 1. Dialog title set to [R.string.sign_in_failed_title]
+     * 2. Content set to [R.string.sign_in_failed_desc]
      * 3. Dialog can show technical error info on clicking "More Info"
      * 4. Has a positive button "Retry" which calls [LoginViewModel.startLoginFlow],
      *    passing the list of failed auth types.
@@ -321,13 +321,8 @@ abstract class TimeoutFragment(@LayoutRes layoutId: Int) : Fragment(layoutId) {
             }
         }
         val predefinedDialog = AlertDialog.Builder(requireActivity()).apply {
-            if (exception.user == User.GOOGLE) {
-                setTitle(R.string.sign_in_failed_title)
-                setMessage(R.string.sign_in_failed_desc)
-            } else {
-                setTitle(R.string.anonymous_login_failed)
-                setMessage(R.string.anonymous_login_failed_desc)
-            }
+            setTitle(R.string.sign_in_failed_title)
+            setMessage(R.string.sign_in_failed_desc)
 
             setView(dialogView.root)
 

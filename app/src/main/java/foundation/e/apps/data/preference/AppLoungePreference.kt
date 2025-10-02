@@ -28,7 +28,6 @@ import foundation.e.apps.R
 import foundation.e.apps.data.Constants.PREFERENCE_SHOW_FOSS
 import foundation.e.apps.data.Constants.PREFERENCE_SHOW_GPLAY
 import foundation.e.apps.data.Constants.PREFERENCE_SHOW_PWA
-import foundation.e.apps.data.enums.User
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -37,7 +36,6 @@ import javax.inject.Singleton
 @OpenForTesting
 class AppLoungePreference @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val appLoungeDataStore: AppLoungeDataStore
 ) {
 
     private val preferenceManager = PreferenceManager.getDefaultSharedPreferences(context)
@@ -66,17 +64,10 @@ class AppLoungePreference @Inject constructor(
     fun enablePwa() = preferenceManager.edit { putBoolean(PREFERENCE_SHOW_PWA, true) }
 
     fun getUpdateInterval(): Long {
-        val currentUser = appLoungeDataStore.getUserType()
-        return when (currentUser) {
-            User.ANONYMOUS -> preferenceManager.getString(
-                context.getString(R.string.update_check_intervals_anonymous),
-                context.getString(R.string.preference_update_interval_default_anonymous)
-            )!!.toLong()
-            else -> preferenceManager.getString(
-                context.getString(R.string.update_check_intervals),
-                context.getString(R.string.preference_update_interval_default)
-            )!!.toLong()
-        }
+        return preferenceManager.getString(
+            context.getString(R.string.update_check_intervals),
+            context.getString(R.string.preference_update_interval_default)
+        )!!.toLong()
     }
 
     fun shouldUpdateAppsFromOtherStores() = preferenceManager.getBoolean(
@@ -84,40 +75,4 @@ class AppLoungePreference @Inject constructor(
         true
     )
 
-    fun migrateAnonymousUserUpdateInterval() {
-        val updateIntervals = context.resources.getStringArray(R.array.update_interval_values)
-        val daily = updateIntervals[0]   // 24
-        val weekly = updateIntervals[1]  // 168
-        val monthly = updateIntervals[2] // 720
-        val migrationCompleted = preferenceManager.getBoolean(
-            context.getString(R.string.anonymous_update_migration_completed),
-            false
-        )
-
-        if (migrationCompleted) return
-
-        if (appLoungeDataStore.getUserType() == User.ANONYMOUS) {
-            val currentInterval = preferenceManager.getString(
-                context.getString(R.string.update_check_intervals),
-                null
-            )
-            currentInterval?.let { interval ->
-                val newVal = when (interval) {
-                    daily -> weekly
-                    weekly, monthly -> interval
-                    else -> context.getString(R.string.preference_update_interval_default_anonymous)
-                }
-                preferenceManager.edit {
-                    putString(
-                        context.getString(R.string.update_check_intervals_anonymous),
-                        newVal
-                    )
-                }
-            }
-        }
-
-        preferenceManager.edit {
-            putBoolean(context.getString(R.string.anonymous_update_migration_completed), true)
-        }
-    }
 }

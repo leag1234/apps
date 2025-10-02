@@ -101,8 +101,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
         val updateCheckInterval =
             preferenceManager.findPreference<ListPreference>(getString(R.string.update_check_intervals))
-        val updateCheckIntervalAnonymous =
-            preferenceManager.findPreference<ListPreference>(getString(R.string.update_check_intervals_anonymous))
         val updateChangeListener = { _: Preference, newValue: Any ->
             Timber.d("onCreatePreferences: updated Value: $newValue")
             context?.let {
@@ -115,8 +113,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
             true
         }
         updateCheckInterval?.setOnPreferenceChangeListener(updateChangeListener)
-        updateCheckIntervalAnonymous?.setOnPreferenceChangeListener(updateChangeListener)
-        configureUpdatePreferencesForUser(updateCheckInterval, updateCheckIntervalAnonymous)
 
         val versionInfo = findPreference<LongPressPreference>("versionInfo")
         versionInfo?.apply {
@@ -244,11 +240,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
     private fun handleUser(user: String, authData: AuthData) {
         when (user) {
-            User.ANONYMOUS.name -> {
-                binding.accountType.setText(R.string.user_anonymous)
-                binding.email.isVisible = false
-            }
-
             User.GOOGLE.name -> {
                 if (!authData.isAnonymous) {
                     binding.accountType.text = authData.userProfile?.name
@@ -257,7 +248,8 @@ class SettingsFragment : PreferenceFragmentCompat() {
                 }
             }
 
-            User.NO_GOOGLE.name -> {
+            User.NO_GOOGLE.name,
+            User.ANONYMOUS.name -> {
                 binding.accountType.setText(R.string.logged_out)
                 binding.email.isVisible = false
             }
@@ -322,22 +314,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
             stores.enableStore(source)
         } else {
             stores.disableStore(source)
-        }
-    }
-
-    private fun configureUpdatePreferencesForUser(
-        updateCheckInterval: ListPreference?,
-        updateCheckIntervalAnonymous: ListPreference?
-    ) {
-        when (user) {
-            User.ANONYMOUS -> {
-                updateCheckInterval?.isVisible = false
-                updateCheckIntervalAnonymous?.isVisible = true
-            }
-            else -> {
-                updateCheckInterval?.isVisible = true
-                updateCheckIntervalAnonymous?.isVisible = false
-            }
         }
     }
 }

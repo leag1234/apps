@@ -65,20 +65,6 @@ class LoginViewModel @Inject constructor(
     }
 
     /**
-     * Call this to use ANONYMOUS mode.
-     * This method is called only for the first time when logging in the user.
-     * @param onUserSaved Code to execute once user is saved. Ends the sign in screen.
-     */
-    fun initialAnonymousLogin(onUserSaved: () -> Unit) {
-        viewModelScope.launch {
-            stores.enableStore(Source.PLAY_STORE)
-            authenticatorRepository.saveUserType(User.ANONYMOUS)
-            onUserSaved()
-            startLoginFlow()
-        }
-    }
-
-    /**
      * Call this to use GOOGLE login mode.
      * This method is called only for the first time when logging in the user.
      * @param onUserSaved Code to execute once email, oauthToken and user is saved.

@@ -17,7 +17,6 @@
 
 package foundation.e.apps.data.login.api
 
-import com.google.gson.Gson
 import foundation.e.apps.data.enums.User
 import foundation.e.apps.data.playstore.utils.AC2DMTask
 import foundation.e.apps.data.playstore.utils.GPlayHttpClient
@@ -31,14 +30,18 @@ class PlayStoreLoginManagerFactory @Inject constructor(
     private val gPlayHttpClient: GPlayHttpClient,
     private val nativeDeviceProperty: Properties,
     private val aC2DMTask: AC2DMTask,
-    private val gson: Gson,
     private val appLoungeDataStore: AppLoungeDataStore,
 ) {
 
     fun createLoginManager(user: User): PlayStoreLoginManager {
         return when (user) {
-            User.GOOGLE -> GoogleLoginManager(gPlayHttpClient, nativeDeviceProperty, aC2DMTask, appLoungeDataStore)
-            else -> AnonymousLoginManager(gPlayHttpClient, nativeDeviceProperty, gson)
+            User.GOOGLE -> GoogleLoginManager(
+                gPlayHttpClient,
+                nativeDeviceProperty,
+                aC2DMTask,
+                appLoungeDataStore
+            )
+            else -> error("Play Store login is only supported for Google accounts")
         }
     }
 }

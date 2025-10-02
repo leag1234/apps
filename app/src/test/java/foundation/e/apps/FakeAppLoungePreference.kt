@@ -19,13 +19,11 @@
 package foundation.e.apps
 
 import android.content.Context
-import foundation.e.apps.data.preference.AppLoungeDataStore
 import foundation.e.apps.data.preference.AppLoungePreference
 
 class FakeAppLoungePreference(
     private val context: Context,
-    appLoungeDataStore: AppLoungeDataStore,
-) : AppLoungePreference(context, appLoungeDataStore) {
+) : AppLoungePreference(context) {
 
     var isPWASelectedFake = false
     var isOpenSourceelectedFake = false

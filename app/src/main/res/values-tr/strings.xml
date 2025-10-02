@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
     <string name="menu_categories" weblate_ctx="home">Kategoriler</string>
     <string name="menu_search" weblate_ctx="home">Arama</string>
     <string name="menu_updates" weblate_ctx="home">Güncellemeler</string>
@@ -9,7 +9,6 @@
     <string name="sign_in_title" weblate_ctx="welcome">Hoş Geldiniz</string>
     <string name="sign_in_desc" weblate_ctx="welcome">App Lounge için özel bir Google hesabı oluşturmanızı ve ardından bununla oturum açmanızı öneririz. Bu, gizlilik ve kullanım kolaylığı arasında en iyi dengeyi sağlar.</string>
     <string name="sign_in_google" weblate_ctx="welcome">Google hesabınızla oturum açın</string>
-    <string name="sign_in_anonymous" weblate_ctx="welcome">Anonim kalın</string>
     <string name="or" weblate_ctx="welcome">Yada sadece</string>
     <string name="pwa_and_open_source_apps" weblate_ctx="welcome">PWA ve Açık Kaynaklı uygulamaları göster</string>
     <string name="tos_agree" weblate_ctx="tos">Kabul Et</string>
@@ -36,7 +35,6 @@
     <string name="copied">Kopyalandı</string>
     <string name="account" weblate_ctx="settings">Hesap</string>
     <string name="terms_services" weblate_ctx="settings">Kullanım Koşulları</string>
-    <string name="user_anonymous" weblate_ctx="settings">Anonim</string>
     <string name="logout" weblate_ctx="settings">Çıkış Yap</string>
     <string name="select_one_source_of_applications">Lütfen en az bir uygulama kaynağı seçiniz.</string>
     <string name="description">Açıklama</string>
@@ -59,12 +57,15 @@
     <string name="permissions">İzinler</string>
     <string name="trackers_title">Takipçiler</string>
     <string name="information">Bilgi</string>
-    <string name="version">Sürüm:<xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="version">Sürüm:<xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="updated_on">Güncelleme:<xliff:g id="version_code">%1$s</xliff:g> yapıldı</string>
-    <string name="min_android_version"><xliff:g id="version_code">%1$s</xliff:g> ihtiyaç duyar</string>
-    <string name="license">Lisans: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="package_name">Paket ismi: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="install_blocked_anonymous">Ücretli uygulamalar anonim modda yüklenemez. Ücretli uygulamaları yüklemek için lütfen Google hesabınıza giriş yapın.</string>
+    <string name="min_android_version">
+        <xliff:g id="version_code">%1$s</xliff:g> ihtiyaç duyar</string>
+    <string name="license">Lisans: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="package_name">Paket ismi: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="install_blocked_google">Ücretli uygulamalar henüz App Lounge\'da desteklenmiyor. Sadece biraz daha sabır, yakında bizimle olacaklar.</string>
     <string name="message_app_available_later">Bu uygulama daha sonra kullanıma sunulacak!</string>
     <string name="unknown_error">Bilinmeyen Hata!</string>
@@ -115,12 +116,15 @@
     <string name="share">Paylaş</string>
     <string name="checking_updates">Güncellemeler Kontrol Ediliyor...</string>
     <plurals name="updates_notification_title">
-        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> uygulama güncellemesi mevcut</item>
-        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> uygulama güncellemesi mevcut</item>
+        <item quantity="one">
+            <xliff:g id="version_code">%1$d</xliff:g> uygulama güncellemesi mevcut</item>
+        <item quantity="other">
+            <xliff:g id="version_code">%1$d</xliff:g> uygulama güncellemesi mevcut</item>
     </plurals>
     <string name="updates">Güncellemeler</string>
     <string name="automatically_install_updates_notification_text">Uygulama güncellemeleri otomatik olarak yüklenecek</string>
-    <string name="error_signature_mismatch">Güncelleme uygulanamıyor çünkü %1$s güncellemesi ile telefonunuza yüklediğiniz sürüm arasında bir imza uyuşmazlığı var. Bunu düzeltmek için %1$s uygulamasını kaldırabilir ve ardından App Lounge\'dan tekrar yükleyebilirsiniz. <br/><br/> Not: Bu mesaj bir daha görünmeyecektir.</string>
+    <string name="error_signature_mismatch">Güncelleme uygulanamıyor çünkü %1$s güncellemesi ile telefonunuza yüklediğiniz sürüm arasında bir imza uyuşmazlığı var. Bunu düzeltmek için %1$s uygulamasını kaldırabilir ve ardından App Lounge\'dan tekrar yükleyebilirsiniz. <br />
+        <br /> Not: Bu mesaj bir daha görünmeyecektir.</string>
     <string name="dialog_confirm">ONAYLA</string>
     <string name="install_anyway">Yine de yükle</string>
     <string name="google_login_alert_message">Aşağıdakiler için özel bir Google hesabı kullanmanızı öneririz:
@@ -132,20 +136,21 @@
     <string name="restricted_app">[%1$s] Kısıtlandırılmış Uygulama</string>
     <string name="age_rate_limit_message">%1$s yükleyebilmek için çok küçüksünüz. Lütfen yaş grubunuzun doğru olup olmadığını ebeveyninizle kontrol edin veya yükleyebilmek için ebeveyn kontrolünü devre dışı bırakın.</string>
     <string name="message_inappropriate_content">Bu uygulama uygunsuz içerik içerebilir.</string>
-    <string name="paid_app_anonymous_message">Ücretli uygulamalar anonim modda yüklenemez. Ücretli uygulamaları yüklemek için lütfen Google hesabınıza giriş yapın.</string>
     <string name="no_internet_message">Bağlantı kurulamıyor! Lütfen internet bağlantınızı kontrol edin ve tekrar deneyin</string>
     <string name="timeout_title">Uygulamaları getirirken zaman aşımı!</string>
     <string name="timeout_desc_cleanapk">Bazı ağ sorunları tüm uygulamaların getirilmesini engelliyor.</string>
     <string name="open_settings">Ayarları Aç</string>
-    <string name="more_info"><u>Daha fazla bilgi</u></string>
+    <string name="more_info">
+        <u>Daha fazla bilgi</u>
+    </string>
     <string name="too_many_requests_desc">Şu anda kullandığınız anonim hesap kullanılamıyor. Başka bir tane almak için lütfen oturumu yenileyin.</string>
     <string name="account_unavailable">Hesap kullanılamıyor</string>
     <string name="refresh_session">OTURUMU TAZELE</string>
     <string name="data_load_error">Uygulamalar yüklenirken hata oluştu.</string>
     <string name="sign_in_failed_title">Google oturum açma başarısız!</string>
     <string name="sign_in_failed_desc">Bir ağ hatası nedeniyle App Lounge, Google oturum açma verilerini alamadı.</string>
-    <string name="anonymous_login_failed">Anonim giriş başarısız!</string>
-    <string name="dialog_title_paid_app"><b>%1$s</b> satın al</string>
+    <string name="dialog_title_paid_app">
+        <b>%1$s</b> satın al</string>
     <string name="dialog_paidapp_message">Onayla\'ya tıkladığınızda, tarayıcınızı kullanarak satın alma işlemini tamamlamanız için sizi uygulamanın Google Play sayfasına götürecektir. %2$s karşılığında %1$s satın almak için onayla\'ya tıklayın.</string>
     <string name="purchase_complete">Satın alma tamamlandı!</string>
     <string name="download_automatically_message">Uygulamanız otomatik olarak bu cihaza indirilecektir</string>
@@ -168,9 +173,8 @@
 \n
 \nLütfen tekrar deneyin veya daha sonra deneyin.</string>
     <string name="unsupported_app_unreleased">%s uygulaması şu anda desteklenmiyor. Bunun nedeni, uygulamanın henüz yaygın olarak yayınlanmamış olması veya başka bir hata olması olabilir.</string>
-    <string name="may_not_work_warning_message">Yüklemeyi zorlamak, indirmenize ve yüklemenize izin verir, ancak çalışacağını garanti etmez. <br/><br/>Desteklenmeyen uygulamaların yüklenmeye çalışılması çökmelere neden olabilir veya sistemi yavaşlatabilir.<br/><br/>Yakın bir gelecekte bu uygulama ile uyumluluğu iyileştirmek için çalışıyoruz.</string>
+    <string name="may_not_work_warning_message">Yüklemeyi zorlamak, indirmenize ve yüklemenize izin verir, ancak çalışacağını garanti etmez. <br />
+        <br />Desteklenmeyen uygulamaların yüklenmeye çalışılması çökmelere neden olabilir veya sistemi yavaşlatabilir.<br />
+        <br />Yakın bir gelecekte bu uygulama ile uyumluluğu iyileştirmek için çalışıyoruz.</string>
     <string name="nsfw_dialog_message">Uygulama çıplaklık, küfür, hakaret, şiddet, yoğun cinsellik, siyasi yanlışlık veya diğer potansiyel olarak rahatsız edici konular içerebilir. Bu durum özellikle iş yerleri, okullar, dini ve aile ortamları gibi ortamlar için geçerlidir.</string>
-    <string name="anonymous_login_failed_desc">Bunun nedeni, belirtecin oluşturulamaması / doğrulanamaması veya başka nedenler olabilir.
-\n
-\nTekrar denemek için Yeniden Dene\'ye basın.</string>
 </resources>

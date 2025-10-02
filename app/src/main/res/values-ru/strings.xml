@@ -1,24 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2024 MURENA SAS
-  ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  ~
-  --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
     <string name="ok">ОК</string>
     <string name="close">Закрыть</string>
-    <string name="user_anonymous">Аноним</string>
     <string name="terms_services">Условия предоставления услуг</string>
     <string name="account">Акканут</string>
     <string name="copied">Скопировано</string>
@@ -45,7 +28,6 @@
     <string name="tos_disagree">Отклонить</string>
     <string name="tos_agree">Принять</string>
     <string name="or">Или только просмотр</string>
-    <string name="sign_in_anonymous">Оставайтесь анонимным</string>
     <string name="sign_in_google">Войдите в систему с помощью аккаунта Google</string>
     <string name="sign_in_desc">Рекомендуем создать отдельную учетную запись Google для App Lounge и затем войти с её помощью. Это обеспечивает наилучший баланс между конфиденциальностью и удобством.</string>
     <string name="sign_in_title">Добро пожаловать</string>
@@ -61,16 +43,22 @@
     <string name="menu_categories">Категории</string>
     <string name="menu_home">Главная</string>
     <plurals name="updates_notification_title">
-        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> обновление для приложения доступно</item>
-        <item quantity="few"><xliff:g id="version_code">%1$d</xliff:g> обновления для приложения доступно</item>
-        <item quantity="many"><xliff:g id="version_code">5%1$d6</xliff:g> обновлений для приложения доступно</item>
-        <item quantity="other"><xliff:g id="version_code">5%1$d6</xliff:g> обновлений для приложения доступно</item>
+        <item quantity="one">
+            <xliff:g id="version_code">%1$d</xliff:g> обновление для приложения доступно</item>
+        <item quantity="few">
+            <xliff:g id="version_code">%1$d</xliff:g> обновления для приложения доступно</item>
+        <item quantity="many">
+            <xliff:g id="version_code">5%1$d6</xliff:g> обновлений для приложения доступно</item>
+        <item quantity="other">
+            <xliff:g id="version_code">5%1$d6</xliff:g> обновлений для приложения доступно</item>
     </plurals>
     <string name="privacy_description">Балл конфиденциальности автоматически рассчитывается на основе разрешений и трекеров, обнаруженных в приложениях. Он дает представление о том, насколько вероятно, что приложение является микроцелью для своих пользователей.&lt;br /&gt;&lt;br /&gt;Исходный код алгоритма вычисления можно &lt;a href=6<xliff:g id="source_code">7%1$s8</xliff:g>9&gt;найти здесь&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;Обнаружение трекеров осуществляется с помощью &lt;a href=<xliff:g id="exodus">%2$s</xliff:g>&gt;Exodus Privacy tools&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;Оценка из 10 баллов. &lt;br /&gt;&lt;br /&gt;Подробнее о том, как рассчитывается оценка конфиденциальности, каковы ее ограничения и как вы можете защитить себя от микротаргетинга &lt;a href=<xliff:g id="e_doc">%3$s</xliff:g>&gt;на этой странице&lt;/a&gt;.</string>
     <string name="monthly">Ежемесячно</string>
     <string name="weekly">Еженедельно</string>
     <string name="daily">Ежедневно</string>
-    <string name="may_not_work_warning_message">Принудительная установка позволит вам загрузить и установить его, но не гарантирует, что оно будет работать.<br/><br/>Попытка установить неподдерживаемые приложения может привести к сбоям или замедлению работы системы.<br/><br/>Мы работаем над улучшением совместимости с этим приложением в ближайшем будущем.</string>
+    <string name="may_not_work_warning_message">Принудительная установка позволит вам загрузить и установить его, но не гарантирует, что оно будет работать.<br />
+        <br />Попытка установить неподдерживаемые приложения может привести к сбоям или замедлению работы системы.<br />
+        <br />Мы работаем над улучшением совместимости с этим приложением в ближайшем будущем.</string>
     <string name="this_app_may_not_work_properly">Это приложение может работать некорректно!</string>
     <string name="install_anyway">Всё равно установить</string>
     <string name="unsupported_app_unreleased">Приложение %s в настоящее время не поддерживается. Это может быть связано с тем, что приложение еще не вышло в широкую продажу, или с какой-то другой ошибкой.</string>
@@ -78,21 +66,19 @@
     <string name="purchase_error">Ошибка покупки!</string>
     <string name="download_automatically_message">Ваше приложение будет автоматически загружено на это устройство</string>
     <string name="purchase_complete">Покупка совершена!</string>
-    <string name="paid_app_anonymous_message">Платные приложения не могут быть установлены в анонимном режиме. Для установки платных приложений войдите в свой аккаунт Google.</string>
     <string name="dialog_confirm">ПОДТВЕРДИТЬ</string>
     <string name="dialog_paidapp_message">После нажатия кнопки подтверждения вы перейдете на страницу приложения в Google Play, чтобы завершить покупку через браузер. Нажмите подтвердить, чтобы приобрести %1$s для %2$s.</string>
-    <string name="dialog_title_paid_app">Покупка <b>%1$s</b></string>
-    <string name="anonymous_login_failed_desc">Это может быть связано с тем, что токен не может быть сгенерирован / проверен или по другим причинам.
-\n
-\nНажмите Повторить, чтобы повторить попытку.</string>
-    <string name="anonymous_login_failed">Анонимный вход не удался!</string>
+    <string name="dialog_title_paid_app">Покупка <b>%1$s</b>
+    </string>
     <string name="sign_in_failed_desc">Из-за сетевой ошибки App Lounge не смог получить данные входа в Google.</string>
     <string name="sign_in_failed_title">Войти в систему Google не удалось!</string>
     <string name="data_load_error_desc">Это может быть вызвано тем, что сервер не отвечает или возникла какая-то другая ошибка на сервере.
 \n
 \nПожалуйста, повторите попытку или попробуйте позже.</string>
     <string name="data_load_error">Произошла ошибка при загрузке приложений.</string>
-    <string name="more_info"><u>Больше информации</u></string>
+    <string name="more_info">
+        <u>Больше информации</u>
+    </string>
     <string name="open_settings">Открыть настройки</string>
     <string name="timeout_desc_cleanapk">Какая-то сетевая проблема препятствует загрузке всех приложений.</string>
     <string name="timeout_desc_gplay">Какая-то сетевая проблема препятствует получению всех приложений.
@@ -121,7 +107,8 @@
     <string name="message_update_failed">Из-за временного сбоя все ваши приложения не могут быть обновлены. Пожалуйста, повторите попытку позже.</string>
     <string name="message_retry">Обновить всё не удалось. Выполняются автоматические повторные попытки.</string>
     <string name="update_error">Ошибка обновления!</string>
-    <string name="error_signature_mismatch">Обновление не может быть применено из-за несоответствия подписи между обновлением %1$s и версией, установленной на вашем телефоне. Чтобы исправить это, вы можете удалить %1$s, а затем снова установить его из App Lounge. <br/><br/> Примечание: это сообщение больше не появится.</string>
+    <string name="error_signature_mismatch">Обновление не может быть применено из-за несоответствия подписи между обновлением %1$s и версией, установленной на вашем телефоне. Чтобы исправить это, вы можете удалить %1$s, а затем снова установить его из App Lounge. <br />
+        <br /> Примечание: это сообщение больше не появится.</string>
     <string name="all_apps_updated">Все приложения обновлены</string>
     <string name="update_all">Обновить все</string>
     <string name="gplay_data_for_oss">Невозможно показать приложение Google Play, когда разрешены только Open Source приложения.</string>
@@ -135,12 +122,16 @@
     <string name="unknown_error">Неизвестная ошибка!</string>
     <string name="message_app_available_later">Это приложение будет доступно позже!</string>
     <string name="install_blocked_google">Платные приложения пока не поддерживаются в App Lounge. Еще немного терпения, и скоро это станет возможным.</string>
-    <string name="install_blocked_anonymous">Платные приложения не могут быть установлены в анонимном режиме. Для установки платных приложений войдите в свой аккаунт Google.</string>
-    <string name="package_name">Имя пакета: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="license">Лицензия: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="min_android_version">Требования: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="updated_on">Обновлено: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="version">Версия: <xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="package_name">Имя пакета: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="license">Лицензия: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="min_android_version">Требования: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="updated_on">Обновлено: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="version">Версия: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="information">Информация</string>
     <string name="trackers_title">Трекеры</string>
     <string name="permissions">Разрешения</string>

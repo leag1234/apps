@@ -1,21 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2024 MURENA SAS
-  ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  ~
-  --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
     <string name="menu_categories" weblate_ctx="home">Kategorier</string>
     <string name="menu_search" weblate_ctx="home">Sök</string>
     <string name="menu_updates" weblate_ctx="home">Uppdateringar</string>
@@ -27,7 +11,6 @@
     <string name="open_source" weblate_ctx="categories_applications">Öppen källkod</string>
     <string name="sign_in_title" weblate_ctx="welcome">Välkommen</string>
     <string name="sign_in_google" weblate_ctx="welcome">Logga in med Google-konto</string>
-    <string name="sign_in_anonymous" weblate_ctx="welcome">Förbli anonym</string>
     <string name="tos_agree" weblate_ctx="tos">Godkänn</string>
     <string name="tos_disagree" weblate_ctx="tos">Neka</string>
     <string name="tos_agree_date">Godkände</string>
@@ -42,7 +25,6 @@
     <string name="copied">Kopierad</string>
     <string name="account" weblate_ctx="settings">Konto</string>
     <string name="terms_services" weblate_ctx="settings">Användarvillkor</string>
-    <string name="user_anonymous" weblate_ctx="settings">Anonym</string>
     <string name="logout" weblate_ctx="settings">Logga ut</string>
     <string name="login">Logga in</string>
     <string name="logged_out">Utloggad</string>
@@ -63,10 +45,12 @@
     <string name="privacy_score">Integritetspoäng</string>
     <string name="permissions">Behörigheter</string>
     <string name="trackers_title">Spårare</string>
-    <string name="updated_on">Uppdaterades: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="min_android_version">Kräver: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="package_name">Paketnamn: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="install_blocked_anonymous">Betalda appar kan inte installeras i anonymt läge. Logga in med ditt Googlekonto för att installera betalda appar.</string>
+    <string name="updated_on">Uppdaterades: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="min_android_version">Kräver: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="package_name">Paketnamn: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="message_app_available_later">Denna app kommer att vara tillgänglig senare!</string>
     <string name="unknown_error">Okänt fel!</string>
     <string name="app_not_found">Din app hittades inte.</string>
@@ -88,13 +72,17 @@
     <string name="show_only_open_source_apps">Visa appar med öppen källkod</string>
     <string name="login_to_see_gplay_apps">Du måste logga in för att kunna se vanliga appar.</string>
     <string name="information">Information</string>
-    <string name="version">Version: <xliff:g id="version_code">%1$s</xliff:g></string>
-    <string name="license">Licens: <xliff:g id="version_code">%1$s</xliff:g></string>
+    <string name="version">Version: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
+    <string name="license">Licens: <xliff:g id="version_code">%1$s</xliff:g>
+    </string>
     <string name="install_blocked_google">Betalda appar stöds ännu inte i App Lounge. Ha lite tålamod, det kommer snart vara aktuellt.</string>
     <string name="not_enough_storage">Det finns inte tillräckligt med utrymme för att hämta denna app!</string>
     <plurals name="updates_notification_title">
-        <item quantity="one"><xliff:g id="version_code">%1$d</xliff:g> appuppdatering är tillgänglig</item>
-        <item quantity="other"><xliff:g id="version_code">%1$d</xliff:g> appuppdateringar är tillgängliga</item>
+        <item quantity="one">
+            <xliff:g id="version_code">%1$d</xliff:g> appuppdatering är tillgänglig</item>
+        <item quantity="other">
+            <xliff:g id="version_code">%1$d</xliff:g> appuppdateringar är tillgängliga</item>
     </plurals>
     <string name="pwa" weblate_ctx="categories_applications">PWA</string>
     <string name="sign_in_desc" weblate_ctx="welcome">Vi rekommenderar att du skapar ett dedikerat Google-konto för App Lounge och sedan loggar in med det. Detta ger den bästa balansen mellan integritet och bekvämlighet.</string>
@@ -115,21 +103,23 @@
     <string name="downloads">Hämtningar</string>
     <string name="automatically_install_updates_notification_text">Appuppdateringar kommer installera automatiskt</string>
     <string name="manually_install_updates_notification_text">Appuppdateringar kommer inte att installeras automatiskt</string>
-    <string name="more_info"><u>Mer info</u></string>
+    <string name="more_info">
+        <u>Mer info</u>
+    </string>
     <string name="no_internet_message">Kan inte ansluta! Kontrollera din internetanslutning och försök igen</string>
     <string name="open_settings">Öppna inställningar</string>
     <string name="too_many_requests_desc">Det anonyma kontot du använder är inte tillgängligt. Uppdatera sessionen för att få ett annat.</string>
     <string name="refresh_session">UPPADATERA SESSIONEN</string>
     <string name="data_load_error">Ett fel uppstod när appar lästes in.</string>
     <string name="sign_in_failed_title">Inloggning med Google misslyckades!</string>
-    <string name="dialog_title_paid_app">Köp <b>%1$s</b></string>
+    <string name="dialog_title_paid_app">Köp <b>%1$s</b>
+    </string>
     <string name="dialog_confirm">BEKRÄFTA</string>
     <string name="unsupported_app_title">Appen stöds ej!</string>
     <string name="install_anyway">Installera ändå</string>
     <string name="daily">Varje dag</string>
     <string name="weekly">Varje vecka</string>
     <string name="monthly">Varje månad</string>
-    <string name="anonymous_login_failed">Anonym inloggning misslyckades!</string>
     <string name="preference_update_wifi_only_title" weblate_ctx="settings">Endast på nätverk med obegränsad data</string>
     <string name="rating_description">Betyg av 5. Beräknad utifrån användares betyg av appen.</string>
     <string name="preference_update_wifi_only_description" weblate_ctx="settings">Uppdatera endast appar automatiskt på nätverk utan databegränsning som t.ex. Wi-Fi</string>
@@ -142,7 +132,8 @@
     <string name="topselling_free_apps" weblate_ctx="home">Topplista: Gratisappar</string>
     <string name="topselling_free_games" weblate_ctx="home">Topplista: Gratisspel</string>
     <string name="topgrossing_apps" weblate_ctx="home">Topplista: Betalappar</string>
-    <string name="error_signature_mismatch">Uppdateringen kan inte appliceras på grund av att signaturen inte stämmer överens mellan uppdateringen av %1$s och versionen som är installerad på telefonen. För att åtgärda detta kan du avinstallera %1$s och installera appen igen från App Lounge. <br/><br/> OBS! Detta meddelande kommer inte visas igen.</string>
+    <string name="error_signature_mismatch">Uppdateringen kan inte appliceras på grund av att signaturen inte stämmer överens mellan uppdateringen av %1$s och versionen som är installerad på telefonen. För att åtgärda detta kan du avinstallera %1$s och installera appen igen från App Lounge. <br />
+        <br /> OBS! Detta meddelande kommer inte visas igen.</string>
     <string name="top_updated_games">Topplista: Uppdaterade spel med öppen källkod</string>
     <string name="data_load_error_desc">Detta kan bero på att servern inte svarar eller andra serverproblem.
 \n
@@ -162,10 +153,6 @@
     <string name="purchase_error">Fel vid köp!</string>
     <string name="sign_in_failed_desc">På grund av ett nätverksfel kunde inte App Lounge hämta Google-inloggningsdata.</string>
     <string name="purchase_complete">Köp genomfört!</string>
-    <string name="paid_app_anonymous_message">Betalappar kan inte installeras i anonymt läge. Vänligen logga in med ditt Google-konto för att installera betalappar.</string>
-    <string name="anonymous_login_failed_desc">Detta kan bero på att igenkänningstecknet inte kunde genereras/verifieras eller andra anledningar.
-\n
-\nTryck Försök igen för att försöka igen.</string>
     <string name="this_app_may_not_work_properly">Denna appen kanske inte fungerar korrekt!</string>
     <string name="unsupported_app_unreleased">Appen %s stöds för närvarande inte. Detta kan bero på att appen inte publicerats på flera ställen eller att det är något annat fel.</string>
     <string name="free_space_for_update">Frigör %1$s på telefonen för att kunna hämta senaste uppdateringen.</string>
@@ -178,7 +165,9 @@
 \n
 \n\t• mitigate micro-målinriktning
 \n\t• minska effekten om detta konto skulle begränsas av Google</string>
-    <string name="may_not_work_warning_message">Att tvinga en installation tillåter dig att hämta och installera men det är inte garanterat att fungera.<br/><br/>Försök att installera appar som inte stöds kan orsaka krascher eller göra systemet långsammare.<br/><br/>Vi arbetar med att göra det mer kompatibelt med denna applikation i en nära framtid.</string>
+    <string name="may_not_work_warning_message">Att tvinga en installation tillåter dig att hämta och installera men det är inte garanterat att fungera.<br />
+        <br />Försök att installera appar som inte stöds kan orsaka krascher eller göra systemet långsammare.<br />
+        <br />Vi arbetar med att göra det mer kompatibelt med denna applikation i en nära framtid.</string>
     <string name="request_exodus_report_confirm_dialog">Genom att trycka på \"<xliff:g id="ok">%1$s</xliff:g>\" kommer en flik öppnas i din webbläsare med appens paketnamn förifyllt.&lt;br /&gt;&lt;br /&gt;Tryck på \"Perform analysis\" för att starta analysen av Exodus.&lt;br /&gt;&lt;br /&gt; När knappen \"See the report\" visas (det kan ta ett tag beroende på appen) kan du stänga fliken och gå tillbaka till appbeskrivningen i <xliff:g id="app_name">%2$s</xliff:g> där du bör se integritetspoängen. Ibland kan Exodus misslyckas med att analysera appen. &lt;br /&gt;&lt;br /&gt;OBS! Det kan ta upp till 10 min innan poängen visas i appbeskrivningen.</string>
     <string name="ignore">Ignorera</string>
     <string name="account_unavailable">Konto otillgängligt</string>
